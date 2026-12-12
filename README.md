@@ -1,6 +1,6 @@
 # A proof of the Erdős–Nešetřil conjecture for large $\Delta$
 
-**Paper author:** Abhishek Methuku. The Lean development proves Theorem 1.2, including the weighted inequality in Proposition 3.6. Lean compiled the unconditional theorem `EN.erdosNesetrilLarge` and reported only its three standard axioms. The source release is in preparation.
+**Paper author:** Abhishek Methuku. The Lean development proves Theorem 1.2, including the weighted inequality in Proposition 3.6.
 
 [Certificate and data for Proposition 3.6](https://github.com/methuku-git-hub/erdos-nesetril-certificate)
 
