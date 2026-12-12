@@ -31,7 +31,9 @@ The [companion certificate repository](https://github.com/methuku-git-hub/erdos-
 
 ## Building
 
-The project uses Lean 4.35.0. The [Lake manifest](lake-manifest.json) pins Mathlib and the packages for the certificate replay. With Git and [Elan](https://github.com/leanprover/elan) installed, run the following commands from the repository root.
+The project uses Lean 4.35.0. The [Lake manifest](lake-manifest.json) pins Mathlib and the packages for the certificate replay. The six pinned source packages form a single proof. The main project builds all of their `EN` modules into one Lean library directory so that the standalone exporter can resolve each import. Use a fresh checkout when switching from the earlier layout.
+
+With Git and [Elan](https://github.com/leanprover/elan) installed, run the following commands from the repository root.
 
 ```sh
 lake exe cache get
