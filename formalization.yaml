@@ -1,0 +1,58 @@
+version: v0.4
+project:
+  name: A proof of the Erdős–Nešetřil conjecture for large Δ
+  description: >-
+    Every finite simple graph of sufficiently large maximum degree Δ has a
+    strong edge-colouring with at most Δ² + floor(Δ/2)² colours. The proof
+    uses a weighted inequality certified by an exact rational flag algebra computation.
+  authors: [Abhishek Methuku]
+  responsible_maintainers: [Abhishek Methuku]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.LO]
+  msc2020: ['05C15', '05B05']
+sources:
+  - title: A proof of the Erdős–Nešetřil conjecture for large Δ
+    authors: [Abhishek Methuku]
+    type: paper
+    relationship: formalizes
+    location: Theorem 1.2 and Proposition 3.6
+    id: 'urn:sha256:b0ecd05d0009c682d4f2815e1db5f6029a42730a0e1e2ad1e48a3754feb25c21'
+    author_endorsement: participated
+    note: Abhishek Methuku supplied the manuscript revision and directed the formalization.
+related_formalizations: []
+status:
+  scope: Unconditional proof of Theorem 1.2 for finite simple graphs of sufficiently large maximum degree.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: EN.erdosNesetrilLarge
+      file: ENPalomar/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: [Codex]
+      framework: ChatGPT Work Mode
+      tool_setup: Pinned Lean and Mathlib with Python generators for exact rational certificate replay.
+  notes: >-
+    Abhishek Methuku supplied the mathematical argument and directed the formalization.
+    Codex implemented and checked the Lean development. Lean checks the certificate's
+    degree identities, gluing blocks, coefficient equations, signs, and coverage.
+fidelity:
+  divergences: >-
+    The conclusion is expressed as the existence of a colouring with values in a finite palette.
+    The natural-number division Δ / 2 expresses floor(Δ/2).
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: The local Lean build and transitive axiom audit passed for the main theorem and Proposition 3.6.
+alignment:
+  namespace: EN
+  statements:
+    - {source: Theorem 1.2, lean: EN.erdosNesetrilLarge, module: ENPalomar.Solution, status: proved}
+    - {source: Proposition 3.6, lean: EN.mainInequality, module: ENPalomar.Solution, status: proved}

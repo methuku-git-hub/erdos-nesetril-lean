@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ENPalomar.Challenge",
+  "solution_module": "ENPalomar.Solution",
+  "theorem_names": ["EN.erdosNesetrilLarge"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
