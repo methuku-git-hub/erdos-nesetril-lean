@@ -55,7 +55,7 @@ jobs:
           ref: e46b4cc97072048b2ddcc003eb45420e68a0f30f
           path: trees/enReleaseFoundation
           persist-credentials: false
-      - name: Verify block-qualified witness uses and imports
+      - name: Verify witness uses in coordinate tables, representatives and proof imports
         run: python3 -u witness-checks/audit.py
       - name: Reconstruct the coefficient tables from the ordered witnesses
         run: python3 -u witness-checks/coefficients.py trees

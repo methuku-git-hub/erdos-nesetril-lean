@@ -58,8 +58,11 @@ def named_uses(f,raw):
         if explicit:
             block=explicit.decode()
         else:
-            assert f.name=='Representatives.lean' and re.fullmatch(r'Block\d+',f.parent.name),f
-            block=f.parent.name
+            blocks={n for n in f.parts if re.fullmatch(r'Block\d+',n)}
+            if not blocks:
+                blocks={q.decode() for q in re.findall(rb'^namespace EN\.Certificate\.ReplayFlagActions\.(Block\d+)\b',raw,re.M)}
+            assert len(blocks)==1,f
+            block,=blocks
         uses.add(block+'.Representatives'+chunk.decode())
     return uses
 
