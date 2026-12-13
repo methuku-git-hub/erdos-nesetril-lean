@@ -1,0 +1,104 @@
+{
+  "packages": {
+    "enReleaseBlocks000_325": {
+      "name": "enReleaseBlocks000_325",
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-000-325",
+      "commit": "e60ace1c2134e70dd76fa4916c388dc6d018b8d1",
+      "before": "e064869a2b457ba259b2448e77b0ac279f0b4ea2dcc546abdbd190222288140a",
+      "after": "e40674a6af338f2eca91fdd20757e085e9097aff64e780d67698607cda3c2348",
+      "changes": {
+        "dense": 251,
+        "pairs": 1157,
+        "input": 1165560,
+        "output": 1011133,
+        "slices": 1796,
+        "schedules": 526,
+        "routes": 328,
+        "targets": 276,
+        "actions": 9,
+        "grouped": 38,
+        "witnesses": 73,
+        "merges": 70,
+        "matrix": 37
+      }
+    },
+    "enReleaseBlocks326_337": {
+      "name": "enReleaseBlocks326_337",
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-326-337",
+      "commit": "08821dc72827ef792d2498d6739b6183b646be0d",
+      "before": "bba51744ca0fd160880a6dd730f5bc22044dfb13151c5f53d01a3ea3c82c00ca",
+      "after": "ebe0f818bcdb5e090e564691552190f976542fcfe6e598859611cf6c7fb7897b",
+      "changes": {
+        "slices": 3586,
+        "schedules": 962,
+        "input": 2029761,
+        "output": 1780246,
+        "dense": 280,
+        "pairs": 856,
+        "routes": 241,
+        "targets": 13,
+        "actions": 10,
+        "grouped": 18,
+        "witnesses": 193,
+        "merges": 33,
+        "matrix": 47
+      }
+    },
+    "enReleaseBlocks338_345": {
+      "name": "enReleaseBlocks338_345",
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-338-345",
+      "commit": "038fc2a4b456ea1cba62990372000f853b6013ba",
+      "before": "66a58d68e729dd08ca636c0042ea370f5719aa3cd922207c5ff48fd65d5c1533",
+      "after": "137682e2b7ecc5d387bcc76045920e69ae8b87e39f00d93751d1020d3b9283b8",
+      "changes": {
+        "pairs": 932,
+        "input": 2088238,
+        "output": 1811475,
+        "dense": 189,
+        "slices": 3633,
+        "schedules": 1015,
+        "routes": 237,
+        "actions": 13,
+        "grouped": 48,
+        "witnesses": 178,
+        "merges": 38,
+        "matrix": 41
+      }
+    },
+    "enReleaseBlocks346_350": {
+      "name": "enReleaseBlocks346_350",
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-346-350",
+      "commit": "6c59d533d4b44e06238a3baed9fb11a3e10f77ec",
+      "before": "54da8c9a95f7e0d0dd06df51f97507dc52eee10ebdf207f4b9a8449314954c0e",
+      "after": "546f7f4d6b3f77ca767806d77551b7f426306820108cf29a81258d2b36305dfa",
+      "changes": {
+        "pairs": 632,
+        "input": 1584253,
+        "output": 1335056,
+        "slices": 2771,
+        "schedules": 901,
+        "dense": 416,
+        "routes": 155,
+        "actions": 14,
+        "witnesses": 112,
+        "merges": 37,
+        "matrix": 42
+      }
+    }
+  },
+  "changes": {
+    "dense": 1136,
+    "pairs": 3577,
+    "input": 6867812,
+    "output": 5937910,
+    "slices": 11786,
+    "schedules": 3404,
+    "routes": 961,
+    "targets": 289,
+    "actions": 46,
+    "grouped": 104,
+    "witnesses": 556,
+    "merges": 178,
+    "matrix": 167
+  }
+}
