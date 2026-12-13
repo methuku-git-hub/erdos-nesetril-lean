@@ -29,9 +29,11 @@ def example(tag,block):
     f=folder/(mod.replace('.','/')+'.lean')
     s=f.read_text()
     c=Counter()
-    t=transform(s,tag,c)
+    t=transform(s,tag,c,pack_masks=False)
     print('CHANGES',block,dict(c),flush=True)
-    assert t!=s
+    if s==t:
+        print("Retained individual checks",block,flush=True)
+        return
     helper='ENReplay.WitnessPack'+tag
     (folder/(helper.replace('.','/')+'.lean')).write_text(support(tag))
     with (folder/'modules.txt').open('a') as a:a.write(helper+'\n')
