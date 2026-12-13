@@ -1,5 +1,4 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice001
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice002
@@ -196,13 +195,14 @@ public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice093Si
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
 
 
-def source : ReplayTerms := EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000.source ++ EN.Certificate.ReplayResidualRows.Merge09Part0001.source
+noncomputable def source : ReplayTerms := EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000.source ++ EN.Certificate.ReplayResidualRows.Merge09Part0001.source
 
 -- Residual merge aggregate fold split format v6
 
@@ -611,3 +611,4 @@ theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
 
 
 end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000
+end

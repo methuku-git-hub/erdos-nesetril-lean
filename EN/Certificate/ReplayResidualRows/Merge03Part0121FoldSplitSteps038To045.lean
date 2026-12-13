@@ -1,9 +1,9 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.Merge03Part0121FoldSplitSteps046To053
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.Merge03Part0121.FoldSplit
 
 set_option maxRecDepth 150000
@@ -98,3 +98,4 @@ theorem foldAt038 :
     foldAt039
 
 end EN.Certificate.ReplayResidualRows.Merge03Part0121.FoldSplit
+end

@@ -1,16 +1,11 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.Merge06Part0014DataTable
 public import EN.Certificate.ReplayResidualRows.Merge05Part0030DataTable
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007Slice000
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007Slice001
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007Slice002
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007Slice003
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007Slice004
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007Slice005
+public import ENReplay.Coefficients.Merge00Part0961
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.Merge07Part0007Slice000
 
 theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected EN.Certificate.DataOnlyMerge.replayPatternDescending 512
@@ -647,3 +642,4 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected EN.Certificate.Dat
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected EN.Certificate.DataOnlyMerge.replayPatternDescending 512) leftEq rightEq).trans dataChecked
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice005
+end

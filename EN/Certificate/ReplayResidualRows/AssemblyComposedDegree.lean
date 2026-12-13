@@ -1,10 +1,10 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.AssemblyComposedDegree
 
 set_option maxRecDepth 150000
@@ -3081,3 +3081,4 @@ theorem group06Part000_source : EN.Certificate.ReplayResidualRows.AssemblyCompos
     EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow_append EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1 1024 116, group05Part000_source, group02Part008_source, EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.group06Part000, List.flatMap_append]
 
 end EN.Certificate.ReplayResidualRows.AssemblyComposedDegree
+end

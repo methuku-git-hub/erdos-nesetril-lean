@@ -1,5 +1,4 @@
 module
-
 public import EN.Main
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedSource
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedDegree
@@ -8,6 +7,7 @@ public import EN.Certificate.ReplayCertifiedSupport.Objective
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.AssemblyComposed
 
 set_option maxRecDepth 150000
@@ -15,8 +15,8 @@ set_option maxHeartbeats 80000000
 
 universe u
 
-def degree := EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.group06Part000
-def blocks := EN.Certificate.ReplayResidualRows.AssemblyComposedBlocks.group05Part000
+noncomputable def degree := EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.group06Part000
+noncomputable def blocks := EN.Certificate.ReplayResidualRows.AssemblyComposedBlocks.group05Part000
 
 theorem source_eq : EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000.source = combinedReplayTerms ReplayLoss.allTerms degree blocks := by
   have hObjective : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 0 1 = ReplayLoss.allTerms := by
@@ -58,3 +58,4 @@ theorem mainInequality_of_sparseResidual
   exact mainInequality_of_residual rows (hcoeff.trans he) hc hsigns
 
 end EN.Certificate.ReplayResidualRows.AssemblyComposed
+end

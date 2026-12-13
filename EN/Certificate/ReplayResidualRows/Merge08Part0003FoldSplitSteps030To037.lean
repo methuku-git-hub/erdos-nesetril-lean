@@ -1,10 +1,10 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.Merge08Part0003FoldSplitSteps038To045
 public import EN.Certificate.ReplayResidualRows.Merge08Part0003DataProject030To037
 
 @[expose] public section
 
+section
 open EN.Certificate.DataOnlyMerge (ReplayTerms)
 
 namespace EN.Certificate.ReplayResidualRows.Merge08Part0003.FoldSplit
@@ -101,3 +101,4 @@ theorem foldAt030 :
     foldAt031
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003.FoldSplit
+end

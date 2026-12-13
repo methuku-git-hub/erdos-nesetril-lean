@@ -1,11 +1,11 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedWindow
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.AssemblyComposedFrontier
 
 set_option maxRecDepth 150000
@@ -4234,3 +4234,4 @@ theorem eqMerge01Part0488 : EN.Certificate.ReplayResidualRows.Merge01Part0488.so
     EN.Certificate.ReplayResidualRows.Merge00Part0977.source]
 
 end EN.Certificate.ReplayResidualRows.AssemblyComposedFrontier
+end

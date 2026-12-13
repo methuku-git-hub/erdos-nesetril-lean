@@ -1,10 +1,11 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000
 public import EN.Certificate.ReplayResidualRows.AssemblyComposed
 
 @[expose] public section
+noncomputable section
 
+section
 namespace EN.Certificate.ReplayResidualRows.Residual
 
 set_option maxRecDepth 150000
@@ -33,3 +34,4 @@ theorem mainInequality : MainInequality.{u} := by
     (nonzeroReplayRows_signs rows EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000.signs)
 
 end EN.Certificate.ReplayResidualRows.Residual
+end

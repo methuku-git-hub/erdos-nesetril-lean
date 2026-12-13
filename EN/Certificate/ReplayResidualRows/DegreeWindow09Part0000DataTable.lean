@@ -1,5 +1,4 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage000
 public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage001
 public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage002
@@ -95,12 +94,13 @@ public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage09
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataTable
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
 
-def rows : EN.Certificate.DataOnlyMerge.ReplayTerms := EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage000.rows ++
+noncomputable def rows : EN.Certificate.DataOnlyMerge.ReplayTerms := EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage000.rows ++
       EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage001.rows ++
       EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage002.rows ++
       EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage003.rows ++
@@ -4566,3 +4566,4 @@ theorem prefixLength092 : (EN.Certificate.ReplayResidualRows.DegreeWindow09Part0
       EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage091.rows).length = 46818 := EN.Certificate.DataOnlyMerge.appendLength prefixLength091 EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage091.rows_length
 
 end EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataTable
+end

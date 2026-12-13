@@ -1,9 +1,9 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedFrontier
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.AssemblyComposedSource
 
 set_option maxRecDepth 150000
@@ -256,3 +256,4 @@ theorem eqDegreeWindow10Part0000 : EN.Certificate.ReplayResidualRows.DegreeWindo
 theorem root_eq : EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000.source = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 0 1956 := eqDegreeWindow10Part0000
 
 end EN.Certificate.ReplayResidualRows.AssemblyComposedSource
+end

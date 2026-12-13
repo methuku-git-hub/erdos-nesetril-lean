@@ -1,5 +1,4 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedWindow
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms
 public import EN.Certificate.ReplayCertifiedSupport.Block000
@@ -356,6 +355,7 @@ public import EN.Certificate.ReplayCertifiedSupport.Block350
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.AssemblyComposedBlocks
 
 set_option maxRecDepth 150000
@@ -363,7 +363,7 @@ set_option maxHeartbeats 80000000
 
 universe u
 
-def page000 : List (ℚ × ReplayTerms) := [
+noncomputable def page000 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block000.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block001.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block002.terms),
@@ -465,7 +465,7 @@ theorem page000_support : ReplayCanonicalSupport (page000.flatMap (fun (q, rows)
   simpa only [page000, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block000.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block001.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block002.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block003.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block004.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block005.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block006.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block007.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page001 : List (ℚ × ReplayTerms) := [
+noncomputable def page001 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block008.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block009.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block010.terms),
@@ -599,7 +599,7 @@ theorem page001_support : ReplayCanonicalSupport (page001.flatMap (fun (q, rows)
   simpa only [page001, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block008.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block009.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block010.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block011.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block012.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block013.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block014.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block015.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page002 : List (ℚ × ReplayTerms) := [
+noncomputable def page002 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block016.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block017.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block018.terms),
@@ -897,7 +897,7 @@ theorem page002_support : ReplayCanonicalSupport (page002.flatMap (fun (q, rows)
   simpa only [page002, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block016.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block017.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block018.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block019.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block020.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block021.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block022.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block023.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page003 : List (ℚ × ReplayTerms) := [
+noncomputable def page003 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block024.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block025.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block026.terms),
@@ -1199,7 +1199,7 @@ theorem page003_support : ReplayCanonicalSupport (page003.flatMap (fun (q, rows)
   simpa only [page003, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block024.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block025.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block026.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block027.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block028.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block029.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block030.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block031.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page004 : List (ℚ × ReplayTerms) := [
+noncomputable def page004 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block032.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block033.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block034.terms),
@@ -1357,7 +1357,7 @@ theorem page004_support : ReplayCanonicalSupport (page004.flatMap (fun (q, rows)
   simpa only [page004, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block032.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block033.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block034.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block035.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block036.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block037.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block038.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block039.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page005 : List (ℚ × ReplayTerms) := [
+noncomputable def page005 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block040.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block041.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block042.terms),
@@ -1415,7 +1415,7 @@ theorem page005_support : ReplayCanonicalSupport (page005.flatMap (fun (q, rows)
   simpa only [page005, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block040.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block041.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block042.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block043.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block044.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block045.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block046.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block047.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page006 : List (ℚ × ReplayTerms) := [
+noncomputable def page006 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block048.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block049.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block050.terms),
@@ -1553,7 +1553,7 @@ theorem page006_support : ReplayCanonicalSupport (page006.flatMap (fun (q, rows)
   simpa only [page006, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block048.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block049.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block050.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block051.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block052.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block053.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block054.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block055.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page007 : List (ℚ × ReplayTerms) := [
+noncomputable def page007 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block056.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block057.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block058.terms),
@@ -1679,7 +1679,7 @@ theorem page007_support : ReplayCanonicalSupport (page007.flatMap (fun (q, rows)
   simpa only [page007, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block056.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block057.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block058.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block059.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block060.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block061.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block062.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block063.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page008 : List (ℚ × ReplayTerms) := [
+noncomputable def page008 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block064.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block065.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block066.terms),
@@ -1761,7 +1761,7 @@ theorem page008_support : ReplayCanonicalSupport (page008.flatMap (fun (q, rows)
   simpa only [page008, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block064.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block065.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block066.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block067.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block068.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block069.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block070.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block071.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page009 : List (ℚ × ReplayTerms) := [
+noncomputable def page009 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block072.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block073.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block074.terms),
@@ -1911,7 +1911,7 @@ theorem page009_support : ReplayCanonicalSupport (page009.flatMap (fun (q, rows)
   simpa only [page009, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block072.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block073.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block074.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block075.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block076.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block077.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block078.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block079.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page010 : List (ℚ × ReplayTerms) := [
+noncomputable def page010 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block080.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block081.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block082.terms),
@@ -1969,7 +1969,7 @@ theorem page010_support : ReplayCanonicalSupport (page010.flatMap (fun (q, rows)
   simpa only [page010, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block080.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block081.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block082.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block083.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block084.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block085.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block086.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block087.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page011 : List (ℚ × ReplayTerms) := [
+noncomputable def page011 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block088.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block089.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block090.terms),
@@ -2159,7 +2159,7 @@ theorem page011_support : ReplayCanonicalSupport (page011.flatMap (fun (q, rows)
   simpa only [page011, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block088.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block089.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block090.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block091.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block092.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block093.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block094.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block095.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page012 : List (ℚ × ReplayTerms) := [
+noncomputable def page012 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block096.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block097.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block098.terms),
@@ -2237,7 +2237,7 @@ theorem page012_support : ReplayCanonicalSupport (page012.flatMap (fun (q, rows)
   simpa only [page012, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block096.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block097.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block098.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block099.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block100.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block101.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block102.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block103.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page013 : List (ℚ × ReplayTerms) := [
+noncomputable def page013 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block104.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block105.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block106.terms),
@@ -2331,7 +2331,7 @@ theorem page013_support : ReplayCanonicalSupport (page013.flatMap (fun (q, rows)
   simpa only [page013, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block104.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block105.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block106.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block107.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block108.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block109.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block110.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block111.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page014 : List (ℚ × ReplayTerms) := [
+noncomputable def page014 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block112.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block113.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block114.terms),
@@ -2374,7 +2374,7 @@ theorem page014_support : ReplayCanonicalSupport (page014.flatMap (fun (q, rows)
   simpa only [page014, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block112.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block113.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block114.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block115.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block116.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block117.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block118.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block119.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page015 : List (ℚ × ReplayTerms) := [
+noncomputable def page015 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block120.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block121.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block122.terms),
@@ -2424,7 +2424,7 @@ theorem page015_support : ReplayCanonicalSupport (page015.flatMap (fun (q, rows)
   simpa only [page015, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block120.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block121.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block122.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block123.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block124.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block125.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block126.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block127.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page016 : List (ℚ × ReplayTerms) := [
+noncomputable def page016 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block128.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block129.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block130.terms),
@@ -2474,7 +2474,7 @@ theorem page016_support : ReplayCanonicalSupport (page016.flatMap (fun (q, rows)
   simpa only [page016, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block128.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block129.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block130.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block131.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block132.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block133.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block134.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block135.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page017 : List (ℚ × ReplayTerms) := [
+noncomputable def page017 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block136.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block137.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block138.terms),
@@ -2544,7 +2544,7 @@ theorem page017_support : ReplayCanonicalSupport (page017.flatMap (fun (q, rows)
   simpa only [page017, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block136.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block137.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block138.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block139.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block140.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block141.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block142.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block143.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page018 : List (ℚ × ReplayTerms) := [
+noncomputable def page018 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block144.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block145.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block146.terms),
@@ -2594,7 +2594,7 @@ theorem page018_support : ReplayCanonicalSupport (page018.flatMap (fun (q, rows)
   simpa only [page018, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block144.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block145.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block146.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block147.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block148.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block149.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block150.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block151.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page019 : List (ℚ × ReplayTerms) := [
+noncomputable def page019 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block152.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block153.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block154.terms),
@@ -2664,7 +2664,7 @@ theorem page019_support : ReplayCanonicalSupport (page019.flatMap (fun (q, rows)
   simpa only [page019, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block152.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block153.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block154.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block155.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block156.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block157.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block158.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block159.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page020 : List (ℚ × ReplayTerms) := [
+noncomputable def page020 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block160.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block161.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block162.terms),
@@ -2734,7 +2734,7 @@ theorem page020_support : ReplayCanonicalSupport (page020.flatMap (fun (q, rows)
   simpa only [page020, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block160.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block161.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block162.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block163.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block164.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block165.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block166.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block167.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page021 : List (ℚ × ReplayTerms) := [
+noncomputable def page021 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block168.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block169.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block170.terms),
@@ -2784,7 +2784,7 @@ theorem page021_support : ReplayCanonicalSupport (page021.flatMap (fun (q, rows)
   simpa only [page021, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block168.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block169.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block170.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block171.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block172.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block173.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block174.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block175.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page022 : List (ℚ × ReplayTerms) := [
+noncomputable def page022 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block176.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block177.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block178.terms),
@@ -2854,7 +2854,7 @@ theorem page022_support : ReplayCanonicalSupport (page022.flatMap (fun (q, rows)
   simpa only [page022, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block176.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block177.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block178.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block179.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block180.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block181.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block182.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block183.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page023 : List (ℚ × ReplayTerms) := [
+noncomputable def page023 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block184.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block185.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block186.terms),
@@ -2904,7 +2904,7 @@ theorem page023_support : ReplayCanonicalSupport (page023.flatMap (fun (q, rows)
   simpa only [page023, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block184.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block185.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block186.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block187.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block188.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block189.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block190.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block191.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page024 : List (ℚ × ReplayTerms) := [
+noncomputable def page024 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block192.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block193.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block194.terms),
@@ -3018,7 +3018,7 @@ theorem page024_support : ReplayCanonicalSupport (page024.flatMap (fun (q, rows)
   simpa only [page024, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block192.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block193.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block194.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block195.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block196.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block197.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block198.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block199.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page025 : List (ℚ × ReplayTerms) := [
+noncomputable def page025 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block200.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block201.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block202.terms),
@@ -3068,7 +3068,7 @@ theorem page025_support : ReplayCanonicalSupport (page025.flatMap (fun (q, rows)
   simpa only [page025, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block200.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block201.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block202.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block203.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block204.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block205.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block206.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block207.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page026 : List (ℚ × ReplayTerms) := [
+noncomputable def page026 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block208.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block209.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block210.terms),
@@ -3118,7 +3118,7 @@ theorem page026_support : ReplayCanonicalSupport (page026.flatMap (fun (q, rows)
   simpa only [page026, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block208.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block209.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block210.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block211.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block212.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block213.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block214.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block215.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page027 : List (ℚ × ReplayTerms) := [
+noncomputable def page027 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block216.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block217.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block218.terms),
@@ -3212,7 +3212,7 @@ theorem page027_support : ReplayCanonicalSupport (page027.flatMap (fun (q, rows)
   simpa only [page027, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block216.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block217.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block218.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block219.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block220.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block221.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block222.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block223.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page028 : List (ℚ × ReplayTerms) := [
+noncomputable def page028 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block224.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block225.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block226.terms),
@@ -3282,7 +3282,7 @@ theorem page028_support : ReplayCanonicalSupport (page028.flatMap (fun (q, rows)
   simpa only [page028, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block224.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block225.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block226.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block227.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block228.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block229.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block230.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block231.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page029 : List (ℚ × ReplayTerms) := [
+noncomputable def page029 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block232.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block233.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block234.terms),
@@ -3352,7 +3352,7 @@ theorem page029_support : ReplayCanonicalSupport (page029.flatMap (fun (q, rows)
   simpa only [page029, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block232.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block233.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block234.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block235.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block236.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block237.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block238.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block239.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page030 : List (ℚ × ReplayTerms) := [
+noncomputable def page030 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block240.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block241.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block242.terms),
@@ -3414,7 +3414,7 @@ theorem page030_support : ReplayCanonicalSupport (page030.flatMap (fun (q, rows)
   simpa only [page030, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block240.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block241.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block242.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block243.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block244.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block245.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block246.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block247.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page031 : List (ℚ × ReplayTerms) := [
+noncomputable def page031 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block248.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block249.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block250.terms),
@@ -3496,7 +3496,7 @@ theorem page031_support : ReplayCanonicalSupport (page031.flatMap (fun (q, rows)
   simpa only [page031, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block248.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block249.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block250.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block251.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block252.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block253.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block254.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block255.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page032 : List (ℚ × ReplayTerms) := [
+noncomputable def page032 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block256.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block257.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block258.terms),
@@ -3566,7 +3566,7 @@ theorem page032_support : ReplayCanonicalSupport (page032.flatMap (fun (q, rows)
   simpa only [page032, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block256.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block257.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block258.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block259.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block260.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block261.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block262.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block263.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page033 : List (ℚ × ReplayTerms) := [
+noncomputable def page033 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block264.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block265.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block266.terms),
@@ -3616,7 +3616,7 @@ theorem page033_support : ReplayCanonicalSupport (page033.flatMap (fun (q, rows)
   simpa only [page033, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block264.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block265.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block266.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block267.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block268.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block269.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block270.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block271.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page034 : List (ℚ × ReplayTerms) := [
+noncomputable def page034 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block272.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block273.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block274.terms),
@@ -3698,7 +3698,7 @@ theorem page034_support : ReplayCanonicalSupport (page034.flatMap (fun (q, rows)
   simpa only [page034, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block272.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block273.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block274.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block275.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block276.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block277.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block278.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block279.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page035 : List (ℚ × ReplayTerms) := [
+noncomputable def page035 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block280.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block281.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block282.terms),
@@ -3768,7 +3768,7 @@ theorem page035_support : ReplayCanonicalSupport (page035.flatMap (fun (q, rows)
   simpa only [page035, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block280.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block281.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block282.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block283.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block284.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block285.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block286.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block287.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page036 : List (ℚ × ReplayTerms) := [
+noncomputable def page036 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block288.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block289.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block290.terms),
@@ -3858,7 +3858,7 @@ theorem page036_support : ReplayCanonicalSupport (page036.flatMap (fun (q, rows)
   simpa only [page036, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block288.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block289.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block290.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block291.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block292.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block293.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block294.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block295.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page037 : List (ℚ × ReplayTerms) := [
+noncomputable def page037 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block296.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block297.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block298.terms),
@@ -3936,7 +3936,7 @@ theorem page037_support : ReplayCanonicalSupport (page037.flatMap (fun (q, rows)
   simpa only [page037, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block296.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block297.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block298.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block299.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block300.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block301.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block302.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block303.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page038 : List (ℚ × ReplayTerms) := [
+noncomputable def page038 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block304.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block305.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block306.terms),
@@ -4102,7 +4102,7 @@ theorem page038_support : ReplayCanonicalSupport (page038.flatMap (fun (q, rows)
   simpa only [page038, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block304.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block305.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block306.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block307.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block308.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block309.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block310.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block311.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page039 : List (ℚ × ReplayTerms) := [
+noncomputable def page039 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block312.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block313.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block314.terms),
@@ -4180,7 +4180,7 @@ theorem page039_support : ReplayCanonicalSupport (page039.flatMap (fun (q, rows)
   simpa only [page039, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block312.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block313.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block314.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block315.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block316.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block317.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block318.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block319.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page040 : List (ℚ × ReplayTerms) := [
+noncomputable def page040 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block320.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block321.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block322.terms),
@@ -4406,7 +4406,7 @@ theorem page040_support : ReplayCanonicalSupport (page040.flatMap (fun (q, rows)
   simpa only [page040, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block320.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block321.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block322.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block323.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block324.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block325.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block326.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block327.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page041 : List (ℚ × ReplayTerms) := [
+noncomputable def page041 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block328.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block329.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block330.terms),
@@ -4476,7 +4476,7 @@ theorem page041_support : ReplayCanonicalSupport (page041.flatMap (fun (q, rows)
   simpa only [page041, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block328.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block329.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block330.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block331.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block332.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block333.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block334.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block335.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page042 : List (ℚ × ReplayTerms) := [
+noncomputable def page042 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block336.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block337.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block338.terms),
@@ -4519,7 +4519,7 @@ theorem page042_support : ReplayCanonicalSupport (page042.flatMap (fun (q, rows)
   simpa only [page042, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block336.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block337.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block338.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block339.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block340.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block341.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block342.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block343.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
-def page043 : List (ℚ × ReplayTerms) := [
+noncomputable def page043 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block344.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block345.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block346.terms),
@@ -4559,7 +4559,7 @@ theorem page043_support : ReplayCanonicalSupport (page043.flatMap (fun (q, rows)
   simpa only [page043, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
     (EN.Certificate.ReplayCertifiedSupport.Block344.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block345.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block346.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block347.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block348.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block349.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block350.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))))))
 
-def group00Part000 : List (ℚ × ReplayTerms) := page000 ++ page001
+noncomputable def group00Part000 : List (ℚ × ReplayTerms) := page000 ++ page001
 
 theorem group00Part000_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 44 = group00Part000.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 44 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 19 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1160 25 from
@@ -4574,7 +4574,7 @@ theorem group00Part000_support : ReplayCanonicalSupport (group00Part000.flatMap 
   rw [group00Part000, List.flatMap_append]
   exact page000_support.append page001_support
 
-def group00Part001 : List (ℚ × ReplayTerms) := page002 ++ page003
+noncomputable def group00Part001 : List (ℚ × ReplayTerms) := page002 ++ page003
 
 theorem group00Part001_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1185 129 = group00Part001.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1185 129 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1185 64 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1249 65 from
@@ -4589,7 +4589,7 @@ theorem group00Part001_support : ReplayCanonicalSupport (group00Part001.flatMap 
   rw [group00Part001, List.flatMap_append]
   exact page002_support.append page003_support
 
-def group00Part002 : List (ℚ × ReplayTerms) := page004 ++ page005
+noncomputable def group00Part002 : List (ℚ × ReplayTerms) := page004 ++ page005
 
 theorem group00Part002_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1314 43 = group00Part002.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1314 43 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1314 32 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1346 11 from
@@ -4604,7 +4604,7 @@ theorem group00Part002_support : ReplayCanonicalSupport (group00Part002.flatMap 
   rw [group00Part002, List.flatMap_append]
   exact page004_support.append page005_support
 
-def group00Part003 : List (ℚ × ReplayTerms) := page006 ++ page007
+noncomputable def group00Part003 : List (ℚ × ReplayTerms) := page006 ++ page007
 
 theorem group00Part003_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1357 51 = group00Part003.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1357 51 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1357 27 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1384 24 from
@@ -4619,7 +4619,7 @@ theorem group00Part003_support : ReplayCanonicalSupport (group00Part003.flatMap 
   rw [group00Part003, List.flatMap_append]
   exact page006_support.append page007_support
 
-def group00Part004 : List (ℚ × ReplayTerms) := page008 ++ page009
+noncomputable def group00Part004 : List (ℚ × ReplayTerms) := page008 ++ page009
 
 theorem group00Part004_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 45 = group00Part004.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 45 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 16 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1424 29 from
@@ -4634,7 +4634,7 @@ theorem group00Part004_support : ReplayCanonicalSupport (group00Part004.flatMap 
   rw [group00Part004, List.flatMap_append]
   exact page008_support.append page009_support
 
-def group00Part005 : List (ℚ × ReplayTerms) := page010 ++ page011
+noncomputable def group00Part005 : List (ℚ × ReplayTerms) := page010 ++ page011
 
 theorem group00Part005_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1453 48 = group00Part005.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1453 48 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1453 11 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1464 37 from
@@ -4649,7 +4649,7 @@ theorem group00Part005_support : ReplayCanonicalSupport (group00Part005.flatMap 
   rw [group00Part005, List.flatMap_append]
   exact page010_support.append page011_support
 
-def group00Part006 : List (ℚ × ReplayTerms) := page012 ++ page013
+noncomputable def group00Part006 : List (ℚ × ReplayTerms) := page012 ++ page013
 
 theorem group00Part006_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1501 32 = group00Part006.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1501 32 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1501 14 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1515 18 from
@@ -4664,7 +4664,7 @@ theorem group00Part006_support : ReplayCanonicalSupport (group00Part006.flatMap 
   rw [group00Part006, List.flatMap_append]
   exact page012_support.append page013_support
 
-def group00Part007 : List (ℚ × ReplayTerms) := page014 ++ page015
+noncomputable def group00Part007 : List (ℚ × ReplayTerms) := page014 ++ page015
 
 theorem group00Part007_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1533 17 = group00Part007.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1533 17 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1533 8 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1541 9 from
@@ -4679,7 +4679,7 @@ theorem group00Part007_support : ReplayCanonicalSupport (group00Part007.flatMap 
   rw [group00Part007, List.flatMap_append]
   exact page014_support.append page015_support
 
-def group00Part008 : List (ℚ × ReplayTerms) := page016 ++ page017
+noncomputable def group00Part008 : List (ℚ × ReplayTerms) := page016 ++ page017
 
 theorem group00Part008_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 22 = group00Part008.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 22 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 9 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1559 13 from
@@ -4694,7 +4694,7 @@ theorem group00Part008_support : ReplayCanonicalSupport (group00Part008.flatMap 
   rw [group00Part008, List.flatMap_append]
   exact page016_support.append page017_support
 
-def group00Part009 : List (ℚ × ReplayTerms) := page018 ++ page019
+noncomputable def group00Part009 : List (ℚ × ReplayTerms) := page018 ++ page019
 
 theorem group00Part009_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1572 22 = group00Part009.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1572 22 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1572 9 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1581 13 from
@@ -4709,7 +4709,7 @@ theorem group00Part009_support : ReplayCanonicalSupport (group00Part009.flatMap 
   rw [group00Part009, List.flatMap_append]
   exact page018_support.append page019_support
 
-def group00Part010 : List (ℚ × ReplayTerms) := page020 ++ page021
+noncomputable def group00Part010 : List (ℚ × ReplayTerms) := page020 ++ page021
 
 theorem group00Part010_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1594 22 = group00Part010.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1594 22 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1594 13 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1607 9 from
@@ -4724,7 +4724,7 @@ theorem group00Part010_support : ReplayCanonicalSupport (group00Part010.flatMap 
   rw [group00Part010, List.flatMap_append]
   exact page020_support.append page021_support
 
-def group00Part011 : List (ℚ × ReplayTerms) := page022 ++ page023
+noncomputable def group00Part011 : List (ℚ × ReplayTerms) := page022 ++ page023
 
 theorem group00Part011_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1616 22 = group00Part011.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1616 22 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1616 13 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1629 9 from
@@ -4739,7 +4739,7 @@ theorem group00Part011_support : ReplayCanonicalSupport (group00Part011.flatMap 
   rw [group00Part011, List.flatMap_append]
   exact page022_support.append page023_support
 
-def group00Part012 : List (ℚ × ReplayTerms) := page024 ++ page025
+noncomputable def group00Part012 : List (ℚ × ReplayTerms) := page024 ++ page025
 
 theorem group00Part012_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 31 = group00Part012.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 31 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 22 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1660 9 from
@@ -4754,7 +4754,7 @@ theorem group00Part012_support : ReplayCanonicalSupport (group00Part012.flatMap 
   rw [group00Part012, List.flatMap_append]
   exact page024_support.append page025_support
 
-def group00Part013 : List (ℚ × ReplayTerms) := page026 ++ page027
+noncomputable def group00Part013 : List (ℚ × ReplayTerms) := page026 ++ page027
 
 theorem group00Part013_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1669 27 = group00Part013.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1669 27 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1669 9 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1678 18 from
@@ -4769,7 +4769,7 @@ theorem group00Part013_support : ReplayCanonicalSupport (group00Part013.flatMap 
   rw [group00Part013, List.flatMap_append]
   exact page026_support.append page027_support
 
-def group00Part014 : List (ℚ × ReplayTerms) := page028 ++ page029
+noncomputable def group00Part014 : List (ℚ × ReplayTerms) := page028 ++ page029
 
 theorem group00Part014_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1696 26 = group00Part014.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1696 26 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1696 13 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1709 13 from
@@ -4784,7 +4784,7 @@ theorem group00Part014_support : ReplayCanonicalSupport (group00Part014.flatMap 
   rw [group00Part014, List.flatMap_append]
   exact page028_support.append page029_support
 
-def group00Part015 : List (ℚ × ReplayTerms) := page030 ++ page031
+noncomputable def group00Part015 : List (ℚ × ReplayTerms) := page030 ++ page031
 
 theorem group00Part015_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1722 27 = group00Part015.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1722 27 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1722 12 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1734 15 from
@@ -4799,7 +4799,7 @@ theorem group00Part015_support : ReplayCanonicalSupport (group00Part015.flatMap 
   rw [group00Part015, List.flatMap_append]
   exact page030_support.append page031_support
 
-def group00Part016 : List (ℚ × ReplayTerms) := page032 ++ page033
+noncomputable def group00Part016 : List (ℚ × ReplayTerms) := page032 ++ page033
 
 theorem group00Part016_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 22 = group00Part016.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 22 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 13 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1762 9 from
@@ -4814,7 +4814,7 @@ theorem group00Part016_support : ReplayCanonicalSupport (group00Part016.flatMap 
   rw [group00Part016, List.flatMap_append]
   exact page032_support.append page033_support
 
-def group00Part017 : List (ℚ × ReplayTerms) := page034 ++ page035
+noncomputable def group00Part017 : List (ℚ × ReplayTerms) := page034 ++ page035
 
 theorem group00Part017_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1771 29 = group00Part017.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1771 29 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1771 16 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1787 13 from
@@ -4829,7 +4829,7 @@ theorem group00Part017_support : ReplayCanonicalSupport (group00Part017.flatMap 
   rw [group00Part017, List.flatMap_append]
   exact page034_support.append page035_support
 
-def group00Part018 : List (ℚ × ReplayTerms) := page036 ++ page037
+noncomputable def group00Part018 : List (ℚ × ReplayTerms) := page036 ++ page037
 
 theorem group00Part018_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1800 31 = group00Part018.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1800 31 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1800 17 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1817 14 from
@@ -4844,7 +4844,7 @@ theorem group00Part018_support : ReplayCanonicalSupport (group00Part018.flatMap 
   rw [group00Part018, List.flatMap_append]
   exact page036_support.append page037_support
 
-def group00Part019 : List (ℚ × ReplayTerms) := page038 ++ page039
+noncomputable def group00Part019 : List (ℚ × ReplayTerms) := page038 ++ page039
 
 theorem group00Part019_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1831 48 = group00Part019.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1831 48 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1831 33 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1864 15 from
@@ -4859,7 +4859,7 @@ theorem group00Part019_support : ReplayCanonicalSupport (group00Part019.flatMap 
   rw [group00Part019, List.flatMap_append]
   exact page038_support.append page039_support
 
-def group00Part020 : List (ℚ × ReplayTerms) := page040 ++ page041
+noncomputable def group00Part020 : List (ℚ × ReplayTerms) := page040 ++ page041
 
 theorem group00Part020_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1879 62 = group00Part020.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1879 62 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1879 48 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1927 14 from
@@ -4874,7 +4874,7 @@ theorem group00Part020_support : ReplayCanonicalSupport (group00Part020.flatMap 
   rw [group00Part020, List.flatMap_append]
   exact page040_support.append page041_support
 
-def group00Part021 : List (ℚ × ReplayTerms) := page042 ++ page043
+noncomputable def group00Part021 : List (ℚ × ReplayTerms) := page042 ++ page043
 
 theorem group00Part021_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1941 15 = group00Part021.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1941 15 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1941 8 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1949 7 from
@@ -4889,7 +4889,7 @@ theorem group00Part021_support : ReplayCanonicalSupport (group00Part021.flatMap 
   rw [group00Part021, List.flatMap_append]
   exact page042_support.append page043_support
 
-def group01Part000 : List (ℚ × ReplayTerms) := group00Part000 ++ group00Part001
+noncomputable def group01Part000 : List (ℚ × ReplayTerms) := group00Part000 ++ group00Part001
 
 theorem group01Part000_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 173 = group01Part000.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 173 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 44 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1185 129 from
@@ -4904,7 +4904,7 @@ theorem group01Part000_support : ReplayCanonicalSupport (group01Part000.flatMap 
   rw [group01Part000, List.flatMap_append]
   exact group00Part000_support.append group00Part001_support
 
-def group01Part001 : List (ℚ × ReplayTerms) := group00Part002 ++ group00Part003
+noncomputable def group01Part001 : List (ℚ × ReplayTerms) := group00Part002 ++ group00Part003
 
 theorem group01Part001_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1314 94 = group01Part001.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1314 94 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1314 43 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1357 51 from
@@ -4919,7 +4919,7 @@ theorem group01Part001_support : ReplayCanonicalSupport (group01Part001.flatMap 
   rw [group01Part001, List.flatMap_append]
   exact group00Part002_support.append group00Part003_support
 
-def group01Part002 : List (ℚ × ReplayTerms) := group00Part004 ++ group00Part005
+noncomputable def group01Part002 : List (ℚ × ReplayTerms) := group00Part004 ++ group00Part005
 
 theorem group01Part002_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 93 = group01Part002.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 93 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 45 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1453 48 from
@@ -4934,7 +4934,7 @@ theorem group01Part002_support : ReplayCanonicalSupport (group01Part002.flatMap 
   rw [group01Part002, List.flatMap_append]
   exact group00Part004_support.append group00Part005_support
 
-def group01Part003 : List (ℚ × ReplayTerms) := group00Part006 ++ group00Part007
+noncomputable def group01Part003 : List (ℚ × ReplayTerms) := group00Part006 ++ group00Part007
 
 theorem group01Part003_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1501 49 = group01Part003.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1501 49 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1501 32 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1533 17 from
@@ -4949,7 +4949,7 @@ theorem group01Part003_support : ReplayCanonicalSupport (group01Part003.flatMap 
   rw [group01Part003, List.flatMap_append]
   exact group00Part006_support.append group00Part007_support
 
-def group01Part004 : List (ℚ × ReplayTerms) := group00Part008 ++ group00Part009
+noncomputable def group01Part004 : List (ℚ × ReplayTerms) := group00Part008 ++ group00Part009
 
 theorem group01Part004_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 44 = group01Part004.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 44 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 22 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1572 22 from
@@ -4964,7 +4964,7 @@ theorem group01Part004_support : ReplayCanonicalSupport (group01Part004.flatMap 
   rw [group01Part004, List.flatMap_append]
   exact group00Part008_support.append group00Part009_support
 
-def group01Part005 : List (ℚ × ReplayTerms) := group00Part010 ++ group00Part011
+noncomputable def group01Part005 : List (ℚ × ReplayTerms) := group00Part010 ++ group00Part011
 
 theorem group01Part005_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1594 44 = group01Part005.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1594 44 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1594 22 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1616 22 from
@@ -4979,7 +4979,7 @@ theorem group01Part005_support : ReplayCanonicalSupport (group01Part005.flatMap 
   rw [group01Part005, List.flatMap_append]
   exact group00Part010_support.append group00Part011_support
 
-def group01Part006 : List (ℚ × ReplayTerms) := group00Part012 ++ group00Part013
+noncomputable def group01Part006 : List (ℚ × ReplayTerms) := group00Part012 ++ group00Part013
 
 theorem group01Part006_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 58 = group01Part006.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 58 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 31 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1669 27 from
@@ -4994,7 +4994,7 @@ theorem group01Part006_support : ReplayCanonicalSupport (group01Part006.flatMap 
   rw [group01Part006, List.flatMap_append]
   exact group00Part012_support.append group00Part013_support
 
-def group01Part007 : List (ℚ × ReplayTerms) := group00Part014 ++ group00Part015
+noncomputable def group01Part007 : List (ℚ × ReplayTerms) := group00Part014 ++ group00Part015
 
 theorem group01Part007_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1696 53 = group01Part007.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1696 53 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1696 26 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1722 27 from
@@ -5009,7 +5009,7 @@ theorem group01Part007_support : ReplayCanonicalSupport (group01Part007.flatMap 
   rw [group01Part007, List.flatMap_append]
   exact group00Part014_support.append group00Part015_support
 
-def group01Part008 : List (ℚ × ReplayTerms) := group00Part016 ++ group00Part017
+noncomputable def group01Part008 : List (ℚ × ReplayTerms) := group00Part016 ++ group00Part017
 
 theorem group01Part008_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 51 = group01Part008.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 51 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 22 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1771 29 from
@@ -5024,7 +5024,7 @@ theorem group01Part008_support : ReplayCanonicalSupport (group01Part008.flatMap 
   rw [group01Part008, List.flatMap_append]
   exact group00Part016_support.append group00Part017_support
 
-def group01Part009 : List (ℚ × ReplayTerms) := group00Part018 ++ group00Part019
+noncomputable def group01Part009 : List (ℚ × ReplayTerms) := group00Part018 ++ group00Part019
 
 theorem group01Part009_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1800 79 = group01Part009.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1800 79 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1800 31 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1831 48 from
@@ -5039,7 +5039,7 @@ theorem group01Part009_support : ReplayCanonicalSupport (group01Part009.flatMap 
   rw [group01Part009, List.flatMap_append]
   exact group00Part018_support.append group00Part019_support
 
-def group01Part010 : List (ℚ × ReplayTerms) := group00Part020 ++ group00Part021
+noncomputable def group01Part010 : List (ℚ × ReplayTerms) := group00Part020 ++ group00Part021
 
 theorem group01Part010_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1879 77 = group01Part010.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1879 77 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1879 62 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1941 15 from
@@ -5054,7 +5054,7 @@ theorem group01Part010_support : ReplayCanonicalSupport (group01Part010.flatMap 
   rw [group01Part010, List.flatMap_append]
   exact group00Part020_support.append group00Part021_support
 
-def group02Part000 : List (ℚ × ReplayTerms) := group01Part000 ++ group01Part001
+noncomputable def group02Part000 : List (ℚ × ReplayTerms) := group01Part000 ++ group01Part001
 
 theorem group02Part000_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 267 = group02Part000.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 267 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 173 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1314 94 from
@@ -5069,7 +5069,7 @@ theorem group02Part000_support : ReplayCanonicalSupport (group02Part000.flatMap 
   rw [group02Part000, List.flatMap_append]
   exact group01Part000_support.append group01Part001_support
 
-def group02Part001 : List (ℚ × ReplayTerms) := group01Part002 ++ group01Part003
+noncomputable def group02Part001 : List (ℚ × ReplayTerms) := group01Part002 ++ group01Part003
 
 theorem group02Part001_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 142 = group02Part001.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 142 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 93 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1501 49 from
@@ -5084,7 +5084,7 @@ theorem group02Part001_support : ReplayCanonicalSupport (group02Part001.flatMap 
   rw [group02Part001, List.flatMap_append]
   exact group01Part002_support.append group01Part003_support
 
-def group02Part002 : List (ℚ × ReplayTerms) := group01Part004 ++ group01Part005
+noncomputable def group02Part002 : List (ℚ × ReplayTerms) := group01Part004 ++ group01Part005
 
 theorem group02Part002_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 88 = group02Part002.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 88 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 44 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1594 44 from
@@ -5099,7 +5099,7 @@ theorem group02Part002_support : ReplayCanonicalSupport (group02Part002.flatMap 
   rw [group02Part002, List.flatMap_append]
   exact group01Part004_support.append group01Part005_support
 
-def group02Part003 : List (ℚ × ReplayTerms) := group01Part006 ++ group01Part007
+noncomputable def group02Part003 : List (ℚ × ReplayTerms) := group01Part006 ++ group01Part007
 
 theorem group02Part003_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 111 = group02Part003.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 111 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 58 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1696 53 from
@@ -5114,7 +5114,7 @@ theorem group02Part003_support : ReplayCanonicalSupport (group02Part003.flatMap 
   rw [group02Part003, List.flatMap_append]
   exact group01Part006_support.append group01Part007_support
 
-def group02Part004 : List (ℚ × ReplayTerms) := group01Part008 ++ group01Part009
+noncomputable def group02Part004 : List (ℚ × ReplayTerms) := group01Part008 ++ group01Part009
 
 theorem group02Part004_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 130 = group02Part004.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 130 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 51 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1800 79 from
@@ -5129,7 +5129,7 @@ theorem group02Part004_support : ReplayCanonicalSupport (group02Part004.flatMap 
   rw [group02Part004, List.flatMap_append]
   exact group01Part008_support.append group01Part009_support
 
-def group03Part000 : List (ℚ × ReplayTerms) := group02Part000 ++ group02Part001
+noncomputable def group03Part000 : List (ℚ × ReplayTerms) := group02Part000 ++ group02Part001
 
 theorem group03Part000_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 409 = group03Part000.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 409 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 267 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 142 from
@@ -5144,7 +5144,7 @@ theorem group03Part000_support : ReplayCanonicalSupport (group03Part000.flatMap 
   rw [group03Part000, List.flatMap_append]
   exact group02Part000_support.append group02Part001_support
 
-def group03Part001 : List (ℚ × ReplayTerms) := group02Part002 ++ group02Part003
+noncomputable def group03Part001 : List (ℚ × ReplayTerms) := group02Part002 ++ group02Part003
 
 theorem group03Part001_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 199 = group03Part001.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 199 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 88 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 111 from
@@ -5159,7 +5159,7 @@ theorem group03Part001_support : ReplayCanonicalSupport (group03Part001.flatMap 
   rw [group03Part001, List.flatMap_append]
   exact group02Part002_support.append group02Part003_support
 
-def group03Part002 : List (ℚ × ReplayTerms) := group02Part004 ++ group01Part010
+noncomputable def group03Part002 : List (ℚ × ReplayTerms) := group02Part004 ++ group01Part010
 
 theorem group03Part002_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 207 = group03Part002.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 207 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 130 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1879 77 from
@@ -5174,7 +5174,7 @@ theorem group03Part002_support : ReplayCanonicalSupport (group03Part002.flatMap 
   rw [group03Part002, List.flatMap_append]
   exact group02Part004_support.append group01Part010_support
 
-def group04Part000 : List (ℚ × ReplayTerms) := group03Part000 ++ group03Part001
+noncomputable def group04Part000 : List (ℚ × ReplayTerms) := group03Part000 ++ group03Part001
 
 theorem group04Part000_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 608 = group04Part000.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 608 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 409 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 199 from
@@ -5189,7 +5189,7 @@ theorem group04Part000_support : ReplayCanonicalSupport (group04Part000.flatMap 
   rw [group04Part000, List.flatMap_append]
   exact group03Part000_support.append group03Part001_support
 
-def group05Part000 : List (ℚ × ReplayTerms) := group04Part000 ++ group03Part002
+noncomputable def group05Part000 : List (ℚ × ReplayTerms) := group04Part000 ++ group03Part002
 
 theorem group05Part000_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 815 = group05Part000.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   rw [show EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 815 = EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 608 ++ EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 207 from
@@ -5205,3 +5205,4 @@ theorem group05Part000_support : ReplayCanonicalSupport (group05Part000.flatMap 
   exact group04Part000_support.append group03Part002_support
 
 end EN.Certificate.ReplayResidualRows.AssemblyComposedBlocks
+end

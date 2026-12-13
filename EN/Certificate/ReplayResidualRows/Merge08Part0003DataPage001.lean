@@ -1,15 +1,15 @@
 module
-
 public import EN.Certificate.ReplayDataCore
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
 
-def rows : EN.Certificate.DataOnlyMerge.ReplayTerms := [
+noncomputable def rows : EN.Certificate.DataOnlyMerge.ReplayTerms := [
   (⟨7, 454525, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, mkRat (-140909519137243) 2251799813685248),
   (⟨7, 454525, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, mkRat (7271339564337) 281474976710656),
   (⟨7, 454525, 2, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, mkRat (736668914093) 562949953421312),
@@ -527,3 +527,4 @@ def rows : EN.Certificate.DataOnlyMerge.ReplayTerms := [
 theorem rows_length : rows.length = 512 := by decide +kernel
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001
+end

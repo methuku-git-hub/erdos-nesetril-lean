@@ -1,9 +1,9 @@
 module
-
 public import EN.Certificate.ReplayResidualCoverage
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.AssemblyComposedWindow
 
 set_option maxRecDepth 150000
@@ -11,10 +11,10 @@ set_option maxHeartbeats 80000000
 
 universe u
 
-def windowEntries (atom : ℕ → ReplayTerms) (start count : ℕ) : List ReplayTerms :=
+noncomputable def windowEntries (atom : ℕ → ReplayTerms) (start count : ℕ) : List ReplayTerms :=
   List.ofFn fun i : Fin count => atom (start + i.val)
 
-def sourceWindow (atom : ℕ → ReplayTerms) (start count : ℕ) : ReplayTerms :=
+noncomputable def sourceWindow (atom : ℕ → ReplayTerms) (start count : ℕ) : ReplayTerms :=
   (windowEntries atom start count).flatten
 
 theorem sourceWindow_append (atom : ℕ → ReplayTerms) (start left right : ℕ) :
@@ -33,3 +33,4 @@ noncomputable def evalWeighted {V : Type u} [Fintype V] [DecidableEq V]
   (term.1 : ℝ) * evaluate (replayTermsTable term.2) (fun K => tK K H w D)
 
 end EN.Certificate.ReplayResidualRows.AssemblyComposedWindow
+end

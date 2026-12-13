@@ -1,5 +1,4 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage000
 public import EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage001
 public import EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage002
@@ -95,12 +94,13 @@ public import EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage091
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.Merge05Part0030DataTable
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
 
-def rows : EN.Certificate.DataOnlyMerge.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage000.rows ++
+noncomputable def rows : EN.Certificate.DataOnlyMerge.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage000.rows ++
       EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage001.rows ++
       EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage002.rows ++
       EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage003.rows ++
@@ -4566,3 +4566,4 @@ theorem prefixLength092 : (EN.Certificate.ReplayResidualRows.Merge05Part0030Data
       EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage091.rows).length = 46611 := EN.Certificate.DataOnlyMerge.appendLength prefixLength091 EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage091.rows_length
 
 end EN.Certificate.ReplayResidualRows.Merge05Part0030DataTable
+end

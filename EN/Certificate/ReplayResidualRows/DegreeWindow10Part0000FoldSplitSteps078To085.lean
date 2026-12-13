@@ -1,10 +1,10 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000FoldSplitSteps086To093
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000DataProject078To085
 
 @[expose] public section
 
+section
 open EN.Certificate.DataOnlyMerge (ReplayTerms)
 
 namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000.FoldSplit
@@ -101,3 +101,4 @@ theorem foldAt078 :
     foldAt079
 
 end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000.FoldSplit
+end

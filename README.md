@@ -31,7 +31,7 @@ The [companion certificate repository](https://github.com/methuku-git-hub/erdos-
 
 ## Building
 
-The project uses Lean 4.35.0. The [Lake manifest](lake-manifest.json) pins Mathlib and the packages for the certificate replay. The six pinned source packages form a single proof. The main project builds all of their `EN` modules into one Lean library directory so that the standalone exporter can resolve each import. Use a fresh checkout when switching from the earlier layout.
+The project uses Lean 4.35.0. The [Lake manifest](lake-manifest.json) pins Mathlib and the packages for the certificate replay. The six pinned source packages form a single proof. The main project builds all of their `EN` and `ENReplay` modules into one Lean library directory so that the standalone exporter can resolve each import. Use a fresh checkout when switching from the earlier layout.
 
 With Git and [Elan](https://github.com/leanprover/elan) installed, run the following commands from the repository root.
 
@@ -42,7 +42,7 @@ lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution
 
 ## Verification
 
-The proofs of `EN.erdosNesetrilLarge` and `EN.mainInequality` depend only on `propext`, `Classical.choice`, and `Quot.sound`. See the [axiom audit](evidence/axioms.txt).
+The [axiom audit](evidence/axioms.txt) for the preceding source layout found that `EN.erdosNesetrilLarge` and `EN.mainInequality` depend only on `propext`, `Classical.choice`, and `Quot.sound`. This branch groups certificate checks into larger modules and shares proofs of repeated pattern keys. The theorem statement and the permitted axioms are unchanged. A complete verification of this branch is pending.
 
 On Linux with bubblewrap, compare the proof with the standalone statement by running `lake comparator --config comparator.json --paranoid`.
 

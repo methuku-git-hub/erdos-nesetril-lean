@@ -50,7 +50,7 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers: []
-  notes: The local Lean build and transitive axiom audit passed for the main theorem and Proposition 3.6.
+  notes: The preceding source layout passed a local build and transitive axiom audit. This optimized layout has passed selected Lean checks and exact coefficient comparisons. Full verification is pending.
 alignment:
   namespace: EN
   statements:

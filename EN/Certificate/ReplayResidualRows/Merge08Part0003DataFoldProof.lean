@@ -1,9 +1,9 @@
 module
-
 public import EN.Certificate.ReplayResidualRows.Merge08Part0003FoldSplitSteps000To005
 
 @[expose] public section
 
+section
 namespace EN.Certificate.ReplayResidualRows.Merge08Part0003
 
 set_option maxRecDepth 150000
@@ -26,3 +26,4 @@ theorem dataRowsMatch : EN.Certificate.DataOnlyMerge.mergeCollectedSlices EN.Cer
       (schedule.drop 1) EN.Certificate.ReplayResidualRows.Merge08Part0003Slice000.checked FoldSplit.foldAt001)
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003
+end
