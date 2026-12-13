@@ -1,0 +1,28 @@
+name: Prepare optimized Lean proof
+on:
+  push:
+    branches: [prepare-replay-20261212]
+    paths: ['replay-build/request.json']
+
+permissions:
+  contents: write
+
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out the pinned preparation script
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: replay-build
+      - name: Reproduce the source digest and assemble pinned Lean packages
+        run: python3 -u replay-build/prepare.py replay-build/request.json
+      - name: Push this repository's candidate to a new branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C publish remote get-url origin)" = "https://github.com/$GITHUB_REPOSITORY.git"
+          git -C publish -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/palomar-replay-20261212
