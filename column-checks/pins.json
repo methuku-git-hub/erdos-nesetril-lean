@@ -1,0 +1,54 @@
+{
+  "packages": {
+    "enReleaseFoundation": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-foundation",
+      "commit": "e46b4cc97072048b2ddcc003eb45420e68a0f30f"
+    },
+    "enReleaseBlocks000_325": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-000-325",
+      "commit": "1f9fbd142ae7823af711d639a5a4ef73fca712ac",
+      "before": "423c97afe05e9c688631eddd00d34329a6e13abbe7467c511d0b2db3173da20f",
+      "after": "22802cca181e442098c27bb8dfbe454ed52c66942ca71edad7ac6f5c45048dce"
+    },
+    "enReleaseBlocks326_337": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-326-337",
+      "commit": "69163038a903dba9df25311b172d8d168ef10845",
+      "before": "bde5cc85a25598cb7f28c1fd7b0b9ed6a18f1001fb987751251e910a7b6fb486",
+      "after": "304af4e7cfd0aef375077d84b1ddf6126470677b2ab3bff9f39453d480e78e96"
+    },
+    "enReleaseBlocks338_345": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-338-345",
+      "commit": "2487ab10e5fa37c965d927545be4a40c31fb7baf",
+      "before": "fe42e1fe97cb5b950fd9b36e569f874863a8d748b5b50dd8c398313ae72c5a46",
+      "after": "6d447d59dca2a444b4c90ab8c4cde7bca4f542bd10b19d501fee4d25f14297ad"
+    },
+    "enReleaseBlocks346_350": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-346-350",
+      "commit": "f79e9e0a1f421bb536801a3f67221927d94cec0c",
+      "before": "d854efd977625968ed5769282e73d3fbfb13b57dfc3232afcb2c52f080e39656",
+      "after": "5e562bd0b423f49e73242f2bb30994cda22b6daed2721a5cc44797340092fded"
+    },
+    "enReleaseDegreeEvidence": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-degree-evidence",
+      "commit": "bfcc30f2eda3e5d06916e180e4c7bada25138d61"
+    },
+    "enReleaseMain": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean",
+      "commit": "da9b67eb30d59598f374fffa10614dd072a440c0"
+    }
+  },
+  "sha256": "0b9449bfb70bcb71ef17cff04f02b11d249888c7f76f81d67ad14862b75e12ef",
+  "changes": {
+    "upper": 7172,
+    "upper_entries": 973144,
+    "direct_upper": 4135,
+    "direct_terms": 605130,
+    "old_slices": 11520,
+    "new_slices": 6250,
+    "full": 980,
+    "full_entries": 342950,
+    "direct_full": 368,
+    "coefficient_modules": 767,
+    "lookup_modules": 19
+  }
+}
