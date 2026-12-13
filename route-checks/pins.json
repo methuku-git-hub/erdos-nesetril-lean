@@ -1,0 +1,61 @@
+{
+  "packages": {
+    "enReleaseFoundation": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-foundation",
+      "commit": "e46b4cc97072048b2ddcc003eb45420e68a0f30f"
+    },
+    "enReleaseBlocks000_325": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-000-325",
+      "commit": "e228c0d26a78e9611c8a4c6f63719c0a90457c0e",
+      "before": "22802cca181e442098c27bb8dfbe454ed52c66942ca71edad7ac6f5c45048dce",
+      "after": "e064869a2b457ba259b2448e77b0ac279f0b4ea2dcc546abdbd190222288140a"
+    },
+    "enReleaseBlocks326_337": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-326-337",
+      "commit": "82fd78822e1a46aa788a152145ff8d5e381c021a",
+      "before": "304af4e7cfd0aef375077d84b1ddf6126470677b2ab3bff9f39453d480e78e96",
+      "after": "bba51744ca0fd160880a6dd730f5bc22044dfb13151c5f53d01a3ea3c82c00ca"
+    },
+    "enReleaseBlocks338_345": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-338-345",
+      "commit": "6d7de4d670434b628d1356baa43c79f716c9976d",
+      "before": "6d447d59dca2a444b4c90ab8c4cde7bca4f542bd10b19d501fee4d25f14297ad",
+      "after": "66a58d68e729dd08ca636c0042ea370f5719aa3cd922207c5ff48fd65d5c1533"
+    },
+    "enReleaseBlocks346_350": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-346-350",
+      "commit": "23c4b7491130276633c6b52a2c47e66a3f8eecae",
+      "before": "5e562bd0b423f49e73242f2bb30994cda22b6daed2721a5cc44797340092fded",
+      "after": "54da8c9a95f7e0d0dd06df51f97507dc52eee10ebdf207f4b9a8449314954c0e"
+    },
+    "enReleaseDegreeEvidence": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean-degree-evidence",
+      "commit": "bfcc30f2eda3e5d06916e180e4c7bada25138d61"
+    },
+    "enReleaseMain": {
+      "repository": "methuku-git-hub/erdos-nesetril-lean",
+      "commit": "de130bfa09a1160ff183b5dd228d2a6def65aa00"
+    }
+  },
+  "changes": {
+    "helpers": 4,
+    "new_packed_tables": 23,
+    "packed_files": 391,
+    "sections": 41455,
+    "rows": 4736,
+    "cells": 627638,
+    "route_files": 1199,
+    "unchanged_tiny_files": 3,
+    "treeProgram": 6309,
+    "proof_files": 874,
+    "checkedMark": 134974,
+    "treeMask": 79464
+  },
+  "before": "0b9449bfb70bcb71ef17cff04f02b11d249888c7f76f81d67ad14862b75e12ef",
+  "after": "1553f3eb3ca9ed4dbb57cb64e5c0b1ba479cfdcb3f060bbd577901632b9ae83f",
+  "stats": {
+    "modules": 11543,
+    "bytes": 1372680062,
+    "max_lines": 9111
+  }
+}
