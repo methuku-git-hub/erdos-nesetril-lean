@@ -1,0 +1,52 @@
+[
+  {
+    "name": "enReleaseBlocks000_325",
+    "repo": "methuku-git-hub/erdos-nesetril-lean-blocks-000-325",
+    "base": "091e66f12376d021400c83596be4b57def90db43",
+    "result": "af1f407903d3c8fe5e1a7755b7669701a46f821d",
+    "sha256": "1bbb9171a72aa4b931d2ded0293a84c04d4954190be35ac22045c6c9765bbcd1",
+    "files": 49,
+    "removed": 2770,
+    "job": 49179224786
+  },
+  {
+    "name": "enReleaseBlocks326_337",
+    "repo": "methuku-git-hub/erdos-nesetril-lean-blocks-326-337",
+    "base": "d0eb6fbe21edbd3aa78606faf192be6e73e200bf",
+    "result": "58812f40dba97a18fca7cd089a168f5b9dc74ba9",
+    "sha256": "03873110811689dc4a2e617b0a09274cf1661f7ddeab306bc8180e90e17e1214",
+    "files": 14,
+    "removed": 265,
+    "job": 49179116833
+  },
+  {
+    "name": "enReleaseBlocks338_345",
+    "repo": "methuku-git-hub/erdos-nesetril-lean-blocks-338-345",
+    "base": "7212f57b5aff96094849716fa2525f30d74cd662",
+    "result": "982672fbf6916b3e08c5f1beb1f48da8c7eb652e",
+    "sha256": "ab6eca3359ac0d23eb82a7e344b9403afe38463d15ee52e6283897e5fd835474",
+    "files": 174,
+    "removed": 14093,
+    "job": 49179235525
+  },
+  {
+    "name": "enReleaseBlocks346_350",
+    "repo": "methuku-git-hub/erdos-nesetril-lean-blocks-346-350",
+    "base": "19f9da8485fcaa9f2db2ecccae842bd18a9d8fb5",
+    "result": "da5232a796266152cc08bf48cdea262035cfee3c",
+    "sha256": "65d42359e58bd6d5fd674ae41372027550dd3999834f3b595851fc7ba20976b7",
+    "files": 47,
+    "removed": 2829,
+    "job": 49179212647
+  },
+  {
+    "name": "enReleaseMain",
+    "repo": "methuku-git-hub/erdos-nesetril-lean",
+    "base": "c2b87251c03e7435d1671b062fe639c49e4c04a2",
+    "result": "39a122145df4f307f9654d4ccda23b9bbd3c5f35",
+    "sha256": "12dd0342aa907913f8058a55617d89f52a6ed09528c0e8a27f5173c3797e2db0",
+    "files": 233,
+    "removed": 67687,
+    "job": 49179200411
+  }
+]

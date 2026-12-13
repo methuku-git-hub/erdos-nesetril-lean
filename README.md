@@ -58,6 +58,8 @@ In 15 blocks, the proof selects pages of representative keys and coordinates by 
 
 For each of 10,452 pages, Lean checks that the list of recorded coordinates equals the list obtained by reading the coordinates of the representatives in order. The theorem `Array.toList_inj` then gives the required equality of arrays. The [coordinate checks](coordinate-checks/CHECKS.md) include a reproducible transformation of the earlier proof, local timings and the axiom audit.
 
+In each merge module, if two proofs require the length of the same list of coefficients, they now use a single proof of that equality. The [source checks and timings](length-checks/CHECKS.md) describe how the proof references were matched and tested.
+
 On Linux with bubblewrap, compare the proof with the standalone statement by running `lake comparator --config comparator.json --paranoid`.
 
 ## Sources and attribution
