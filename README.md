@@ -54,6 +54,8 @@ For groups of at most 32 relabelling witnesses, Lean checks the conjunction of t
 
 For the seven-vertex graph catalogue, Lean verifies a table of 1,044 masks stored in 21-bit fields. In six blocks of the rational certificate, Lean also verifies 262,987 representative indices stored in 16-bit fields against the original routes. The [lookup proofs and measurements](lookup-checks/CHECKS.md) describe the equivalences, local timings and independent checks.
 
+In 15 blocks, the proof selects pages of representative keys and coordinates by a balanced sequence of comparisons. Lean proves that each lookup agrees with the original array lookup for every natural index, including indices outside the array. The largest table has 1,040 pages, so at most 11 comparisons select a page after the range check. The certificate entries and the statements of the route lemmas are unchanged.
+
 On Linux with bubblewrap, compare the proof with the standalone statement by running `lake comparator --config comparator.json --paranoid`.
 
 ## Sources and attribution
