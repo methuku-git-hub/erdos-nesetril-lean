@@ -51,6 +51,18 @@ def compare(before,after,tag,counts):
         assert before.count(term)==after.count(term),term
     assert not re.search(r'\b(sorry|sorryAx|admit|native_decide|axiom|unsafe|implemented_by|run_tac)\b',after)
 
+def named_uses(f,raw):
+    if b'.representative' not in raw:return set()
+    uses=set()
+    for explicit,chunk in re.findall(rb'\b(?:(Block\d+)\.)?Representatives(\d+)\.representative\d+\b',raw):
+        if explicit:
+            block=explicit.decode()
+        else:
+            assert f.name=='Representatives.lean' and re.fullmatch(r'Block\d+',f.parent.name),f
+            block=f.parent.name
+        uses.add(block+'.Representatives'+chunk.decode())
+    return uses
+
 def generate(root,name,spec):
     tag=name.removeprefix('enReleaseBlocks')
     assert re.fullmatch(r'\d{3}_\d{3}',tag)
@@ -62,17 +74,14 @@ def generate(root,name,spec):
     references=set()
     for f in files(root):
         raw=f.read_bytes()
-        if b'representative' not in raw:continue
-        if b'.representative' in raw:
-            for i in re.findall(rb'\bRepresentatives(\d+)\.representative\d+\b',raw):
-                references.add(i.decode())
+        references.update(named_uses(f,raw))
     # Keep any chunk referred to individually, including fallback representatives.
     counts=Counter()
     recount=Counter()
     changed=[]
     for f in sorted((root/'ENReplay/Batches').glob('ProofsBlock*/B*.lean')):
         s=f.read_text()
-        exclude={n for n,_,_ in SECTION.findall(s) if n.split('.Representatives')[-1] in references}
+        exclude={n for n,_,_ in SECTION.findall(s) if n.removeprefix('EN.Certificate.ReplayFlagActions.') in references}
         t=transform(s,tag,counts,exclude)
         if s==t:continue
         compare(s,t,tag,recount)

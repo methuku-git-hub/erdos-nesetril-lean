@@ -22,9 +22,9 @@ def audit():
             edges[m]=[q.decode() for q in re.findall(rb'^(?:(?:public|meta|private|all) +)*import +(?:all +)?([\w.]+)',raw,re.M)]
             if b'representative' in raw:
                 text=raw.decode()
-                for i in re.findall(r'\bRepresentatives(\d+)\.representative\d+\b',text):ref.add(i)
+                ref.update(named_uses(f,raw))
                 for n,_,body in SECTION.findall(text):
-                    if 'WitnessPack' in body:seen.add(n.split('.Representatives')[-1])
+                    if 'WitnessPack' in body:seen.add(n.removeprefix('EN.Certificate.ReplayFlagActions.'))
     assert not ref & seen,ref & seen
     for m,ds in edges.items():
         for q in ds:
@@ -35,6 +35,6 @@ def audit():
     for m in reversed(order):
         if m in active:active.update(edges[m])
     assert set(order)-active=={'EN','ENPalomar.Challenge'}
-    print('GRAPH',len(edges),len(active),'EXTERNAL CHUNKS',sorted(ref))
+    print('GRAPH',len(edges),len(active),'EXTERNAL CHUNKS',len(ref))
     print('REPLAY',json.dumps(dict(total),sort_keys=True))
 if __name__=='__main__':audit()
