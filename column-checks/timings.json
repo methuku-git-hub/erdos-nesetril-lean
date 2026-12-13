@@ -1,0 +1,107 @@
+[
+  {
+    "module": "ENReplay.Coefficients.Block312UpperMerge02Part0002",
+    "base": [
+      {
+        "compile_cpu_seconds": 7.36,
+        "compiler_peak_bytes": 2053832704,
+        "kernel_milliseconds": 3847,
+        "load_milliseconds": 3635,
+        "declarations": 154
+      },
+      {
+        "compile_cpu_seconds": 7.752,
+        "compiler_peak_bytes": 1893122048,
+        "kernel_milliseconds": 3081,
+        "load_milliseconds": 12081,
+        "declarations": 154
+      }
+    ],
+    "candidate": [
+      {
+        "compile_cpu_seconds": 7.892,
+        "compiler_peak_bytes": 1984380928,
+        "kernel_milliseconds": 4010,
+        "load_milliseconds": 10341,
+        "declarations": 145
+      },
+      {
+        "compile_cpu_seconds": 7.678,
+        "compiler_peak_bytes": 1962115072,
+        "kernel_milliseconds": 4385,
+        "load_milliseconds": 12869,
+        "declarations": 145
+      }
+    ]
+  },
+  {
+    "module": "ENReplay.Coefficients.Block338UpperMerge00Part0008",
+    "base": [
+      {
+        "compile_cpu_seconds": 23.41,
+        "compiler_peak_bytes": 2280767488,
+        "kernel_milliseconds": 21427,
+        "load_milliseconds": 5009,
+        "declarations": 238
+      },
+      {
+        "compile_cpu_seconds": 24.666,
+        "compiler_peak_bytes": 2154168320,
+        "kernel_milliseconds": 20842,
+        "load_milliseconds": 3986,
+        "declarations": 238
+      }
+    ],
+    "candidate": [
+      {
+        "compile_cpu_seconds": 18.583,
+        "compiler_peak_bytes": 2147450880,
+        "kernel_milliseconds": 14334,
+        "load_milliseconds": 10307,
+        "declarations": 196
+      },
+      {
+        "compile_cpu_seconds": 16.533,
+        "compiler_peak_bytes": 2113470464,
+        "kernel_milliseconds": 12311,
+        "load_milliseconds": 6337,
+        "declarations": 196
+      }
+    ]
+  },
+  {
+    "module": "ENReplay.Coefficients.Block350Merge00Part0043",
+    "base": [
+      {
+        "compile_cpu_seconds": 58.012,
+        "compiler_peak_bytes": 2244673536,
+        "kernel_milliseconds": 59910,
+        "load_milliseconds": 6523,
+        "declarations": 394
+      },
+      {
+        "compile_cpu_seconds": 55.321,
+        "compiler_peak_bytes": 2147762176,
+        "kernel_milliseconds": 45343,
+        "load_milliseconds": 8386,
+        "declarations": 394
+      }
+    ],
+    "candidate": [
+      {
+        "compile_cpu_seconds": 44.893,
+        "compiler_peak_bytes": 2159591424,
+        "kernel_milliseconds": 37733,
+        "load_milliseconds": 8969,
+        "declarations": 260
+      },
+      {
+        "compile_cpu_seconds": 35.052,
+        "compiler_peak_bytes": 2354331648,
+        "kernel_milliseconds": 31530,
+        "load_milliseconds": 8464,
+        "declarations": 260
+      }
+    ]
+  }
+]
