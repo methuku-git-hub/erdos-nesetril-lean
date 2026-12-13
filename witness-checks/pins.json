@@ -1,0 +1,22 @@
+{
+  "enReleaseBlocks000_325": {
+    "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-000-325",
+    "commit": "20d409d16d77d417682fe39ed173b6e7620d711a",
+    "digest": "e40674a6af338f2eca91fdd20757e085e9097aff64e780d67698607cda3c2348"
+  },
+  "enReleaseBlocks326_337": {
+    "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-326-337",
+    "commit": "cb65180b829ae2ceaa268af3578a2f27931eb839",
+    "digest": "ebe0f818bcdb5e090e564691552190f976542fcfe6e598859611cf6c7fb7897b"
+  },
+  "enReleaseBlocks338_345": {
+    "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-338-345",
+    "commit": "bcc65c7ac4a214760f68e6aec940c3b5b6134f29",
+    "digest": "137682e2b7ecc5d387bcc76045920e69ae8b87e39f00d93751d1020d3b9283b8"
+  },
+  "enReleaseBlocks346_350": {
+    "repository": "methuku-git-hub/erdos-nesetril-lean-blocks-346-350",
+    "commit": "2ca8740736738ff46d2f43f6d8e83f1e83e45bf9",
+    "digest": "546f7f4d6b3f77ca767806d77551b7f426306820108cf29a81258d2b36305dfa"
+  }
+}

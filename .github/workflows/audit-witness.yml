@@ -1,0 +1,59 @@
+name: Audit grouped witness inputs
+on:
+  push:
+    branches: [test-witness-batches-20261213]
+    paths: ['.github/workflows/audit-witness.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Read enReleaseBlocks000_325
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: methuku-git-hub/erdos-nesetril-lean-blocks-000-325
+          ref: 20d409d16d77d417682fe39ed173b6e7620d711a
+          path: trees/enReleaseBlocks000_325
+          persist-credentials: false
+      - name: Read enReleaseBlocks326_337
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: methuku-git-hub/erdos-nesetril-lean-blocks-326-337
+          ref: cb65180b829ae2ceaa268af3578a2f27931eb839
+          path: trees/enReleaseBlocks326_337
+          persist-credentials: false
+      - name: Read enReleaseBlocks338_345
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: methuku-git-hub/erdos-nesetril-lean-blocks-338-345
+          ref: bcc65c7ac4a214760f68e6aec940c3b5b6134f29
+          path: trees/enReleaseBlocks338_345
+          persist-credentials: false
+      - name: Read enReleaseBlocks346_350
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: methuku-git-hub/erdos-nesetril-lean-blocks-346-350
+          ref: 2ca8740736738ff46d2f43f6d8e83f1e83e45bf9
+          path: trees/enReleaseBlocks346_350
+          persist-credentials: false
+      - name: Read enReleaseDegreeEvidence
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: methuku-git-hub/erdos-nesetril-lean-degree-evidence
+          ref: bfcc30f2eda3e5d06916e180e4c7bada25138d61
+          path: trees/enReleaseDegreeEvidence
+          persist-credentials: false
+      - name: Read enReleaseFoundation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: methuku-git-hub/erdos-nesetril-lean-foundation
+          ref: e46b4cc97072048b2ddcc003eb45420e68a0f30f
+          path: trees/enReleaseFoundation
+          persist-credentials: false
+      - name: Reconstruct ordered witnesses and verify imports
+        run: python3 -u witness-checks/audit.py
