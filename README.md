@@ -42,7 +42,9 @@ lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution
 
 ## Verification
 
-The [axiom audit](evidence/axioms.txt) for the preceding source layout found that `EN.erdosNesetrilLarge` and `EN.mainInequality` depend only on `propext`, `Classical.choice`, and `Quot.sound`. This branch groups certificate checks into larger modules and shares proofs of repeated pattern keys. The theorem statement and the permitted axioms are unchanged. A complete verification of this branch is pending.
+The [axiom audit](evidence/axioms.txt) for [the original layout](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/1f68c72a5822d28d025aaedbd535a3eb2752f6d3) found that `EN.erdosNesetrilLarge` and `EN.mainInequality` depend only on `propext`, `Classical.choice`, and `Quot.sound`. The theorem statement and the permitted axioms are unchanged. Full verification of this branch is pending.
+
+This branch uses a sequential traversal of the 980 full-width matrix rows. For 4,503 rows in which the orbit indices are distinct, it collects the pattern coefficients directly. In 19 blocks, Lean proves that the column computed from packed images agrees with the column obtained by applying the original action. The [generator and independent arithmetic check](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/f45b71dc93598af8ddd26ead25024ec25c05b013/column-checks) reproduce this layout from [the earlier preflight revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/da9b67eb30d59598f374fffa10614dd072a440c0).
 
 On Linux with bubblewrap, compare the proof with the standalone statement by running `lake comparator --config comparator.json --paranoid`.
 

@@ -50,7 +50,7 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers: []
-  notes: The preceding source layout passed a local build and transitive axiom audit. This optimized layout has passed selected Lean checks and exact coefficient comparisons. Full verification is pending.
+  notes: Selected Lean checks passed for the revised certificate replay. An independent arithmetic check covered 8,152 rows of 35 blocks. Full verification of this revision is pending.
 alignment:
   namespace: EN
   statements:
