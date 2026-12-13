@@ -4,6 +4,9 @@ def audit():
     if not __debug__: raise RuntimeError("Enable assertions")
     directory=Path("trees")
     config=json.loads((HERE/'pins.json').read_text())
+    if len(sys.argv)>1:
+        assert sys.argv[1] in ('marks','masks')
+        for spec in config.values():spec['pack_masks']=sys.argv[1]=='masks'
     total=Counter()
     for name,spec in config.items():
         result,_=generate(directory/name,name,spec)

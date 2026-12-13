@@ -1,4 +1,4 @@
-name: Audit grouped witness inputs
+name: Check eligible witness groups
 on:
   push:
     branches: [test-witness-batches-20261213]
@@ -7,13 +7,18 @@ permissions:
   contents: read
 jobs:
   audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [marks, masks]
+    name: Check ${{ matrix.policy }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Check Python sources
+      - name: Check the generator
         run: python3 -m compileall -q witness-checks
       - name: Read enReleaseBlocks000_325
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -58,6 +63,6 @@ jobs:
           path: trees/enReleaseFoundation
           persist-credentials: false
       - name: Verify witness uses in coordinate tables, representatives and proof imports
-        run: python3 -u witness-checks/audit.py
+        run: python3 -u witness-checks/audit.py ${{ matrix.policy }}
       - name: Reconstruct the coefficient tables from the ordered witnesses
         run: python3 -u witness-checks/coefficients.py trees

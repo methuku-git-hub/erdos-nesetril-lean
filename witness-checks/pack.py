@@ -11,7 +11,7 @@ SECTION=re.compile(r'^namespace (EN\.Certificate\.ReplayFlagActions\.(Block\d+)\
 def support(tag):
     return (HERE/'Pack.lean.in').read_text().replace('PACKAGE',tag)
 
-def transform(s,tag,counts,exclude=frozenset()):
+def transform(s,tag,counts,exclude=frozenset(),*,pack_masks=True):
     scope='WitnessPack'+tag
     def part(m):
         ns,block,body=m.groups()
@@ -24,6 +24,8 @@ def transform(s,tag,counts,exclude=frozenset()):
         assert part[1].split(', ')==ids and len(set(ids))==len(ids)
         assert len(rows)<=32
         exprs=[z[2] for z in rows]
+        if any(x.startswith('treeProgramRepresentative ') for x in exprs):return m[0]
+        if not pack_masks and not any(x.startswith('checkedMarkRepresentative ') for x in exprs):return m[0]
         calls=',\n    '.join(scope+'.defer ('+x+')' for x in exprs)
         replacement=('noncomputable def representativesPart :\n'
             '    Array (VerifiedFlagAction.Representative block root flagsPresent) :=\n'

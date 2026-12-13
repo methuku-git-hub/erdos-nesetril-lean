@@ -85,13 +85,17 @@ def generate(root,name,spec):
     for f in sorted((root/'ENReplay/Batches').glob('ProofsBlock*/B*.lean')):
         s=f.read_text()
         exclude={n for n,_,_ in SECTION.findall(s) if n.removeprefix('EN.Certificate.ReplayFlagActions.') in references}
-        t=transform(s,tag,counts,exclude)
+        t=transform(s,tag,counts,exclude,pack_masks=spec['pack_masks'])
         if s==t:continue
         compare(s,t,tag,recount)
         assert len(t.encode())<=len(s.encode())
         f.write_text(t)
         changed.append(str(f.relative_to(root)))
-    assert counts['files']==len(changed)>0
+    assert counts['files']==len(changed)
+    if not changed:
+        assert not spec['pack_masks'] and tag=='338_345'
+        print('UNCHANGED',name,flush=True)
+        return {'digest':spec['digest'],'counts':{},'references':sorted(references)},[]
     assert counts['witnesses']==recount['witnesses'] and counts['parts']==recount['parts']
     helper='ENReplay.WitnessPack'+tag
     target=root/(helper.replace('.','/')+'.lean')
@@ -117,7 +121,7 @@ def stage():
     name,spec=next((k,v) for k,v in config.items() if v['repository']==os.environ['GITHUB_REPOSITORY'])
     assert git('rev-parse','HEAD')==spec['commit'] and not git('status','--porcelain')
     result,changed=generate(Path('package'),name,spec)
-    assert result==spec['result']
+    assert changed and result==spec['result']
     git('add','--','ENReplay','modules.txt')
     assert sorted(git('diff','--cached','--name-only').splitlines())==sorted(changed)
     git('-c','user.name=github-actions[bot]','-c',
