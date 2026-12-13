@@ -9,13 +9,13 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 [[require]]
 name = "enReleaseBlocks000_325"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-000-325.git"
-rev = "20d409d16d77d417682fe39ed173b6e7620d711a"
+rev = "0e0fcfd198f31f4428e8af26cf8a8ce9e984cf4e"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseBlocks326_337"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-326-337.git"
-rev = "cb65180b829ae2ceaa268af3578a2f27931eb839"
+rev = "0c74be3faf188f7cf600eb8e01f95cc3b2752ef5"
 options = { enShared = "true" }
 
 [[require]]
@@ -27,7 +27,7 @@ options = { enShared = "true" }
 [[require]]
 name = "enReleaseBlocks346_350"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-346-350.git"
-rev = "2ca8740736738ff46d2f43f6d8e83f1e83e45bf9"
+rev = "3efe53c75d51f6de1c4ec21835e275055685a6e0"
 options = { enShared = "true" }
 
 [[require]]
