@@ -1,0 +1,36 @@
+name: Compare Lean witness checks
+on:
+  push:
+    branches: [test-witness-batches-20261213]
+    paths: ['.github/workflows/compare-witness.yml']
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      LEAN_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          nproc
+          df -h .
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake --version
+      - name: Restore Mathlib and the pinned dependencies
+        run: |
+          set -euo pipefail
+          lake exe cache get >"$RUNNER_TEMP/restore.log" 2>&1 || { tail -c 2200 "$RUNNER_TEMP/restore.log"; exit 1; }
+          tail -c 400 "$RUNNER_TEMP/restore.log"
+          df -h .
+      - name: Compare individual and grouped checks on two blocks
+        run: python3 -u witness-checks/test.py

@@ -1,0 +1,36 @@
+module
+public import EN.Certificate.ReplayRepresentativeBuilders
+
+@[expose] public section
+namespace EN.Certificate.WitnessPackPACKAGE
+
+/-- Store a Boolean check with the construction that requires it. -/
+structure Entry (α : Type) where
+  test : Bool
+  finish : test = true → α
+
+def defer {α : Type} {b : Bool} (f : b = true → α) : Entry α := ⟨b, f⟩
+
+def valid {α : Type} : List (Entry α) → Bool
+  | [] => true
+  | x :: xs => x.test && valid xs
+
+/-- The proof for a batch supplies the original proof required by each entry.
+    Every entry is used once and its position is preserved. -/
+def collect {α : Type} : (xs : List (Entry α)) → valid xs = true → List α
+  | [], _ => []
+  | x :: xs, h =>
+    let p : x.test = true ∧ valid xs = true := Bool.and_eq_true_iff.mp h
+    x.finish p.1 :: collect xs p.2
+
+def build {α : Type} (xs : List (Entry α)) (h : valid xs = true) : Array α :=
+  (collect xs h).toArray
+
+theorem count {α : Type} (xs : List (Entry α)) (h : valid xs = true) :
+    (collect xs h).length = xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [collect, List.length_cons, ih]
+
+end EN.Certificate.WitnessPackPACKAGE
