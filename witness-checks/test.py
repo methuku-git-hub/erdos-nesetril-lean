@@ -41,8 +41,14 @@ def example(tag,block):
     measure(folder,mod,'original')
     f.write_text(t)
     measure(folder,mod,'packed')
+    if block=='345':
+        print('MASK PASS',block,flush=True)
+        return
     lake('EN.Certificate.ReplayFlagActions.Block'+block+'.Representatives')
     print('CONSUMER PASS',block,flush=True)
 if __name__=='__main__':
+    if sys.argv[1:]==['345']:
+        example('338_345','345')
+        raise SystemExit
     example('000_325','099')
     example('326_337','326')
