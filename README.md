@@ -48,6 +48,8 @@ This branch uses a sequential traversal of the 980 full-width matrix rows. For 4
 
 In 50 blocks, Lean now checks the route from each pair of flags to its representative by traversing each stored row once. The proof for each row establishes the original indexed statement for every column. For 220,747 representatives, the list of pattern keys is obtained directly from the checked relabelling witnesses. The [generator and checks](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/9b427e6b4fa77e791729536364c74937dccb3f08/route-checks/CHECKS.md) document these changes relative to the [column-check revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/de130bfa09a1160ff183b5dd228d2a6def65aa00).
 
+For the rational coefficient sums, Lean checks an explicit order for merging two lists. When the next instruction calls for addition, Lean verifies that the pattern keys agree. The proof establishes that every merge preserves the coefficient of each pattern and the set of keys, for any sequence of instructions. Combining files imported by the same parent reduces the number of modules needed to build the solution from 11,541 to 9,244. The [reproduction instructions and checks](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/23a057ef5fab05639f4bc0c05cab3218e82596f4/merge-checks/CHECKS.md) describe the changes and the scope of the tests.
+
 On Linux with bubblewrap, compare the proof with the standalone statement by running `lake comparator --config comparator.json --paranoid`.
 
 ## Sources and attribution
