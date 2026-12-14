@@ -1,8 +1,6 @@
 # A proof of the Erdős–Nešetřil conjecture for large $\Delta$
 
-**Paper author:** Abhishek Methuku.
-
-This repository formalizes Theorem 1.2 of the paper in Lean 4 and Mathlib, including the weighted inequality in Proposition 3.6 and its exact rational certificate. The main declaration is `EN.erdosNesetrilLarge`.
+This repository formalizes Theorem 1.2 of the paper in Lean 4 and Mathlib, including the weighted inequality in Proposition 3.5 of the current manuscript. The formalization follows the 9 December 2026 revision, where the same inequality is Proposition 3.6. The main declaration is `EN.erdosNesetrilLarge`.
 
 ## Abstract
 
@@ -23,11 +21,13 @@ def ErdosNesetrilLarge : Prop :=
 
 ### Proof entry point
 
-[`ENPalomar/Solution.lean`](ENPalomar/Solution.lean) proves `EN.mainInequality`, the weighted loss inequality in Proposition 3.6, and applies it to obtain `EN.erdosNesetrilLarge`.
+[`ENPalomar/Solution.lean`](ENPalomar/Solution.lean) proves `EN.mainInequality`, the weighted loss inequality in Proposition 3.5, and applies it to obtain `EN.erdosNesetrilLarge`.
 
 ## Certificate and data
 
-The [companion certificate repository](https://github.com/methuku-git-hub/erdos-nesetril-certificate) holds the exact rational certificate used by Lean, the indexed data, independent Python checkers, and SHA-256 checksums.
+Lean replays the [earlier certificate](https://github.com/methuku-git-hub/erdos-nesetril-certificate/tree/e6f11be446292d313907664313ac63e169131d22) with 351 lists. The [certificate accompanying the current manuscript](https://github.com/methuku-git-hub/erdos-nesetril-certificate/tree/eb1734a8ab5c4a1798afe252eeff59ba65840e30) has 207 lists, 15,242 square vectors and two independent Python checkers. Both certificates give the same weighted inequality with the same slack.
+
+To pass to the current certificate, discard 144 lists whose gluing matrices vanish. In 70 of the remaining lists, delete inactive positions with no active neighbour. When two flags become identical, add their coordinates in each square vector. This preserves the contribution of every square. The Lean proof uses the earlier data and arguments. The two Python programs check the 207-list certificate directly.
 
 ## Building
 
@@ -48,4 +48,4 @@ On Linux with bubblewrap, compare the proof with the standalone statement by run
 
 ## Sources and attribution
 
-The mathematical source is Theorem 1.2 and Proposition 3.6 of Abhishek Methuku’s manuscript. The Lean formalization uses the 9 December 2026 revision, whose TeX source has SHA-256 digest `b0ecd05d0009c682d4f2815e1db5f6029a42730a0e1e2ad1e48a3754feb25c21`. Methuku supplied the manuscript and directed the formalization. OpenAI Codex assisted with the Lean implementation and its checks. [Project metadata](formalization.yaml) records the scope and provenance.
+Abhishek Methuku supplied the 9 December 2026 manuscript and directed the formalization. The TeX source for that revision has SHA-256 digest `b0ecd05d0009c682d4f2815e1db5f6029a42730a0e1e2ad1e48a3754feb25c21`. OpenAI Codex assisted with the Lean implementation and its checks. [Project metadata](formalization.yaml) records the scope and provenance.
