@@ -1,5 +1,7 @@
 # Faster degree checks for the Erdős–Nešetřil formalization
 
+This report concerns the [previous degree revision](https://github.com/methuku-git-hub/erdos-nesetril-lean-degree-evidence/tree/1e3bc00982fef67e29032cccbb9218c2a280c6c9). To reproduce it, use [the corresponding proof revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/bf55a1dbba1a859c557b869bb6d5249d2694a7f8). See [the compact degree checks](../compact-checks/CHECKS.md) for the current revision.
+
 The sample of 24 degree batches used **1,867.8 CPU seconds** in the pinned source and **618.0 CPU seconds** with the new proofs. Building all 17 new modules added **177.4 CPU seconds**. Charging the entire setup cost to these 24 batches gives a **57.4% reduction**. No result here predicts a full Palomar runtime.
 
 The [degree package](https://github.com/methuku-git-hub/erdos-nesetril-lean-degree-evidence/tree/1e3bc00982fef67e29032cccbb9218c2a280c6c9) replaces [the previous version](https://github.com/methuku-git-hub/erdos-nesetril-lean-degree-evidence/tree/fb33b9397218fd267a94d567d76e304d6efb39ad). The parent proof revision [65f24d7](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/65f24d7e2560801febc81bd25472d0bb36d12695) already includes [page lookups](../lookup-checks/), [list-based coordinate checks](../coordinate-checks/CHECKS.md) and [shared length proofs](../length-checks/CHECKS.md). The only build change in this revision is the degree package pin. The theorem, challenge and full comparator configuration are unchanged.

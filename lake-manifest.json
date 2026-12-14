@@ -163,10 +163,10 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "1e3bc00982fef67e29032cccbb9218c2a280c6c9",
+      "rev": "6d43d8285d8a54d648465de3d03c21594a710a82",
       "name": "enReleaseDegreeEvidence",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "1e3bc00982fef67e29032cccbb9218c2a280c6c9",
+      "inputRev": "6d43d8285d8a54d648465de3d03c21594a710a82",
       "inherited": false,
       "configFile": "lakefile.lean"
     },
