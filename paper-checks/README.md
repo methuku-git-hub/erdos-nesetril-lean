@@ -20,3 +20,16 @@ The script checks the SHA-256 digests in [compare_release.py](compare_release.py
 4. In [Merge.lean.in](Merge.lean.in), `EN.Certificate.Merge.transfer` proves that equality of the evaluated gluing entries under a projection implies equality of the two weighted sums of squares. The proof allows a many-to-one projection. Its axiom report contains only `propext`, `Classical.choice` and `Quot.sound`.
 
 The correspondence of the ZIP files, including the exhaustive entry comparison in item 2, is an external computation. The Lean tests check the supplied instances and the general algebraic identity. They do not parse or authenticate the ZIP files. None of these external comparisons is a hypothesis of the graph theorem.
+
+## Rational data and pattern equality
+
+Run `python3 paper-checks/check_literals.py` after checking out the dependencies. It reads the literal strings in the Lean sources. The scan found 13,970,856 fractions with positive denominators in lowest terms across 1,928 files. Of these, 7,399,361 have negative numerators and 259 are zero. All 8,930,594 keys with seven active vertices have zero leaf counts.
+
+The proof in [Rationals.lean.in](Rationals.lean.in) shows that the direct constructor agrees with `mkRat` for arbitrary coprime numerators and positive denominators. It also checks the revised decision procedure for equality and exercises the fallback for an unreduced fraction.
+
+```sh
+lake --fail-fast build EN.Certificate.Input ENReplay.ReplayLiteral
+d=$(mktemp -d)
+cp paper-checks/Rationals.lean.in "$d/Rationals.lean"
+lake env lean "$d/Rationals.lean"
+```

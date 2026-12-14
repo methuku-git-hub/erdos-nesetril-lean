@@ -1,0 +1,24 @@
+import EN.Certificate.Input
+import Init.Data.Rat.Lemmas
+import ENReplay.ReplayLiteral
+
+open EN.Certificate
+
+/-- Replacing normalization of a reduced rational by a constructor preserves its value. -/
+theorem canonicalLiteral (n : Int) (d : Nat) (nz : d ≠ 0) (h : n.natAbs.gcd d = 1) :
+    Rat.mk' n d nz h = mkRat n d :=
+  (Rat.normalize_eq_mk' n d nz h).symm.trans (Rat.normalize_eq_mkRat nz)
+
+theorem canonicalKey (a b : PatternKey) :
+    decide (a = b) = samePattern a b := by
+  apply Bool.eq_iff_iff.mpr
+  rw [samePattern_iff,decide_eq_true_eq]
+
+example : (indexRows% "-14 21 2;0 1 0;7 4 1;-2 3 3") =
+    [(2,mkRat (-2) 3),(0,mkRat 0 1),(1,mkRat 7 4),(3,mkRat (-2) 3)] := by decide +kernel
+example : (patternRows% "-3 5 2 0 1 0 5 4;0 1 1 3 2 1 0") =
+    [(⟨2,0,1,0,#[5,4]⟩,mkRat (-3) 5),(⟨1,3,2,1,#[0]⟩,mkRat 0 1)] := by decide +kernel
+example : ((⟨3,1,3,2,#[0,1,0]⟩ : PatternKey) ≠ ⟨3,1,3,2,#[0,1,1]⟩) := by decide +kernel
+example : ((⟨3,1,3,2,#[0,1,0]⟩ : PatternKey) ≠ ⟨3,1,3,2,#[0,1]⟩) := by decide +kernel
+#print axioms canonicalLiteral
+#print axioms canonicalKey

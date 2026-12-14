@@ -42,7 +42,7 @@ lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution
 
 Use `lake --fail-fast build EN` to include the fractional colouring and strong clique bound. The two declarations in [EN.lean](EN.lean) use the very same `EN.mainInequality`. For a shorter local check of the implication from that inequality, run `lake --fail-fast build EN.Paper.Fractional`.
 
-The [immutable main-proof revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/3cea8fb6806521e79be1efd509d521fd7737f6ae) is the one submitted for [preflight 13](https://github.com/methuku-git-hub/erdos-nesetril-lean/actions/runs/49405286810). The 5,189 Lean files reached by the solution are byte-for-byte identical here.
+The [immutable main-proof revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/3cea8fb6806521e79be1efd509d521fd7737f6ae) is the one submitted for [preflight 13](https://github.com/methuku-git-hub/erdos-nesetril-lean/actions/runs/49405286810). This revision additionally incorporates the [faster rational and equality checks](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/2140e190fb3933a4f7dafdd39e1a5fe48d58a50f). All 5,189 Lean files reached by the solution agree byte for byte with that optimized revision. The separate fractional target imports the same proof of the loss inequality.
 
 ## Following the proof
 
@@ -78,6 +78,7 @@ The solution imports 5,189 project modules, down from 5,493 in [the previous can
 * The certificate uses compact degree evidence, equality proofs for ordered and collected term lists, packed orbit indices, checked action images and balanced page lookups.
 * Representative and coordinate witnesses are batched, including the expanded flag pages. Coefficient merges use checked instructions, shared length proofs and indexed access to short slices.
 * The new assembly removes the zero blocks. Grouping 420 related files into 146 retains their proof bodies. The ordering calculation skips the leaf fold for seven active vertices. The merge still checks equality of the actual keys before adding coefficients.
+* The literal reader constructs reduced fractions directly with checked proofs of coprimality and nonzero denominator. Unreduced inputs still use `mkRat`. The pattern equality procedure checks the mask and marks before comparing the remaining fields, with `samePattern_iff` proving the equivalence.
 
 These changes reduce repeated work. They do not establish a wall-clock runtime for the complete comparator. The Lean toolchain, Mathlib revision, challenge, solution statement and permitted axioms are unchanged.
 
