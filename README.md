@@ -59,6 +59,10 @@ There is a representation difference. In 70 retained lists the Lean data keep re
 
 ## Changes for verification
 
+This branch changes two shared definitions from the [207-list revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/3cea8fb6806521e79be1efd509d521fd7737f6ae). All 13,970,856 rational literals in 1,928 source files are reduced. The elaborator constructs those rationals directly, with the kernel checking that the denominator is nonzero and the numerator and denominator are coprime. The ordinary normalising constructor remains available for unreduced input.
+
+The equality test for pattern keys checks the mask and marks first, followed by the active size and the list of leaf counts. The theorem `EN.Certificate.samePattern_iff` proves equivalence to equality of the records for arbitrary inputs. The certificate, graph argument, challenge, permitted axioms and verification workflow are unchanged. The tests on this branch are local samples. Full verification remains pending.
+
 The solution imports 5,189 project modules, down from 5,493 in [the previous candidate](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/de9989c3a83c71b01d46a7648e902ebd60e21586). The two other project modules are the convenience import `EN` and the separate comparator challenge. The longest source has 9,068 lines.
 
 * The certificate uses compact degree evidence, equality proofs for ordered and collected term lists, packed orbit indices, checked action images and balanced page lookups.
