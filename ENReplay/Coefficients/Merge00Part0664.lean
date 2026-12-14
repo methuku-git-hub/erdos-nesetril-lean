@@ -2,9 +2,7 @@ module
 meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import ENReplay.Coefficients.BlockSource033Rows000Count008
-public import EN.Certificate.ReplayResidualRows.BlockSource034
-public import EN.Certificate.ReplayResidualRows.BlockSource035
-public import EN.Certificate.ReplayResidualRows.BlockSource036
+public import EN.Certificate.ReplayVerifiedBlock.Block007
 public import ENReplay.Coefficients.BlockSource037Rows000Count008
 public import ENReplay.Coefficients.BlockSource038Rows000Count008
 

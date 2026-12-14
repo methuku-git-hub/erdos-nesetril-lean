@@ -2,27 +2,13 @@ module
 meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import EN.Certificate.ReplayResidualRows.BlockSource115
-public import EN.Certificate.ReplayResidualRows.BlockSource116
-public import EN.Certificate.ReplayResidualRows.BlockSource117
-public import EN.Certificate.ReplayResidualRows.BlockSource118
-public import EN.Certificate.ReplayResidualRows.BlockSource119
-public import EN.Certificate.ReplayResidualRows.BlockSource120
-public import EN.Certificate.ReplayResidualRows.BlockSource121
+public import EN.Certificate.ReplayVerifiedBlock.Block116
 public import EN.Certificate.ReplayResidualRows.BlockSource122
 public import ENReplay.Coefficients.BlockSource123Rows000Count008
-public import EN.Certificate.ReplayResidualRows.BlockSource124
-public import EN.Certificate.ReplayResidualRows.BlockSource125
-public import EN.Certificate.ReplayResidualRows.BlockSource126
-public import EN.Certificate.ReplayResidualRows.BlockSource127
-public import EN.Certificate.ReplayResidualRows.BlockSource128
-public import EN.Certificate.ReplayResidualRows.BlockSource129
+public import EN.Certificate.ReplayVerifiedBlock.Block124
 public import EN.Certificate.ReplayResidualRows.BlockSource130
 public import ENReplay.Coefficients.BlockSource131Rows000Count008
-public import EN.Certificate.ReplayResidualRows.BlockSource132
-public import EN.Certificate.ReplayResidualRows.BlockSource133
-public import EN.Certificate.ReplayResidualRows.BlockSource134
-public import EN.Certificate.ReplayResidualRows.BlockSource135
-public import EN.Certificate.ReplayResidualRows.BlockSource136
+public import EN.Certificate.ReplayVerifiedBlock.Block132
 
 @[expose] public section
 

@@ -5,22 +5,14 @@ public import EN.Certificate.ReplayResidualRows.BlockSource137
 public import EN.Certificate.ReplayResidualRows.BlockSource138
 public import ENReplay.Coefficients.BlockSource139Rows000Count008
 public import ENReplay.Coefficients.BlockSource140Rows000Count008
-public import EN.Certificate.ReplayResidualRows.BlockSource141
-public import EN.Certificate.ReplayResidualRows.BlockSource142
-public import EN.Certificate.ReplayResidualRows.BlockSource143
-public import EN.Certificate.ReplayResidualRows.BlockSource144
+public import EN.Certificate.ReplayVerifiedBlock.Block132
+public import EN.Certificate.ReplayVerifiedBlock.Block142
 public import EN.Certificate.ReplayResidualRows.BlockSource145
-public import EN.Certificate.ReplayResidualRows.BlockSource146
-public import EN.Certificate.ReplayResidualRows.BlockSource147
 public import ENReplay.Coefficients.BlockSource148Rows000Count008
-public import EN.Certificate.ReplayResidualRows.BlockSource149
-public import EN.Certificate.ReplayResidualRows.BlockSource150
-public import EN.Certificate.ReplayResidualRows.BlockSource151
-public import EN.Certificate.ReplayResidualRows.BlockSource152
+public import EN.Certificate.ReplayVerifiedBlock.Block150
 public import EN.Certificate.ReplayResidualRows.BlockSource153
 public import EN.Certificate.ReplayResidualRows.BlockSource154
 public import ENReplay.Coefficients.BlockSource155Rows000Count008
-public import EN.Certificate.ReplayResidualRows.BlockSource156
 public import ENReplay.Coefficients.BlockSource157Rows000Count008
 
 @[expose] public section
