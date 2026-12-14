@@ -4,9 +4,8 @@ meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import ENReplay.Coefficients.DegreeSource17664
 public import ENReplay.Coefficients.DegreeSource18048
-public import EN.Certificate.ReplayResidualRows.BlockSource000
+public import EN.Certificate.ReplayResidualRows.NoContribution
 public import EN.Certificate.ReplayResidualRows.BlockSource001
-public import EN.Certificate.ReplayResidualRows.BlockSource002
 public import ENReplay.Coefficients.BlockSource003Rows000Count008
 public import ENReplay.Coefficients.BlockSource004Rows000Count008
 public import ENReplay.Coefficients.BlockSource005Rows000Count008

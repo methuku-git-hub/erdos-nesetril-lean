@@ -4,7 +4,7 @@ meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import ENReplay.Coefficients.BlockSource005Rows000Count008
 public import ENReplay.Coefficients.BlockSource006Rows000Count008
-public import EN.Certificate.ReplayVerifiedBlock.Block007
+public import EN.Certificate.ReplayResidualRows.NoContribution
 public import ENReplay.Coefficients.BlockSource009Rows000Count008
 
 @[expose] public section

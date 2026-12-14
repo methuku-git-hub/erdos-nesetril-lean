@@ -135,29 +135,6 @@ theorem tendsto_pow_mul_exp_sub (q : ℕ) (A c x : ℝ) (hc : 0 < c) (hx : 0 < x
     Real.rpow_natCast, Real.exp_sub, neg_mul, Real.exp_neg]
   ring
 
-/-- A lower bound on (1−p)^b for b≤κN and p≤κ/N when N is large. -/
-theorem survival_floor (κ N p : ℝ) (b : ℕ) (hκ : 0 ≤ κ) (hN : 0 < N)
-    (hNκ : 2 * κ ≤ N) (hp₀ : 0 ≤ p) (hp : p ≤ κ / N) (hb : (b : ℝ) ≤ κ * N) :
-    Real.exp (-2 * κ ^ 2) ≤ (1 - p) ^ b ∧ (1 - p) ^ b ≤ 1 := by
-  have hp₂ : p ≤ 1 / 2 := hp.trans ((div_le_iff₀ hN).mpr (by linarith only [hNκ]))
-  have hp₁ : 0 < 1 - p := by linarith only [hp₂]
-  have hL := Real.log_le_sub_one_of_pos (inv_pos.mpr hp₁)
-  rw [Real.log_inv] at hL
-  have hFrac : (1 - p)⁻¹ - 1 = p / (1 - p) := by field_simp; ring
-  rw [hFrac] at hL
-  have hFrac' : p / (1 - p) ≤ 2 * p := (div_le_iff₀ hp₁).mpr (by
-    nlinarith only [mul_le_mul_of_nonneg_left hp₂ hp₀])
-  have hLog : -2 * p ≤ Real.log (1 - p) := by linarith only [hL, hFrac']
-  have hbp : (b : ℝ) * p ≤ κ ^ 2 := by
-    have h := mul_le_mul hb hp hp₀ (mul_nonneg hκ hN.le)
-    convert h using 1
-    field_simp
-  have hLog' := mul_le_mul_of_nonneg_left hLog (Nat.cast_nonneg b : (0 : ℝ) ≤ b)
-  refine ⟨?_, pow_le_one₀ hp₁.le (sub_le_self _ hp₀)⟩
-  have ht : -2 * κ ^ 2 ≤ (b : ℝ) * Real.log (1 - p) := by
-    linarith only [hLog', hbp]
-  exact (Real.exp_le_exp.mpr ht).trans_eq (by rw [Real.exp_nat_mul, Real.exp_log hp₁])
-
 end EN.Rounding
 end
 
@@ -461,7 +438,7 @@ end
 
 /- EN.Rounding.IterationParameters -/
 section
-/-! Choices of the uniform round parameters in Section 5.2. -/
+/-! Choices of the uniform round parameters in Section 5. -/
 
 namespace EN.Rounding
 
@@ -472,79 +449,37 @@ private theorem exp_neg_le_inv_one_add {x : ℝ} (hx : 0 ≤ x) :
   rw [Real.exp_neg]
   exact inv_anti₀ (by positivity) (by linarith [Real.add_one_le_exp x])
 
-/-- Parameters for Section 5.2, chosen before the size bound N₀. -/
+/-- Parameters for the fixed geometric schedule in Section 5, chosen before the size bound N₀. -/
 theorem choose_iteration_parameters (K ε C₁ : ℝ) (hK : 0 < K) (hε : 0 < ε) (hC₁ : 0 ≤ C₁) :
-    ∃ γ : ℝ, ∃ J : ℕ, ∃ η : ℝ,
-      0 < γ ∧ 0 < J ∧ 0 < η ∧ η < 1 ∧
-      K / (1 - η) ^ J ≤ K + ε / 4 ∧
-      Real.exp (-((J : ℝ) * γ / (K + ε / 4))) ≤ ε / (8 * (C₁ + 1)) ∧
-      γ / (1 - Real.exp (-(γ / (K + ε / 4)))) ≤ K + ε / 3 := by
-  let γ := ε / 12
-  let A := K + ε / 4
+    ∃ γ : ℝ, ∃ J : ℕ, 0 < γ ∧
+      Real.exp (-((J : ℝ) * γ / K)) ≤ ε / (8 * (C₁ + 1)) ∧
+      γ / (1 - Real.exp (-(γ / K))) ≤ K + ε / 3 := by
+  let γ := ε / 3
   have hγ : 0 < γ := by unfold γ; positivity
-  have hA : 0 < A := by unfold A; positivity
-  obtain ⟨J, hJ⟩ := exists_nat_gt (8 * (C₁ + 1) * A / (ε * γ))
-  have hJ₀ : 0 < J := Nat.cast_pos.mp (lt_trans (by positivity) hJ)
-  let η := ε / (4 * A * ((J : ℝ) + 1))
-  have hη₀ : 0 < η := by unfold η; positivity
-  have hη' : 4 * A * ((J : ℝ) + 1) * η = ε := by
-    unfold η
-    field_simp
-  have hη₁ : η < 1 := by
-    unfold η
-    apply (div_lt_one (by positivity)).mpr
-    have h := Nat.cast_nonneg J (α := ℝ)
-    unfold A
-    nlinarith only [hK, hε, mul_nonneg h hK.le, mul_nonneg h hε.le]
-  refine ⟨γ, J, η, hγ, hJ₀, hη₀, hη₁, ?_, ?_, ?_⟩
-  · have hBernoulli := one_sub_sum_le_prod (Finset.univ : Finset (Fin J)) (fun _ => η)
-      (fun _ => hη₀.le) (fun _ => hη₁.le)
-    simp only [Finset.sum_const, Finset.prod_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hBernoulli
-    apply (div_le_iff₀ (pow_pos (sub_pos.mpr hη₁) _)).mpr
-    change K ≤ A * (1 - η) ^ J
-    have h₁ := mul_le_mul_of_nonneg_left hBernoulli hA.le
-    have h₂ : 0 ≤ A * η := mul_nonneg hA.le hη₀.le
-    have h₃ : A - K = ε / 4 := by unfold A; ring
-    nlinarith only [h₁, h₂, hη', h₃]
+  obtain ⟨J, hJ⟩ := exists_nat_gt (8 * (C₁ + 1) * K / (ε * γ))
+  refine ⟨γ, J, hγ, ?_, ?_⟩
   · have hMul := (div_lt_iff₀ (mul_pos hε hγ)).mp hJ
-    have hPos : 0 ≤ (J : ℝ) * γ / A := by positivity
+    have hPos : 0 ≤ (J : ℝ) * γ / K := by positivity
     refine (exp_neg_le_inv_one_add hPos).trans ?_
     rw [← one_div]
     apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
-    have h := (le_div_iff₀ hA).mpr
-      (show 8 * (C₁ + 1) * A ≤ (J : ℝ) * γ * ε by nlinarith only [hMul])
+    have h := (le_div_iff₀ hK).mpr
+      (show 8 * (C₁ + 1) * K ≤ (J : ℝ) * γ * ε by nlinarith only [hMul])
     have h₁ : 0 ≤ 8 * (C₁ + 1) := by positivity
-    have h₂ : ε * (1 + (J : ℝ) * γ / A) = ε + (J : ℝ) * γ * ε / A := by ring
+    have h₂ : ε * (1 + (J : ℝ) * γ / K) = ε + (J : ℝ) * γ * ε / K := by ring
     linarith only [h, hε, h₂]
-  · let y := γ / A
-    have hy : 0 < y := div_pos hγ hA
+  · let y := γ / K
+    have hy : 0 < y := div_pos hγ hK
     have hExp : Real.exp (-y) < 1 := Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr hy)
     change γ / (1 - Real.exp (-y)) ≤ K + ε / 3
     have he : Real.exp (-y) ≤ (1 + y)⁻¹ := exp_neg_le_inv_one_add hy.le
     have hInv : 1 - (1 + y)⁻¹ = y / (1 + y) := by field_simp; ring
     have hLower : y / (1 + y) ≤ 1 - Real.exp (-y) := by linarith only [he, hInv]
-    have hProduct := mul_le_mul_of_nonneg_left hLower (by positivity : 0 ≤ A + γ)
-    have hEq : (A + γ) * (y / (1 + y)) = γ := by unfold y; field_simp
+    have hProduct := mul_le_mul_of_nonneg_left hLower (by positivity : 0 ≤ K + γ)
+    have hEq : (K + γ) * (y / (1 + y)) = γ := by unfold y; field_simp
     rw [hEq] at hProduct
     exact ((div_le_iff₀ (sub_pos.mpr hExp)).mpr hProduct).trans_eq
-      (by unfold A γ; ring)
-
-/-- Survival across b colours is sandwiched between exponential functions
-of the product of the colour count and marginal. -/
-theorem survival_exp_bounds {p : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1 / 2) (b : ℕ) :
-    Real.exp (-2 * ((b : ℝ) * p)) ≤ (1 - p) ^ b ∧
-      (1 - p) ^ b ≤ Real.exp (-((b : ℝ) * p)) := by
-  have hUp : 1 - p ≤ Real.exp (-p) := by linarith [Real.add_one_le_exp (-p)]
-  have hLo : Real.exp (-2 * p) ≤ 1 - p := by
-    convert (exp_neg_le_inv_one_add (show 0 ≤ 2 * p by positivity)).trans ?_ using 1
-    · ring
-    · rw [← one_div]
-      apply (div_le_iff₀ (by positivity)).mpr
-      nlinarith only [mul_le_mul_of_nonneg_left hp' hp]
-  have h₁ := pow_le_pow_left₀ (Real.exp_pos _).le hLo b
-  have h₂ := pow_le_pow_left₀ (show 0 ≤ 1 - p by linarith only [hp']) hUp b
-  rw [← Real.exp_nat_mul] at h₁ h₂
-  exact ⟨by convert h₁ using 2 <;> ring, by convert h₂ using 2 <;> ring⟩
+      (by unfold γ; ring)
 
 end EN.Rounding
 end
@@ -552,7 +487,7 @@ end
 /- EN.Rounding.Products -/
 section
 /-! Product estimates for comparing the uncovered set with independent
-retention in Step 1 of Section 5.1. -/
+retention in Step 1 of Section 5. -/
 
 namespace EN.Rounding
 
@@ -632,7 +567,7 @@ end
 
 /- EN.Rounding.BoundedDifferences -/
 section
-/-! The bounded differences estimate used in Step 4 of Section 5.1. -/
+/-! The bounded differences estimate used in Step 4 of Section 5. -/
 
 namespace EN.Rounding.FiniteLaw
 
@@ -820,7 +755,7 @@ end
 
 /- EN.Rounding.EventBounds -/
 section
-/-! Elementary probability bounds for the truncated outputs in Section 5.1. -/
+/-! Elementary probability bounds for the truncated outputs in Section 5. -/
 
 namespace EN.Rounding.FiniteLaw
 
@@ -904,7 +839,7 @@ section
 /- EN.Rounding.RestrictionLaw -/
 section
 /-! Comparing laws of restrictions to a bounded active ball by the
-small-set survival probabilities, as in Step 2 of Section 5.1. -/
+small-set survival probabilities, as in Step 2 of Section 5. -/
 
 namespace EN.Rounding
 
@@ -1167,7 +1102,7 @@ theorem outputProbability_le_activation [Inhabited M] (Y : Finset V) (v : V) :
   rw [FiniteLaw.mean, Fintype.sum_option]
   simp [FiniteLaw.activate, mul_assoc, ← Finset.mul_sum, FiniteLaw.total]
 
-/-- Section 5.1, Step 2. To test v on the retained set, v is added back to
+/-- Section 5, Step 2. To test v on the retained set, v is added back to
 the allowed set and tested under the current rule. -/
 noncomputable def rootTest [Inhabited M] (Y W : Finset V) (v : V) : ℝ :=
   R.outputProbability (insert v (W ∩ Y)) v
@@ -1178,7 +1113,7 @@ end
 
 /- EN.Rounding.IterationBudgets -/
 section
-/-! The rescaling and telescoping colour budget in Section 5.2. -/
+/-! The fixed geometric colour budget in Section 5. -/
 
 namespace EN.Rounding
 
@@ -1199,129 +1134,103 @@ theorem round_size_bounds (k : ℕ) (hk : 0 < k) (γ n : ℝ) (hγ : 0 ≤ γ) (
     rw [he] at this
     exact this
 
-/-- The survival factor bounds used to maintain the round hypotheses. -/
-theorem iterated_survival_bounds (k b : ℕ) (K A K' γ n p : ℝ)
-    (hK : 0 < K) (hKK : K ≤ K') (hKA : K' ≤ A) (hγ : 0 < γ) (hn : 0 < n)
-    (hp : p = 1 / (K' * n)) (hp₂ : p ≤ 1 / 2) (hkp : (k : ℝ) * p ≤ γ / K)
-    (hb : γ * n ≤ b ∧ (b : ℝ) ≤ γ * n + k) :
-    Real.exp (-4 * γ / K) ≤ (1 - p) ^ b ∧ (1 - p) ^ b ≤ Real.exp (-(γ / A)) := by
-  have hK' : 0 < K' := hK.trans_le hKK
-  have hP : 0 < p := by rw [hp]; positivity
-  have hA : 0 < A := hK'.trans_le hKA
-  have hEq : γ * n * p = γ / K' := by rw [hp]; field_simp
-  have hUpper := mul_le_mul_of_nonneg_right hb.2 hP.le
-  have hLower := mul_le_mul_of_nonneg_right hb.1 hP.le
-  rw [add_mul, hEq] at hUpper
-  rw [hEq] at hLower
-  have hKupper : γ / K' ≤ γ / K := div_le_div_of_nonneg_left hγ.le hK hKK
-  have hKlower : γ / A ≤ γ / K' := div_le_div_of_nonneg_left hγ.le hK' hKA
-  have hs := survival_exp_bounds hP.le hp₂ b
-  have hExp : -4 * γ / K ≤ -2 * ((b : ℝ) * p) := by
-    rw [show -4 * γ / K = -4 * (γ / K) by ring]
-    linarith only [hUpper, hKupper, hkp]
-  exact ⟨(Real.exp_le_exp.mpr hExp).trans hs.1,
-    hs.2.trans (Real.exp_le_exp.mpr (by linarith only [hLower, hKlower]))⟩
-
-/-- The colours used in a round are charged to the difference between
-its initial and final scale. -/
-theorem round_colour_charge (b k : ℕ) (K ε γ τ n : ℝ)
-    (hK : 0 < K) (hε : 0 < ε) (hγ : 0 < γ) (hn : 0 ≤ n)
-    (hStep : τ ≤ Real.exp (-(γ / (K + ε / 4))))
-    (hRate : γ / (1 - Real.exp (-(γ / (K + ε / 4)))) ≤ K + ε / 3)
-    (hb : (b : ℝ) ≤ γ * n + k) :
-    (b : ℝ) ≤ (K + ε / 3) * (n - τ * n) + k := by
-  have hPos : 0 < 1 - Real.exp (-(γ / (K + ε / 4))) :=
-    sub_pos.mpr (Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr (by positivity : 0 < γ / (K + ε / 4))))
-  have h := (div_le_iff₀ hPos).mp hRate
-  have he := mul_le_mul_of_nonneg_left (sub_le_sub_left hStep 1)
-    (by positivity : 0 ≤ K + ε / 3)
-  have h' := mul_le_mul_of_nonneg_right (h.trans he) hn
-  nlinarith only [hb, h']
-
 end EN.Rounding
 end
 
 /- EN.Rounding.SmallSetEstimates -/
 section
-/-! Step 1 of Section 5.1, comparing block survival with independent
+/-! Step 1 of Section 5, comparing block survival with independent
 retention. The product remainder gives an explicit uniform error. -/
 
 namespace EN.Rounding
 
 open scoped BigOperators
 
-/-- One block uses each of k rules once. The per-rule hit probability is
-at most the sum of its marginals and differs from that sum by at most
-(s*a)^2, where the queried set has size s and each activation is at most a. -/
-theorem one_block_survival (k s : ℕ) (a p : ℝ)
-    (ha : 0 ≤ a) (hp : 0 ≤ p ∧ p ≤ 1) (hpa : p ≤ a)
-    (hit marginalSum : Fin k → ℝ)
-    (hHit : ∀ i, 0 ≤ hit i ∧ hit i ≤ 1)
-    (hMarg : ∀ i, hit i ≤ marginalSum i ∧ marginalSum i - hit i ≤ ((s : ℝ) * a) ^ 2)
-    (hTotal : (∑ i, marginalSum i) = (k : ℝ) * s * p) :
-    |(∏ i, (1 - hit i)) - (1 - p) ^ (k * s)| ≤
-      ((k : ℝ) ^ 2 + k) * ((s : ℝ) * a) ^ 2 := by
-  classical
+/-- The error from one batch of k colours, compared directly with the
+exponential model. The per-vertex mean may differ from p by d. -/
+theorem one_block_survival (k s : ℕ) (a p d : ℝ)
+    (ha : 0 ≤ a) (hp : 0 ≤ p) (hpa : p ≤ a)
+    (hit g : Fin k → ℝ) (hHit : ∀ i, 0 ≤ hit i ∧ hit i ≤ 1)
+    (hMarg : ∀ i, hit i ≤ g i ∧ g i - hit i ≤ ((s : ℝ) * a) ^ 2)
+    (hBound : ∀ i, g i ≤ s * a)
+    (hTotal : |(∑ i, g i) - (k : ℝ) * s * p| ≤ k * s * d) :
+    |(∏ i, (1 - hit i)) - Real.exp (-((k : ℝ) * s * p))| ≤
+      ((k : ℝ) ^ 2 + k) * ((s : ℝ) * a) ^ 2 + k * s * d := by
   let t := ∑ i, hit i
   let T := (k : ℝ) * s * p
   let L := ((s : ℝ) * a) ^ 2
   have ht : 0 ≤ t := Finset.sum_nonneg fun i _ => (hHit i).1
-  have hsub : t ≤ T := by
-    exact (Finset.sum_le_sum fun i _ => (hMarg i).1).trans_eq hTotal
-  have hf : T ≤ (k : ℝ) * (s * a) := by
-    have h := mul_le_mul_of_nonneg_left hpa (by positivity : 0 ≤ (k : ℝ) * s)
-    simpa only [T, mul_assoc] using h
-  have hClose : T - t ≤ k * L := by
-    change (k : ℝ) * s * p - (∑ i, hit i) ≤ k * L
-    rw [← hTotal, ← Finset.sum_sub_distrib]
+  have ht' : t ≤ ∑ i, g i := Finset.sum_le_sum fun i _ => (hMarg i).1
+  have hf : t ≤ (k : ℝ) * (s * a) := ht'.trans (by
+    simpa [nsmul_eq_mul] using Finset.sum_le_sum (s := Finset.univ) (fun i _ => hBound i))
+  have hClose : (∑ i, g i) - t ≤ k * L := by
+    unfold t
+    rw [← Finset.sum_sub_distrib]
     calc
       _ ≤ ∑ _i : Fin k, L := Finset.sum_le_sum fun i _ => (hMarg i).2
       _ = _ := by simp [nsmul_eq_mul]
   have hP := product_avoidance_quadratic (Finset.univ : Finset (Fin k)) hit (fun i _ => hHit i)
   change 0 ≤ (∏ i, (1 - hit i)) - (1 - t) ∧
     (∏ i, (1 - hit i)) - (1 - t) ≤ t ^ 2 at hP
-  have hQ := product_avoidance_quadratic (Finset.univ : Finset (Fin (k * s)))
-    (fun _ => p) (fun _ _ => hp)
-  have hSumFin : (∑ _i : Fin (k * s), p) = T := by simp [T, nsmul_eq_mul]
-  have hProdFin : (∏ _i : Fin (k * s), (1 - p)) = (1 - p) ^ (k * s) := by simp
-  rw [hSumFin, hProdFin] at hQ
+  have hT : 0 ≤ T := by unfold T; positivity
+  have hQ : Real.exp (-T) ≤ 1 - T + T ^ 2 := by
+    refine (exp_neg_le_inv_one_add hT).trans ?_
+    rw [← one_div]
+    apply (div_le_iff₀ (by positivity)).mpr
+    nlinarith only [show 0 ≤ T ^ 3 by positivity]
   have hTsq : T ^ 2 ≤ (k : ℝ) ^ 2 * L := by
-    have h := pow_le_pow_left₀ (ht.trans hsub) hf 2
-    simpa only [L, mul_pow] using h
-  have htsq : t ^ 2 ≤ (k : ℝ) ^ 2 * L := (pow_le_pow_left₀ ht hsub 2).trans hTsq
+    have h : T ≤ (k : ℝ) * (s * a) := by
+      simpa only [T, mul_assoc] using mul_le_mul_of_nonneg_left hpa (by positivity : 0 ≤ (k : ℝ) * s)
+    simpa only [L, mul_pow] using pow_le_pow_left₀ hT h 2
+  have htsq : t ^ 2 ≤ (k : ℝ) ^ 2 * L := by
+    simpa only [L, mul_pow] using pow_le_pow_left₀ ht hf 2
   have hL : 0 ≤ (k : ℝ) * L := by unfold L; positivity
-  change |(∏ i, (1 - hit i)) - (1 - p) ^ (k * s)| ≤ ((k : ℝ) ^ 2 + k) * L
-  exact abs_le.mpr ⟨by linarith only [hP.1, hQ.2, hsub, hTsq, hL],
-    by linarith only [hP.2, hQ.1, hClose, htsq]⟩
+  change |(∑ i, g i) - T| ≤ _ at hTotal
+  change |(∏ i, (1 - hit i)) - Real.exp (-T)| ≤ ((k : ℝ) ^ 2 + k) * L + _
+  exact abs_le.mpr ⟨by linarith only [hP.1, hQ, ht', hTsq, hL, (abs_le.mp hTotal).2],
+    by linarith only [hP.2, Real.add_one_le_exp (-T), hClose, htsq, (abs_le.mp hTotal).1]⟩
 
-/-- Repeating a block m times multiplies the uniform error by at most m. -/
-theorem repeated_block_survival (k s m : ℕ) (a p : ℝ)
-    (ha : 0 ≤ a) (hp : 0 ≤ p ∧ p ≤ 1) (hpa : p ≤ a)
-    (hit marginalSum : Fin k → ℝ)
-    (hHit : ∀ i, 0 ≤ hit i ∧ hit i ≤ 1)
-    (hMarg : ∀ i, hit i ≤ marginalSum i ∧ marginalSum i - hit i ≤ ((s : ℝ) * a) ^ 2)
-    (hTotal : (∑ i, marginalSum i) = (k : ℝ) * s * p) :
-    |(∏ i, (1 - hit i)) ^ m - ((1 - p) ^ (k * m)) ^ s| ≤
-      (m : ℝ) * ((k : ℝ) ^ 2 + k) * ((s : ℝ) * a) ^ 2 := by
+/-- Repetition costs a factor m. The last summand is the cost of rounding up
+the number of blocks to an integer. -/
+theorem repeated_block_survival (k s m : ℕ) (a p d h : ℝ)
+    (ha : 0 ≤ a) (hp : 0 ≤ p) (hpa : p ≤ a) (hh : 0 < h)
+    (hb : h ≤ ((k * m : ℕ) : ℝ) * p ∧ ((k * m : ℕ) : ℝ) * p ≤ h + k * a)
+    (hit g : Fin k → ℝ) (hHit : ∀ i, 0 ≤ hit i ∧ hit i ≤ 1)
+    (hMarg : ∀ i, hit i ≤ g i ∧ g i - hit i ≤ ((s : ℝ) * a) ^ 2)
+    (hBound : ∀ i, g i ≤ s * a)
+    (hTotal : |(∑ i, g i) - (k : ℝ) * s * p| ≤ k * s * d) :
+    |(∏ i, (1 - hit i)) ^ m - Real.exp (-h) ^ s| ≤
+      (m : ℝ) * (((k : ℝ) ^ 2 + k) * ((s : ℝ) * a) ^ 2 + k * s * d) + s * k * a := by
   let A := ∏ i, (1 - hit i)
-  let B := (1 - p) ^ (k * s)
+  let B := Real.exp (-((k : ℝ) * s * p))
   have hA : 0 ≤ A ∧ A ≤ 1 := ⟨Finset.prod_nonneg (fun i _ => sub_nonneg.mpr (hHit i).2),
     Finset.prod_le_one₀ (fun i _ => sub_nonneg.mpr (hHit i).2) (fun i _ => sub_le_self _ (hHit i).1)⟩
-  have hB : 0 ≤ B ∧ B ≤ 1 := ⟨pow_nonneg (sub_nonneg.mpr hp.2) _,
-    pow_le_one₀ (sub_nonneg.mpr hp.2) (sub_le_self _ hp.1)⟩
-  have h := product_abs_sub_le (Finset.univ : Finset (Fin m)) (fun _ => A) (fun _ => B)
-    (fun _ _ => hA) (fun _ _ => hB)
-  have h₀ : |A ^ m - B ^ m| ≤ (m : ℝ) * |A - B| := by simpa [nsmul_eq_mul] using h
-  have hPow : B ^ m = ((1 - p) ^ (k * m)) ^ s := by
-    dsimp only [B]
-    rw [← pow_mul, ← pow_mul]
-    congr 1
-    ac_rfl
-  rw [← hPow]
-  refine h₀.trans ?_
-  rw [mul_assoc]
+  have hB : 0 ≤ B ∧ B ≤ 1 := ⟨(Real.exp_pos _).le,
+    Real.exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))⟩
+  have h₀ : |A ^ m - B ^ m| ≤ (m : ℝ) * |A - B| := by
+    simpa [nsmul_eq_mul] using product_abs_sub_le (Finset.univ : Finset (Fin m))
+      (fun _ => A) (fun _ => B) (fun _ _ => hA) (fun _ _ => hB)
+  have h₁ : |B ^ m - Real.exp (-h) ^ s| ≤ s * k * a := by
+    let x := (s : ℝ) * (((k * m : ℕ) : ℝ) * p - h)
+    have hx : 0 ≤ x := mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.mpr hb.1)
+    have hx' : x ≤ s * k * a := by
+      rw [mul_assoc]
+      exact mul_le_mul_of_nonneg_left (by linarith only [hb.2]) (Nat.cast_nonneg _)
+    have he : B ^ m = Real.exp (-h) ^ s * Real.exp (-x) := by
+      unfold B x
+      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+      congr 1
+      push_cast
+      ring
+    have hu : Real.exp (-h) ^ s ≤ 1 :=
+      pow_le_one₀ (Real.exp_pos _).le (Real.exp_le_one_iff.mpr (neg_nonpos.mpr hh.le))
+    rw [he, ← mul_sub_one, abs_mul, abs_of_pos (by positivity : 0 < Real.exp (-h) ^ s)]
+    refine (mul_le_of_le_one_left (abs_nonneg _) hu).trans (le_trans ?_ hx')
+    exact abs_le.mpr ⟨by linarith only [Real.add_one_le_exp (-x)],
+      by linarith only [Real.exp_le_one_iff.mpr (neg_nonpos.mpr hx), hx]⟩
+  refine (abs_sub_le (A ^ m) (B ^ m) _).trans (add_le_add (h₀.trans ?_) h₁)
   exact mul_le_mul_of_nonneg_left
-    (one_block_survival k s a p ha hp hpa hit marginalSum hHit hMarg hTotal) (Nat.cast_nonneg _)
+    (one_block_survival k s a p d ha hp hpa hit g hHit hMarg hBound hTotal) (Nat.cast_nonneg _)
 
 end EN.Rounding
 end
@@ -1329,7 +1238,7 @@ end
 /- EN.Rounding.ActivationTail -/
 section
 /-! An exponential tail for the sum of activation weights in a colour.
-This supplies the truncation estimate for Step 4 of Section 5.1. -/
+This supplies the truncation estimate for Step 4 of Section 5. -/
 
 namespace EN.Rounding.FiniteLaw
 
@@ -1510,7 +1419,7 @@ end
 /- EN.Rounding.Locality -/
 section
 /-! Determining the output from local coordinates, as in the tests and
-the dependency bound in Section 5.1. -/
+the dependency bound in Section 5. -/
 
 namespace EN.Rounding
 
@@ -1599,7 +1508,7 @@ end
 /- EN.Rounding.ActiveWalks -/
 section
 /-! Path counts and their activation probabilities for the local tests
-in Steps 2 and 3 of Section 5.1. -/
+in Steps 2 and 3 of Section 5. -/
 
 namespace EN.Rounding
 
@@ -1709,7 +1618,7 @@ end
 /- EN.Rounding.AllowedLocality -/
 section
 /-! Restricting a common activation sample to two allowed sets in
-Steps 2 and 3 of Section 5.1. -/
+Steps 2 and 3 of Section 5. -/
 
 namespace EN.Rounding
 
@@ -1786,7 +1695,7 @@ end
 
 /- EN.Rounding.ColourRound -/
 section
-/-! The colouring and the single-colour marginals in Section 5.1. -/
+/-! The colouring and the single-colour marginals in Section 5. -/
 
 namespace EN.Rounding
 
@@ -1798,12 +1707,12 @@ variable {V : Type u} [Fintype V] [DecidableEq V] {X : SimpleGraph V} [Decidable
 variable {M : Type v} [Fintype M] [Inhabited M] {L : ℕ}
 variable {J : Type w} [Fintype J] [DecidableEq J]
 
-/-- Section 5.1. The set that remains uncoloured after an output set has
+/-- Section 5. The set that remains uncoloured after an output set has
 been chosen for each colour. -/
 def uncoloured (Y : Finset V) (O : J → Finset V) : Finset V :=
   Y \ Finset.univ.biUnion O
 
-/-- Section 5.1. A vertex output by at least one colour receives the least
+/-- Section 5. A vertex output by at least one colour receives the least
 such colour, and each output is an independent set. -/
 theorem colour_of_outputs [LinearOrder J] (Y : Finset V) (O : J → Finset V)
     (hO : ∀ c : J, ∀ v w, v ∈ O c → w ∈ O c → ¬X.Adj v w) :
@@ -1824,7 +1733,7 @@ theorem colour_of_outputs [LinearOrder J] (Y : Finset V) (O : J → Finset V)
     exact (Finset.mem_filter.mp h).2
   exact ⟨c, fun v w hadj heq => hO (c v) _ _ (hMem v) (heq.symm ▸ hMem w) hadj⟩
 
-/-- Section 5.1. Run the rule corresponding to each colour independently. -/
+/-- Section 5. Run the rule corresponding to each colour independently. -/
 noncomputable def colourTrial (R : J → LocalRule X M L) : FiniteLaw (J → V → Option M) :=
   FiniteLaw.independent (fun c => (R c).draw)
 
@@ -1843,7 +1752,7 @@ theorem subset_uncoloured_iff {Y S : Finset V} (hS : S ⊆ Y) (O : J → Finset 
     obtain ⟨c, _, hc⟩ := Finset.mem_biUnion.mp h'
     exact Finset.disjoint_left.mp (h c) hv hc
 
-/-- Section 5.1, Step 1. The survival probability factors over the colours. -/
+/-- Section 5, Step 1. The survival probability factors over the colours. -/
 theorem subset_uncoloured_chance (R : J → LocalRule X M L) {Y S : Finset V} (hS : S ⊆ Y) :
     (colourTrial R).chance (fun a => S ⊆ uncoloured Y (fun c => (R c).output Y (a c))) =
       ∏ c : J, (R c).draw.chance (fun a => Disjoint S ((R c).output Y a)) := by
@@ -2025,7 +1934,7 @@ open scoped BigOperators
 variable {V Ω : Type*} [Fintype V] [DecidableEq V] [Fintype Ω]
 variable (X : SimpleGraph V) [DecidableRel X.Adj]
 
-/-- Section 5.1, Step 3. A sum over possible lengths of a path from v to u.
+/-- Section 5, Step 3. A sum over possible lengths of a path from v to u.
 Counting all walks gives a convenient upper bound for the path count. -/
 noncomputable def influenceWeight (a : ℝ) (L : ℕ) (v u : V) : ℝ :=
   if v = u then 0 else ∑ j ∈ Finset.Icc 1 L, ((X.finsetWalkLength j v u).card : ℝ) * a ^ (j + 1)
@@ -2106,7 +2015,7 @@ end
 
 /- EN.Rounding.Dependencies -/
 section
-/-! The local dependency graph for the simultaneous tests in Section 5.1. -/
+/-! The local dependency graph for the simultaneous tests in Section 5. -/
 
 namespace EN.Rounding
 
@@ -2192,7 +2101,7 @@ end
 
 /- EN.Rounding.OutputMarginals -/
 section
-/-! Single-colour hit probabilities for sets of vertices in Section 5.1. -/
+/-! Single-colour hit probabilities for sets of vertices in Section 5. -/
 
 namespace EN.Rounding
 
@@ -2289,7 +2198,7 @@ private theorem hitIndicator_bounds (S O : Finset V) :
       (fun i _ => Finset.sum_nonneg fun j _ => hNon _) hvS
   linarith only [hBound]
 
-/-- Section 5.1, Step 1. The error between the chance of hitting a set and
+/-- Section 5, Step 1. The error between the chance of hitting a set and
 the sum of its output marginals is at most the square of its total activation
 bound. -/
 theorem LocalRule.hit_probability_estimate (R : LocalRule X M L) (Y S : Finset V)
@@ -2330,7 +2239,7 @@ end
 /- EN.Rounding.TruncatedTests -/
 section
 /-! Truncating the weighted colour outputs before applying bounded
-differences, as in Step 4 of Section 5.1. -/
+differences, as in Step 4 of Section 5. -/
 
 namespace EN.Rounding
 
@@ -2339,7 +2248,7 @@ open FiniteLaw
 
 variable {V Ω : Type*} [DecidableEq V] [Fintype Ω] {n : ℕ}
 
-/-- Section 5.1. The sum of vertex weights over a colour output. -/
+/-- Section 5. The sum of vertex weights over a colour output. -/
 noncomputable def setWeight (w : V → ℝ) (S : Finset V) : ℝ := ∑ v ∈ S, w v
 
 private theorem remaining_change_subset {Y : Finset V} {O O' : Fin n → Finset V} {i : Fin n}
@@ -2450,7 +2359,7 @@ end
 
 /- EN.Rounding.RoundFinish -/
 section
-/-! Equalizing the accelerated marginals in Step 6 of Section 5.1. -/
+/-! Equalizing the initial marginals in Section 4. -/
 
 namespace EN.Rounding
 
@@ -2501,37 +2410,13 @@ theorem thin_to_mean (k : ℕ) (hk : 0 < k) (R : Fin k → LocalRule X M L)
   · have he : want = 0 := le_antisymm ((hMean v hv).trans (le_of_not_gt ‹¬0 < total v›)) hw
     simp [he]
 
-/-- Step 6. The pointwise error bounds on the accelerated rules suffice
-to thin their mean to (1−η)p/τ. -/
-theorem thin_after_round (k : ℕ) (hk : 0 < k) (R A : Fin k → LocalRule X M L)
-    {Y U : Finset V} (hU : U ⊆ Y) (p τ η δ : ℝ)
-    (hp : 0 ≤ p) (hτ : 0 < τ) (hτ' : τ ≤ 1)
-    (hη : 0 ≤ η ∧ η ≤ 1) (hδ : δ ≤ η * p)
-    (hMean : ∀ v ∈ Y, (∑ i, (R i).outputProbability Y v) = (k : ℝ) * p)
-    (hErr : ∀ i v, v ∈ U →
-      |(A i).outputProbability U v - (R i).outputProbability Y v / τ| ≤ δ) :
-    ∃ θ : V → ℝ, ∃ hθ₀ : ∀ v, 0 ≤ θ v, ∃ hθ₁ : ∀ v, θ v ≤ 1,
-      ∀ v ∈ U, (∑ i, ((A i).thin θ hθ₀ hθ₁).outputProbability U v) =
-        (k : ℝ) * ((1 - η) * p / τ) := by
-  apply thin_to_mean k hk A U _ (div_nonneg (mul_nonneg (sub_nonneg.mpr hη.2) hp) hτ.le)
-  intro v hv
-  have hSum := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin k)))
-    (fun i _ => (abs_le.mp (hErr i v hv)).1)
-  rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin,
-    Finset.sum_sub_distrib, ← Finset.sum_div, hMean v (hU hv)] at hSum
-  have hδ' : δ ≤ η * p / τ := hδ.trans ((le_div_iff₀ hτ).mpr
-    (mul_le_of_le_one_right (mul_nonneg hη.1 hp) hτ'))
-  have hError := mul_le_mul_of_nonneg_left hδ' (Nat.cast_nonneg k : (0 : ℝ) ≤ k)
-  simp only [div_eq_mul_inv] at hSum hError ⊢
-  linarith only [hSum, hError]
-
 end EN.Rounding
 end
 
 /- EN.Rounding.IdealRetention -/
 section
 /-! The exact accelerated marginal on an independent retention sample,
-as in Step 2 of Section 5.1. -/
+as in Step 2 of Section 5. -/
 
 namespace EN.Rounding
 
@@ -2682,7 +2567,7 @@ end
 /- EN.Rounding.Survival -/
 section
 /-! Small-set survival probabilities for a balanced block of colours,
-as in Step 1 of Section 5.1. -/
+as in Step 1 of Section 5. -/
 
 namespace EN.Rounding
 
@@ -2694,16 +2579,18 @@ variable {M : Type*} [Fintype M] [Inhabited M] {L : ℕ}
 
 /-- The probability that all vertices of a queried set remain uncoloured is
 within an explicit error of independent retention. -/
-theorem survival_balanced (k m : ℕ) (R : Fin k → LocalRule X M L)
-    (Y S : Finset V) (hS : S ⊆ Y) (a p : ℝ)
-    (ha : 0 ≤ a) (hp : 0 ≤ p ∧ p ≤ 1) (hpa : p ≤ a)
+theorem survival_scheduled (k m : ℕ) (R : Fin k → LocalRule X M L)
+    (Y S : Finset V) (hS : S ⊆ Y) (a p d h : ℝ)
+    (ha : 0 ≤ a) (hp : 0 ≤ p) (hpa : p ≤ a) (hh : 0 < h)
+    (hb : h ≤ ((k * m : ℕ) : ℝ) * p ∧ ((k * m : ℕ) : ℝ) * p ≤ h + k * a)
     (hAct : ∀ i v, v ∈ Y → (R i).activation v ≤ a)
-    (hMean : ∀ v ∈ Y, (∑ i, (R i).outputProbability Y v) = (k : ℝ) * p) :
+    (hMean : ∀ v ∈ Y, |(∑ i, (R i).outputProbability Y v) - (k : ℝ) * p| ≤ k * d) :
     let rules (c : Fin m × Fin k) := R c.2
     let U (a : (Fin m × Fin k) → V → Option M) :=
       uncoloured Y (fun c => (rules c).output Y (a c))
-    |(colourTrial rules).chance (fun a => S ⊆ U a) - ((1 - p) ^ (k * m)) ^ S.card| ≤
-      (m : ℝ) * ((k : ℝ) ^ 2 + k) * ((S.card : ℝ) * a) ^ 2 := by
+    |(colourTrial rules).chance (fun a => S ⊆ U a) - Real.exp (-h) ^ S.card| ≤
+      (m : ℝ) * (((k : ℝ) ^ 2 + k) * ((S.card : ℝ) * a) ^ 2 + k * S.card * d) +
+        S.card * k * a := by
   classical
   intro rules U
   let x (i : Fin k) := (R i).draw.chance (fun a => ¬Disjoint S ((R i).output Y a))
@@ -2714,11 +2601,16 @@ theorem survival_balanced (k m : ℕ) (R : Fin k → LocalRule X M L)
       (by simp [chance_eq_mean_indicator, eventIndicator])
   have hMarg (i : Fin k) : x i ≤ g i ∧ g i - x i ≤ ((S.card : ℝ) * a) ^ 2 :=
     (R i).hit_probability_estimate Y S a ha (fun v hv => hAct i v (hS hv))
-  have hTotal : (∑ i, g i) = (k : ℝ) * S.card * p := by
+  have hBound (i : Fin k) : g i ≤ S.card * a := by
+    simpa [nsmul_eq_mul] using Finset.sum_le_sum (s := S)
+      (fun v hv => ((R i).outputProbability_le_activation Y v).trans (hAct i v (hS hv)))
+  have hTotal : |(∑ i, g i) - (k : ℝ) * S.card * p| ≤ k * S.card * d := by
     unfold g
-    rw [Finset.sum_comm]
+    rw [Finset.sum_comm, show (k : ℝ) * S.card * p = ∑ _v ∈ S, (k : ℝ) * p by
+      simp only [Finset.sum_const, nsmul_eq_mul]; ring, ← Finset.sum_sub_distrib]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     calc
-      _ = ∑ _v ∈ S, (k : ℝ) * p := Finset.sum_congr rfl fun v hv => hMean v (hS hv)
+      _ ≤ ∑ _v ∈ S, (k : ℝ) * d := Finset.sum_le_sum fun v hv => hMean v (hS hv)
       _ = _ := by simp only [Finset.sum_const, nsmul_eq_mul]; ring
   have hNoHit (i : Fin k) : (R i).draw.chance (fun a => Disjoint S ((R i).output Y a)) = 1 - x i := by
     rw [(R i).draw.chance_congr (B := fun a => ¬¬Disjoint S ((R i).output Y a))
@@ -2728,14 +2620,14 @@ theorem survival_balanced (k m : ℕ) (R : Fin k → LocalRule X M L)
     rw [subset_uncoloured_chance rules hS, Fintype.prod_prod_type]
     simp [rules, hNoHit]
   rw [hFact]
-  exact repeated_block_survival k S.card m a p ha hp hpa x g hHit hMarg hTotal
+  exact repeated_block_survival k S.card m a p d h ha hp hpa hh hb x g hHit hMarg hBound hTotal
 
 end EN.Rounding
 end
 
 /- EN.Rounding.DegreeTest -/
 section
-/-! The residual-degree test in Steps 4 through 6 of Section 5.1. -/
+/-! The residual-degree test in Steps 4 through 6 of Section 5. -/
 
 namespace EN.Rounding
 
@@ -2745,7 +2637,7 @@ open FiniteLaw
 variable {V Ω : Type*} [Fintype V] [DecidableEq V] [Fintype Ω]
 variable (X : SimpleGraph V) [DecidableRel X.Adj]
 
-/-- Section 5.1. The degree of v into the retained set, normalized by N. -/
+/-- Section 5. The degree of v into the retained set, normalized by N. -/
 noncomputable def degreeTest (N : ℝ) (v : V) (S : Finset V) : ℝ :=
   ((X.neighborFinset v ∩ S).card : ℝ) / N
 
@@ -2892,7 +2784,7 @@ theorem uncoloured_reindex (e : I ≃ J) (Y : Finset V) (O : J → Finset V) :
   ext v
   simp [uncoloured, Equiv.exists_congr_left e]
 
-/-- Section 5.1, Step 4 with an arbitrary finite colour palette. -/
+/-- Section 5, Step 4 with an arbitrary finite colour palette. -/
 theorem truncated_test_tail_indexed (q : J → FiniteLaw Ω) (O : J → Ω → Finset V)
     (Y : Finset V) (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
     (f : Finset V → ℝ) (C N cap β ε t : ℝ)

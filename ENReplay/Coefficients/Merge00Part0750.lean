@@ -12,7 +12,7 @@ public import EN.Certificate.ReplayResidualRows.BlockSource103
 public import ENReplay.Coefficients.BlockSource104Rows000Count008
 public import ENReplay.Coefficients.BlockSource105Rows000Count008
 public import ENReplay.Coefficients.BlockSource107Rows000Count008
-public import EN.Certificate.ReplayVerifiedBlock.Block085
+public import EN.Certificate.ReplayResidualRows.NoContribution
 
 @[expose] public section
 

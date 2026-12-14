@@ -1,0 +1,64 @@
+import Std
+
+/- All indices here are zero-based. A flag consists of a root size,
+an extension size, an edge mask, an active mask and a marked edge.
+Pairs are ordered lexicographically. -/
+namespace EN.Projection
+
+structure Flag where
+  r : Nat
+  extra : Nat
+  edges : Nat
+  active : Nat
+  mark : Nat
+  deriving DecidableEq
+
+def indices (n : Nat) : List (Nat × Nat) :=
+  (List.range n).flatMap fun i =>
+    ((List.range n).filter (i < ·)).map (fun j => (i, j))
+
+def adjacent (f : Flag) (x y : Nat) : Bool :=
+  let a := min x y
+  let b := max x y
+  let n := f.r + f.extra
+  x != y && f.edges.testBit (a * (2*n-a-1) / 2 + b-a-1)
+
+def vertices (f : Flag) := List.range (f.r + f.extra)
+def live (f : Flag) := (vertices f).filter f.active.testBit
+
+/-- Test whether every inactive component of the root reaches an active
+root vertex. In the older admissible flags this is the condition for a
+nonzero gluing. Start from all active positions in the root. -/
+def attached (f : Flag) : Bool :=
+  let root := List.range f.r
+  let step := fun (s : List Nat) (_ : Nat) =>
+    root.filter (fun i => s.contains i || s.any (adjacent f i))
+  root.foldl step (root.filter f.active.testBit) == root
+
+/-- Retain the active positions and their neighbours in the original order. -/
+def remaining (f : Flag) : List Nat :=
+  (vertices f).filter (fun x => f.active.testBit x || (live f).any (adjacent f x))
+
+/-- The active graph and its marked edge keep the same ordering. Check
+all adjacencies of the induced graph and ensure that each retained
+inactive vertex is a leaf with an active parent. -/
+def projected (f g : Flag) : Bool :=
+  let vs := remaining f
+  let pairs := indices (f.r + f.extra)
+  let newPairs := indices (g.r + g.extra)
+  let img := fun i => vs[i]?.getD (f.r + f.extra)
+  attached f &&
+  vs.length == g.r + g.extra &&
+  (vs.filter (· < f.r)).length == g.r &&
+  newPairs[g.mark]?.map (fun p => (img p.1, img p.2)) == pairs[f.mark]? &&
+  pairs[f.mark]?.isSome &&
+  (vertices g).all (fun i =>
+    g.active.testBit i == f.active.testBit (img i) &&
+    (g.active.testBit i ||
+      let ns := (vertices g).filter (adjacent g i)
+      ns.length == 1 && ns.all (fun j => g.active.testBit j && (i >= g.r || j < g.r)))) &&
+  newPairs.all (fun p => adjacent g p.1 p.2 == adjacent f (img p.1) (img p.2))
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 8000000
+

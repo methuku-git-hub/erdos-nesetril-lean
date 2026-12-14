@@ -13,11 +13,11 @@ classification:
   msc2020: ['05C15', '05B05']
 sources:
   - title: A proof of the Erdős–Nešetřil conjecture for large Δ
-    authors: [Abhishek Methuku]
+    authors: [Ramon I. Garcia, Abhishek Methuku]
     type: paper
     relationship: formalizes
-    location: Theorem 1.2 and Proposition 3.6
-    id: 'urn:sha256:b0ecd05d0009c682d4f2815e1db5f6029a42730a0e1e2ad1e48a3754feb25c21'
+    location: Theorem 1.2 and Proposition 3.5
+    id: 'urn:sha256:1d46cf93308a66cfb67c9f41e4199e5c2966fdb9e592a88736b9690903ef7e45'
     author_endorsement: participated
     note: Abhishek Methuku supplied the manuscript revision and directed the formalization.
 related_formalizations: []
@@ -41,18 +41,22 @@ automation:
       tool_setup: Pinned Lean and Mathlib with Python generators for exact rational certificate replay.
   notes: >-
     Abhishek Methuku supplied the mathematical argument and directed the formalization.
-    Codex implemented and checked the Lean development. Lean checks the certificate's
+    Codex implemented the revised Lean development and ran local checks. Lean checks the certificate's
     degree identities, gluing blocks, coefficient equations, signs, and coverage.
 fidelity:
   divergences: >-
     The conclusion is expressed as the existence of a colouring with values in a finite palette.
     The natural-number division Δ / 2 expresses floor(Δ/2).
+    Lean uses 207 nonempty block contributions with expanded coordinates in
+    70 lists. The published certificate combines repeated coordinates.
+    Section 5 uses explicit error tolerances. Section 6 counts ordered
+    incidences. Section 7 uses sufficient separate bounds on auxiliary choices.
 review:
   status: agent-reviewed
   reviewers: []
-  notes: Selected Lean checks passed for the revised certificate replay. An independent arithmetic check covered 8,152 rows of 35 blocks. Full verification of this revision is pending.
+  notes: The 22 project modules through EN.Main compiled and passed local kernel replay against their imports. Exact external comparisons covered the projected certificate. Independent full verification of this revision is pending.
 alignment:
   namespace: EN
   statements:
     - {source: Theorem 1.2, lean: EN.erdosNesetrilLarge, module: ENPalomar.Solution, status: proved}
-    - {source: Proposition 3.6, lean: EN.mainInequality, module: ENPalomar.Solution, status: proved}
+    - {source: Proposition 3.5, lean: EN.mainInequality, module: ENPalomar.Solution, status: proved}

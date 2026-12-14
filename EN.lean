@@ -1,5 +1,4 @@
 module
+public import ENPalomar.Solution
 
-public import EN.Main
-
-/-! The conditional Erdős–Nešetřil theorem for sufficiently large maximum degree. -/
+/-! Complete proof of the large-degree Erdős–Nešetřil theorem. -/

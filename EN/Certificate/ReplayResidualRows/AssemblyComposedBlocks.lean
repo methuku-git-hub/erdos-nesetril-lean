@@ -2,48 +2,48 @@ module
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedWindow
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms
 public import EN.Certificate.ReplayCertifiedSupport.Block000
-public import EN.Certificate.ReplayCertifiedSupport.Block008
-public import EN.Certificate.ReplayCertifiedSupport.Block016
-public import EN.Certificate.ReplayCertifiedSupport.Block024
-public import EN.Certificate.ReplayCertifiedSupport.Block032
+
+
+
+
 public import EN.Certificate.ReplayCertifiedSupport.Block040
-public import EN.Certificate.ReplayCertifiedSupport.Block048
-public import EN.Certificate.ReplayCertifiedSupport.Block056
-public import EN.Certificate.ReplayCertifiedSupport.Block064
-public import EN.Certificate.ReplayCertifiedSupport.Block072
+
+
+
+
 public import EN.Certificate.ReplayCertifiedSupport.Block080
-public import EN.Certificate.ReplayCertifiedSupport.Block088
-public import EN.Certificate.ReplayCertifiedSupport.Block096
-public import EN.Certificate.ReplayCertifiedSupport.Block104
-public import EN.Certificate.ReplayCertifiedSupport.Block112
+
+
+
+
 public import EN.Certificate.ReplayCertifiedSupport.Block120
-public import EN.Certificate.ReplayCertifiedSupport.Block128
-public import EN.Certificate.ReplayCertifiedSupport.Block136
-public import EN.Certificate.ReplayCertifiedSupport.Block144
-public import EN.Certificate.ReplayCertifiedSupport.Block152
+
+
+
+
 public import EN.Certificate.ReplayCertifiedSupport.Block160
-public import EN.Certificate.ReplayCertifiedSupport.Block168
-public import EN.Certificate.ReplayCertifiedSupport.Block176
-public import EN.Certificate.ReplayCertifiedSupport.Block184
-public import EN.Certificate.ReplayCertifiedSupport.Block192
+
+
+
+
 public import EN.Certificate.ReplayCertifiedSupport.Block200
-public import EN.Certificate.ReplayCertifiedSupport.Block208
-public import EN.Certificate.ReplayCertifiedSupport.Block216
-public import EN.Certificate.ReplayCertifiedSupport.Block224
-public import EN.Certificate.ReplayCertifiedSupport.Block232
+
+
+
+
 public import EN.Certificate.ReplayCertifiedSupport.Block240
-public import EN.Certificate.ReplayCertifiedSupport.Block248
-public import EN.Certificate.ReplayCertifiedSupport.Block256
-public import EN.Certificate.ReplayCertifiedSupport.Block264
-public import EN.Certificate.ReplayCertifiedSupport.Block272
+
+
+
+
 public import EN.Certificate.ReplayCertifiedSupport.Block280
-public import EN.Certificate.ReplayCertifiedSupport.Block288
-public import EN.Certificate.ReplayCertifiedSupport.Block296
-public import EN.Certificate.ReplayCertifiedSupport.Block304
-public import EN.Certificate.ReplayCertifiedSupport.Block312
+
+
+
+
 public import EN.Certificate.ReplayCertifiedSupport.Block320
 public import EN.Certificate.ReplayCertifiedSupport.Block326
-public import EN.Certificate.ReplayCertifiedSupport.Block334
+
 public import EN.Certificate.ReplayCertifiedSupport.Block338
 public import EN.Certificate.ReplayCertifiedSupport.Block346
 
@@ -58,14 +58,11 @@ set_option maxHeartbeats 80000000
 universe u
 
 noncomputable def page000 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block000.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block001.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block002.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block003.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block004.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block005.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block006.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block007.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block006.terms)]
 
 theorem page000partition3 : EN.Certificate.ReplayVerifiedBlock.Block003.terms = EN.Certificate.ReplayVerifiedBlock.Block003.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block003.termSlice 8 1 (by decide)) := by
@@ -127,7 +124,7 @@ theorem page000_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource006Rows016Count007.source,
       EN.Certificate.ReplayResidualRows.BlockSource007.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page000, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page000, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page000partition3, page000partition4, page000partition5, page000partition6,
     EN.Certificate.ReplayResidualRows.BlockSource000.source,
     EN.Certificate.ReplayResidualRows.BlockSource001.source,
@@ -153,16 +150,14 @@ theorem page000_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page000.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page000, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block000.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block001.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block002.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block003.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block004.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block005.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block006.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block007.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block001.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block003.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block004.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block005.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block006.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))))))
 
 theorem page000_support : ReplayCanonicalSupport (page000.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page000, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block000.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block001.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block002.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block003.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block004.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block005.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block006.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block007.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block001.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block003.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block004.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block005.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block006.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))))
 
 noncomputable def page001 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block008.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block009.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block010.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block011.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block012.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block013.terms),
@@ -255,7 +250,7 @@ theorem page001_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource015Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource015Rows032Count003.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page001, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page001, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page001partition1, page001partition3, page001partition4, page001partition5, page001partition6, page001partition7,
     EN.Certificate.ReplayResidualRows.BlockSource008.source,
     EN.Certificate.ReplayResidualRows.BlockSource009Rows000Count008.source,
@@ -287,11 +282,11 @@ theorem page001_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page001.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page001, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block008.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block009.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block010.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block011.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block012.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block013.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block014.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block015.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block009.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block011.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block012.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block013.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block014.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block015.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))))
 
 theorem page001_support : ReplayCanonicalSupport (page001.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page001, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block008.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block009.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block010.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block011.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block012.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block013.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block014.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block015.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block009.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block011.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block012.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block013.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block014.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block015.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))
 
 noncomputable def page002 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block016.terms),
@@ -896,9 +891,6 @@ theorem page003_support : ReplayCanonicalSupport (page003.flatMap (fun (q, rows)
 noncomputable def page004 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block032.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block033.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block034.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block035.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block036.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block037.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block038.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block039.terms)]
@@ -1006,7 +998,7 @@ theorem page004_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource039Rows016Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource039Rows024Count003.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page004, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page004, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page004partition0, page004partition1, page004partition5, page004partition6, page004partition7,
     EN.Certificate.ReplayResidualRows.BlockSource032Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource032Rows008Count008.source,
@@ -1045,21 +1037,15 @@ theorem page004_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page004.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page004, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block032.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block033.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block034.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block035.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block036.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block037.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block038.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block039.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block032.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block033.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block037.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block038.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block039.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))))))
 
 theorem page004_support : ReplayCanonicalSupport (page004.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page004, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block032.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block033.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block034.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block035.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block036.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block037.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block038.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block039.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block032.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block033.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block037.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block038.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block039.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))))
 
 noncomputable def page005 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block040.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block041.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block042.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block043.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block044.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block045.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block046.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block047.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block041.terms)]
 
 theorem page005partition0 : EN.Certificate.ReplayVerifiedBlock.Block040.terms = EN.Certificate.ReplayVerifiedBlock.Block040.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block040.termSlice 8 8 (by decide) ++
@@ -1085,7 +1071,7 @@ theorem page005_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource046.source,
       EN.Certificate.ReplayResidualRows.BlockSource047.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page005, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page005, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page005partition0,
     EN.Certificate.ReplayResidualRows.BlockSource040Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource040Rows008Count008.source,
@@ -1103,16 +1089,13 @@ theorem page005_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page005.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page005, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block040.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block041.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block042.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block043.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block044.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block045.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block046.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block047.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block040.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block041.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))
 
 theorem page005_support : ReplayCanonicalSupport (page005.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page005, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block040.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block041.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block042.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block043.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block044.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block045.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block046.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block047.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block040.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block041.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))
 
 noncomputable def page006 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block048.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block049.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block050.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block051.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block052.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block053.terms),
@@ -1207,7 +1190,7 @@ theorem page006_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource055Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource055Rows032Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page006, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page006, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page006partition3, page006partition4, page006partition5, page006partition6, page006partition7,
     EN.Certificate.ReplayResidualRows.BlockSource048.source,
     EN.Certificate.ReplayResidualRows.BlockSource049.source,
@@ -1241,20 +1224,17 @@ theorem page006_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page006.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page006, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block048.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block049.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block050.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block051.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block052.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block053.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block054.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block055.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block051.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block052.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block053.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block054.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block055.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))))))
 
 theorem page006_support : ReplayCanonicalSupport (page006.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page006, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block048.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block049.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block050.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block051.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block052.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block053.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block054.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block055.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block051.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block052.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block053.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block054.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block055.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))))
 
 noncomputable def page007 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block056.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block057.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block058.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block059.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block060.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block061.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block062.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block063.terms)]
 
 theorem page007partition0 : EN.Certificate.ReplayVerifiedBlock.Block056.terms = EN.Certificate.ReplayVerifiedBlock.Block056.termSlice 0 8 (by decide) ++
@@ -1336,7 +1316,7 @@ theorem page007_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource063Rows016Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource063Rows024Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page007, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page007, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page007partition0, page007partition1, page007partition2, page007partition3, page007partition7,
     EN.Certificate.ReplayResidualRows.BlockSource056Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource056Rows008Count008.source,
@@ -1367,19 +1347,13 @@ theorem page007_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page007.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page007, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block056.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block057.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block058.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block059.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block060.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block061.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block062.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block063.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block056.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block057.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block058.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block059.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block063.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))))))
 
 theorem page007_support : ReplayCanonicalSupport (page007.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page007, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block056.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block057.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block058.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block059.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block060.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block061.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block062.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block063.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block056.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block057.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block058.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block059.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block063.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))))
 
 noncomputable def page008 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block064.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block065.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block066.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block067.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block068.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block069.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block070.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block071.terms)]
 
@@ -1426,7 +1400,7 @@ theorem page008_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource071Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource071Rows032Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page008, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page008, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page008partition6, page008partition7,
     EN.Certificate.ReplayResidualRows.BlockSource064.source,
     EN.Certificate.ReplayResidualRows.BlockSource065.source,
@@ -1449,11 +1423,11 @@ theorem page008_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page008.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page008, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block064.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block065.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block066.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block067.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block068.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block069.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block070.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block071.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block070.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block071.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))
 
 theorem page008_support : ReplayCanonicalSupport (page008.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page008, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block064.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block065.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block066.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block067.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block068.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block069.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block070.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block071.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block070.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block071.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))
 
 noncomputable def page009 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block072.terms),
@@ -1461,9 +1435,7 @@ noncomputable def page009 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block074.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block075.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block076.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block077.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block078.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block079.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block077.terms)]
 
 theorem page009partition0 : EN.Certificate.ReplayVerifiedBlock.Block072.terms = EN.Certificate.ReplayVerifiedBlock.Block072.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block072.termSlice 8 8 (by decide) ++
@@ -1563,7 +1535,7 @@ theorem page009_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource078.source,
       EN.Certificate.ReplayResidualRows.BlockSource079.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page009, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page009, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page009partition0, page009partition1, page009partition2, page009partition3, page009partition4, page009partition5,
     EN.Certificate.ReplayResidualRows.BlockSource072Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource072Rows008Count008.source,
@@ -1599,21 +1571,14 @@ theorem page009_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page009.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page009, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block072.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block073.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block074.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block075.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block076.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block077.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block078.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block079.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block072.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block073.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block074.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block075.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block076.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block077.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))))
 
 theorem page009_support : ReplayCanonicalSupport (page009.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page009, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block072.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block073.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block074.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block075.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block076.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block077.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block078.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block079.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block072.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block073.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block074.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block075.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block076.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block077.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))
 
 noncomputable def page010 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block080.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block081.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block082.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block083.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block084.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block085.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block086.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block087.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block081.terms)]
 
 theorem page010partition1 : EN.Certificate.ReplayVerifiedBlock.Block081.terms = EN.Certificate.ReplayVerifiedBlock.Block081.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block081.termSlice 8 8 (by decide) ++
@@ -1639,7 +1604,7 @@ theorem page010_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource086.source,
       EN.Certificate.ReplayResidualRows.BlockSource087.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page010, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page010, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page010partition1,
     EN.Certificate.ReplayResidualRows.BlockSource080.source,
     EN.Certificate.ReplayResidualRows.BlockSource081Rows000Count008.source,
@@ -1657,11 +1622,11 @@ theorem page010_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page010.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page010, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block080.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block081.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block082.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block083.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block084.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block085.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block086.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block087.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block081.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))
 
 theorem page010_support : ReplayCanonicalSupport (page010.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page010, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block080.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block081.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block082.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block083.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block084.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block085.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block086.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block087.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block081.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))
 
 noncomputable def page011 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block088.terms),
@@ -2026,14 +1991,7 @@ theorem page013_support : ReplayCanonicalSupport (page013.flatMap (fun (q, rows)
     (EN.Certificate.ReplayCertifiedSupport.Block104.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block105.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block106.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block107.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block108.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block109.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block110.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block111.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
 
 noncomputable def page014 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block112.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block113.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block114.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block115.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block116.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block117.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block118.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block119.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block115.terms)]
 
 
 theorem page014_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1533 8 = page014.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
@@ -2047,7 +2005,7 @@ theorem page014_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource118.source,
       EN.Certificate.ReplayResidualRows.BlockSource119.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page014, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page014, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
     EN.Certificate.ReplayResidualRows.BlockSource112.source,
     EN.Certificate.ReplayResidualRows.BlockSource113.source,
@@ -2062,21 +2020,15 @@ theorem page014_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page014.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page014, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block112.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block113.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block114.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block115.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block116.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block117.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block118.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block119.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block115.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))
 
 theorem page014_support : ReplayCanonicalSupport (page014.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page014, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block112.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block113.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block114.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block115.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block116.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block117.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block118.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block119.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block115.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))
 
 noncomputable def page015 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block120.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block121.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block122.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block123.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block124.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block125.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block126.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block127.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block123.terms)]
 
 theorem page015partition3 : EN.Certificate.ReplayVerifiedBlock.Block123.terms = EN.Certificate.ReplayVerifiedBlock.Block123.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block123.termSlice 8 5 (by decide)) := by
@@ -2096,7 +2048,7 @@ theorem page015_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource126.source,
       EN.Certificate.ReplayResidualRows.BlockSource127.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page015, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page015, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page015partition3,
     EN.Certificate.ReplayResidualRows.BlockSource120.source,
     EN.Certificate.ReplayResidualRows.BlockSource121.source,
@@ -2112,21 +2064,15 @@ theorem page015_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page015.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page015, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block120.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block121.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block122.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block123.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block124.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block125.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block126.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block127.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block122.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block123.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))
 
 theorem page015_support : ReplayCanonicalSupport (page015.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page015, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block120.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block121.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block122.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block123.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block124.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block125.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block126.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block127.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block122.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block123.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))
 
 noncomputable def page016 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block128.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block129.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block130.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block131.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block132.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block133.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block134.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block135.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block131.terms)]
 
 theorem page016partition3 : EN.Certificate.ReplayVerifiedBlock.Block131.terms = EN.Certificate.ReplayVerifiedBlock.Block131.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block131.termSlice 8 5 (by decide)) := by
@@ -2146,7 +2092,7 @@ theorem page016_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource134.source,
       EN.Certificate.ReplayResidualRows.BlockSource135.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page016, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page016, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page016partition3,
     EN.Certificate.ReplayResidualRows.BlockSource128.source,
     EN.Certificate.ReplayResidualRows.BlockSource129.source,
@@ -2162,21 +2108,17 @@ theorem page016_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page016.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page016, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block128.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block129.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block130.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block131.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block132.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block133.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block134.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block135.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block130.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block131.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))
 
 theorem page016_support : ReplayCanonicalSupport (page016.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page016, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block128.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block129.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block130.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block131.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block132.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block133.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block134.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block135.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block130.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block131.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))
 
 noncomputable def page017 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block136.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block137.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block138.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block139.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block140.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block141.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block142.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block143.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block140.terms)]
 
 theorem page017partition3 : EN.Certificate.ReplayVerifiedBlock.Block139.terms = EN.Certificate.ReplayVerifiedBlock.Block139.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block139.termSlice 8 2 (by decide)) := by
@@ -2212,7 +2154,7 @@ theorem page017_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource142.source,
       EN.Certificate.ReplayResidualRows.BlockSource143.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page017, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page017, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page017partition3, page017partition4,
     EN.Certificate.ReplayResidualRows.BlockSource136.source,
     EN.Certificate.ReplayResidualRows.BlockSource137.source,
@@ -2232,21 +2174,15 @@ theorem page017_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page017.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page017, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block136.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block137.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block138.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block139.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block140.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block141.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block142.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block143.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block137.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block138.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block139.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block140.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))
 
 theorem page017_support : ReplayCanonicalSupport (page017.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page017, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block136.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block137.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block138.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block139.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block140.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block141.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block142.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block143.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block137.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block138.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block139.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block140.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))
 
 noncomputable def page018 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block144.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block145.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block146.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block147.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block148.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block149.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block150.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block151.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block148.terms)]
 
 theorem page018partition4 : EN.Certificate.ReplayVerifiedBlock.Block148.terms = EN.Certificate.ReplayVerifiedBlock.Block148.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block148.termSlice 8 5 (by decide)) := by
@@ -2266,7 +2202,7 @@ theorem page018_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource150.source,
       EN.Certificate.ReplayResidualRows.BlockSource151.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page018, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page018, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page018partition4,
     EN.Certificate.ReplayResidualRows.BlockSource144.source,
     EN.Certificate.ReplayResidualRows.BlockSource145.source,
@@ -2282,21 +2218,17 @@ theorem page018_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page018.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page018, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block144.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block145.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block146.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block147.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block148.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block149.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block150.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block151.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block145.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block148.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))
 
 theorem page018_support : ReplayCanonicalSupport (page018.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page018, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block144.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block145.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block146.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block147.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block148.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block149.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block150.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block151.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block145.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block148.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))
 
 noncomputable def page019 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block152.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block153.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block154.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block155.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block156.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block157.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block158.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block159.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block157.terms)]
 
 theorem page019partition3 : EN.Certificate.ReplayVerifiedBlock.Block155.terms = EN.Certificate.ReplayVerifiedBlock.Block155.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block155.termSlice 8 2 (by decide)) := by
@@ -2332,7 +2264,7 @@ theorem page019_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource158.source,
       EN.Certificate.ReplayResidualRows.BlockSource159.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page019, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page019, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page019partition3, page019partition5,
     EN.Certificate.ReplayResidualRows.BlockSource152.source,
     EN.Certificate.ReplayResidualRows.BlockSource153.source,
@@ -2352,21 +2284,17 @@ theorem page019_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page019.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page019, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block152.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block153.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block154.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block155.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block156.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block157.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block158.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block159.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block153.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block154.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block155.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block157.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))
 
 theorem page019_support : ReplayCanonicalSupport (page019.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page019, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block152.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block153.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block154.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block155.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block156.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block157.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block158.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block159.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block153.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block154.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block155.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block157.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))
 
 noncomputable def page020 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block160.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block161.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block162.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block163.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block164.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block165.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block166.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block167.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block166.terms)]
 
 theorem page020partition4 : EN.Certificate.ReplayVerifiedBlock.Block164.terms = EN.Certificate.ReplayVerifiedBlock.Block164.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block164.termSlice 8 2 (by decide)) := by
@@ -2402,7 +2330,7 @@ theorem page020_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource166Rows032Count001.source,
       EN.Certificate.ReplayResidualRows.BlockSource167.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page020, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page020, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page020partition4, page020partition6,
     EN.Certificate.ReplayResidualRows.BlockSource160.source,
     EN.Certificate.ReplayResidualRows.BlockSource161.source,
@@ -2422,21 +2350,15 @@ theorem page020_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page020.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page020, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block160.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block161.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block162.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block163.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block164.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block165.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block166.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block167.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block160.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block163.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block164.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block166.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))
 
 theorem page020_support : ReplayCanonicalSupport (page020.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page020, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block160.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block161.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block162.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block163.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block164.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block165.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block166.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block167.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block160.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block163.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block164.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block166.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))
 
 noncomputable def page021 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block168.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block169.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block170.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block171.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block172.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block173.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block174.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block175.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block174.terms)]
 
 theorem page021partition6 : EN.Certificate.ReplayVerifiedBlock.Block174.terms = EN.Certificate.ReplayVerifiedBlock.Block174.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block174.termSlice 8 5 (by decide)) := by
@@ -2456,7 +2378,7 @@ theorem page021_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource174Rows008Count005.source,
       EN.Certificate.ReplayResidualRows.BlockSource175.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page021, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page021, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page021partition6,
     EN.Certificate.ReplayResidualRows.BlockSource168.source,
     EN.Certificate.ReplayResidualRows.BlockSource169.source,
@@ -2472,17 +2394,13 @@ theorem page021_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page021.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page021, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block168.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block169.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block170.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block171.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block172.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block173.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block174.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block175.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block173.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block174.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))
 
 theorem page021_support : ReplayCanonicalSupport (page021.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page021, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block168.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block169.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block170.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block171.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block172.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block173.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block174.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block175.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block173.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block174.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))
 
 noncomputable def page022 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block176.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block177.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block178.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block179.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block180.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block181.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block182.terms),
@@ -2522,7 +2440,7 @@ theorem page022_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource183Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource183Rows032Count001.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page022, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page022, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page022partition6, page022partition7,
     EN.Certificate.ReplayResidualRows.BlockSource176.source,
     EN.Certificate.ReplayResidualRows.BlockSource177.source,
@@ -2542,18 +2460,13 @@ theorem page022_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page022.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page022, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block176.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block177.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block178.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block179.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block180.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block181.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block182.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block183.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block180.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block181.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block182.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block183.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))
 
 theorem page022_support : ReplayCanonicalSupport (page022.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page022, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block176.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block177.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block178.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block179.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block180.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block181.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block182.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block183.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block180.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block181.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block182.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block183.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))
 
 noncomputable def page023 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block184.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block185.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block186.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block187.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block188.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block189.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block190.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block191.terms)]
@@ -2576,7 +2489,7 @@ theorem page023_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource191Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource191Rows008Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page023, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page023, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page023partition7,
     EN.Certificate.ReplayResidualRows.BlockSource184.source,
     EN.Certificate.ReplayResidualRows.BlockSource185.source,
@@ -2592,19 +2505,16 @@ theorem page023_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page023.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page023, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block184.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block185.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block186.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block187.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block188.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block189.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block190.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block191.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block189.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block190.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block191.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))))
 
 theorem page023_support : ReplayCanonicalSupport (page023.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page023, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block184.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block185.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block186.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block187.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block188.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block189.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block190.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block191.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block189.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block190.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block191.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))
 
 noncomputable def page024 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block192.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block193.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block194.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block195.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block196.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block197.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block198.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block199.terms)]
 
@@ -2677,7 +2587,7 @@ theorem page024_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource199Rows032Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource199Rows040Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page024, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page024, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page024partition0, page024partition2, page024partition6, page024partition7,
     EN.Certificate.ReplayResidualRows.BlockSource192Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource192Rows008Count008.source,
@@ -2706,20 +2616,14 @@ theorem page024_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page024.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page024, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block192.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block193.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block194.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block195.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block196.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block197.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block198.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block199.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block192.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block194.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block196.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block198.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block199.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))))))
 
 theorem page024_support : ReplayCanonicalSupport (page024.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page024, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block192.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block193.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block194.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block195.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block196.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block197.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block198.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block199.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block192.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block194.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block196.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block198.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block199.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))))
 
 noncomputable def page025 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block200.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block201.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block202.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block203.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block204.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block205.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block206.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block207.terms)]
 
 theorem page025partition7 : EN.Certificate.ReplayVerifiedBlock.Block207.terms = EN.Certificate.ReplayVerifiedBlock.Block207.termSlice 0 8 (by decide) ++
@@ -2740,7 +2644,7 @@ theorem page025_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource207Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource207Rows008Count005.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page025, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page025, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page025partition7,
     EN.Certificate.ReplayResidualRows.BlockSource200.source,
     EN.Certificate.ReplayResidualRows.BlockSource201.source,
@@ -2756,21 +2660,16 @@ theorem page025_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page025.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page025, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block200.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block201.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block202.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block203.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block204.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block205.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block206.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block207.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block204.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block207.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))
 
 theorem page025_support : ReplayCanonicalSupport (page025.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page025, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block200.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block201.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block202.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block203.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block204.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block205.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block206.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block207.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block204.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block207.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))
 
 noncomputable def page026 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block208.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block209.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block210.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block211.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block212.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block213.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block214.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block215.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block214.terms)]
 
 theorem page026partition6 : EN.Certificate.ReplayVerifiedBlock.Block214.terms = EN.Certificate.ReplayVerifiedBlock.Block214.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block214.termSlice 8 2 (by decide)) := by
@@ -2790,7 +2689,7 @@ theorem page026_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource214Rows008Count002.source,
       EN.Certificate.ReplayResidualRows.BlockSource215.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page026, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page026, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page026partition6,
     EN.Certificate.ReplayResidualRows.BlockSource208.source,
     EN.Certificate.ReplayResidualRows.BlockSource209.source,
@@ -2806,21 +2705,17 @@ theorem page026_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page026.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page026, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block208.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block209.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block210.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block211.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block212.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block213.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block214.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block215.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block212.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block213.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block214.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))))
 
 theorem page026_support : ReplayCanonicalSupport (page026.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page026, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block208.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block209.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block210.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block211.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block212.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block213.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block214.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block215.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block212.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block213.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block214.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))
 
 noncomputable def page027 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block216.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block217.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block218.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block219.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block220.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block221.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block222.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block223.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block221.terms)]
 
 theorem page027partition0 : EN.Certificate.ReplayVerifiedBlock.Block216.terms = EN.Certificate.ReplayVerifiedBlock.Block216.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block216.termSlice 8 8 (by decide) ++
@@ -2875,7 +2770,7 @@ theorem page027_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource222.source,
       EN.Certificate.ReplayResidualRows.BlockSource223.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page027, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page027, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page027partition0, page027partition4, page027partition5,
     EN.Certificate.ReplayResidualRows.BlockSource216Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource216Rows008Count008.source,
@@ -2900,21 +2795,17 @@ theorem page027_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page027.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page027, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block216.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block217.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block218.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block219.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block220.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block221.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block222.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block223.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block216.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block218.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block220.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block221.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))
 
 theorem page027_support : ReplayCanonicalSupport (page027.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page027, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block216.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block217.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block218.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block219.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block220.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block221.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block222.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block223.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block216.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block218.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block220.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block221.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))
 
 noncomputable def page028 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block224.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block225.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block226.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block227.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block228.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block229.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block230.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block231.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block230.terms)]
 
 theorem page028partition5 : EN.Certificate.ReplayVerifiedBlock.Block229.terms = EN.Certificate.ReplayVerifiedBlock.Block229.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block229.termSlice 8 2 (by decide)) := by
@@ -2950,7 +2841,7 @@ theorem page028_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource230Rows032Count001.source,
       EN.Certificate.ReplayResidualRows.BlockSource231.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page028, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page028, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page028partition5, page028partition6,
     EN.Certificate.ReplayResidualRows.BlockSource224.source,
     EN.Certificate.ReplayResidualRows.BlockSource225.source,
@@ -2970,20 +2861,16 @@ theorem page028_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page028.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page028, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block224.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block225.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block226.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block227.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block228.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block229.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block230.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block231.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block224.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block228.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block229.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block230.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))
 
 theorem page028_support : ReplayCanonicalSupport (page028.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page028, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block224.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block225.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block226.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block227.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block228.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block229.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block230.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block231.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block224.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block228.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block229.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block230.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))
 
 noncomputable def page029 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block232.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block233.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block234.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block235.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block236.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block237.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block238.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block239.terms)]
 
 theorem page029partition0 : EN.Certificate.ReplayVerifiedBlock.Block232.terms = EN.Certificate.ReplayVerifiedBlock.Block232.termSlice 0 8 (by decide) ++
@@ -3020,7 +2907,7 @@ theorem page029_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource239Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource239Rows008Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page029, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page029, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page029partition0, page029partition7,
     EN.Certificate.ReplayResidualRows.BlockSource232Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource232Rows008Count008.source,
@@ -3040,21 +2927,15 @@ theorem page029_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page029.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page029, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block232.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block233.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block234.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block235.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block236.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block237.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block238.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block239.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block232.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block235.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block237.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block239.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))
 
 theorem page029_support : ReplayCanonicalSupport (page029.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page029, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block232.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block233.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block234.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block235.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block236.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block237.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block238.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block239.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block232.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block235.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block237.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block239.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))
 
 noncomputable def page030 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block240.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block241.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block242.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block243.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block244.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block245.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block246.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block247.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block246.terms)]
 
 theorem page030partition1 : EN.Certificate.ReplayVerifiedBlock.Block241.terms = EN.Certificate.ReplayVerifiedBlock.Block241.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block241.termSlice 8 8 (by decide) ++
@@ -3083,7 +2964,7 @@ theorem page030_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource246.source,
       EN.Certificate.ReplayResidualRows.BlockSource247.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page030, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page030, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page030partition1,
     EN.Certificate.ReplayResidualRows.BlockSource240.source,
     EN.Certificate.ReplayResidualRows.BlockSource241Rows000Count008.source,
@@ -3102,21 +2983,17 @@ theorem page030_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page030.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page030, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block240.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block241.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block242.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block243.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block244.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block245.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block246.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block247.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block241.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block246.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))
 
 theorem page030_support : ReplayCanonicalSupport (page030.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page030, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block240.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block241.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block242.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block243.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block244.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block245.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block246.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block247.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block241.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block246.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))
 
 noncomputable def page031 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block248.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block249.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block250.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block251.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block252.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block253.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block254.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block255.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block254.terms)]
 
 theorem page031partition1 : EN.Certificate.ReplayVerifiedBlock.Block249.terms = EN.Certificate.ReplayVerifiedBlock.Block249.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block249.termSlice 8 5 (by decide)) := by
@@ -3162,7 +3039,7 @@ theorem page031_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource254Rows040Count002.source,
       EN.Certificate.ReplayResidualRows.BlockSource255.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page031, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page031, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page031partition1, page031partition5, page031partition6,
     EN.Certificate.ReplayResidualRows.BlockSource248.source,
     EN.Certificate.ReplayResidualRows.BlockSource249Rows000Count008.source,
@@ -3184,20 +3061,16 @@ theorem page031_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page031.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page031, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block248.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block249.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block250.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block251.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block252.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block253.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block254.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block255.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block249.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block252.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block253.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block254.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))
 
 theorem page031_support : ReplayCanonicalSupport (page031.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page031, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block248.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block249.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block250.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block251.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block252.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block253.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block254.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block255.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block249.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block252.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block253.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block254.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))
 
 noncomputable def page032 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block256.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block257.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block258.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block259.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block260.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block261.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block262.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block263.terms)]
 
 theorem page032partition5 : EN.Certificate.ReplayVerifiedBlock.Block261.terms = EN.Certificate.ReplayVerifiedBlock.Block261.termSlice 0 8 (by decide) ++
@@ -3234,7 +3107,7 @@ theorem page032_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource263Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource263Rows032Count001.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page032, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page032, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page032partition5, page032partition7,
     EN.Certificate.ReplayResidualRows.BlockSource256.source,
     EN.Certificate.ReplayResidualRows.BlockSource257.source,
@@ -3254,21 +3127,16 @@ theorem page032_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page032.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page032, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block256.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block257.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block258.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block259.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block260.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block261.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block262.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block263.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block257.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block260.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block261.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block263.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))
 
 theorem page032_support : ReplayCanonicalSupport (page032.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page032, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block256.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block257.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block258.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block259.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block260.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block261.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block262.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block263.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block257.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block260.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block261.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block263.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))
 
 noncomputable def page033 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block264.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block265.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block266.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block267.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block268.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block269.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block270.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block271.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block270.terms)]
 
 theorem page033partition6 : EN.Certificate.ReplayVerifiedBlock.Block270.terms = EN.Certificate.ReplayVerifiedBlock.Block270.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block270.termSlice 8 2 (by decide)) := by
@@ -3288,7 +3156,7 @@ theorem page033_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource270Rows008Count002.source,
       EN.Certificate.ReplayResidualRows.BlockSource271.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page033, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page033, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page033partition6,
     EN.Certificate.ReplayResidualRows.BlockSource264.source,
     EN.Certificate.ReplayResidualRows.BlockSource265.source,
@@ -3304,20 +3172,16 @@ theorem page033_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page033.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page033, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block264.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block265.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block266.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block267.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block268.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block269.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block270.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block271.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block266.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block269.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block270.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))))
 
 theorem page033_support : ReplayCanonicalSupport (page033.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page033, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block264.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block265.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block266.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block267.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block268.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block269.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block270.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block271.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block266.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block269.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block270.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))
 
 noncomputable def page034 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block272.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block273.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block274.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block275.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block276.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block277.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block278.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block279.terms)]
 
 theorem page034partition0 : EN.Certificate.ReplayVerifiedBlock.Block272.terms = EN.Certificate.ReplayVerifiedBlock.Block272.termSlice 0 8 (by decide) ++
@@ -3363,7 +3227,7 @@ theorem page034_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource278.source,
       EN.Certificate.ReplayResidualRows.BlockSource279.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page034, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page034, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page034partition0, page034partition2,
     EN.Certificate.ReplayResidualRows.BlockSource272Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource272Rows008Count008.source,
@@ -3386,21 +3250,16 @@ theorem page034_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page034.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page034, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block272.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block273.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block274.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block275.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block276.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block277.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block278.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block279.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block272.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block274.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block277.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block279.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ))))))
 
 theorem page034_support : ReplayCanonicalSupport (page034.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page034, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block272.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block273.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block274.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block275.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block276.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block277.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block278.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block279.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block272.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block274.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block277.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block279.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))
 
 noncomputable def page035 : List (ℚ × ReplayTerms) := [
-  (1, EN.Certificate.ReplayVerifiedBlock.Block280.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block281.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block282.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block283.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block284.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block285.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block286.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block287.terms)]
+  (1, EN.Certificate.ReplayVerifiedBlock.Block286.terms)]
 
 theorem page035partition1 : EN.Certificate.ReplayVerifiedBlock.Block281.terms = EN.Certificate.ReplayVerifiedBlock.Block281.termSlice 0 8 (by decide) ++
     (EN.Certificate.ReplayVerifiedBlock.Block281.termSlice 8 2 (by decide)) := by
@@ -3436,7 +3295,7 @@ theorem page035_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource286.source,
       EN.Certificate.ReplayResidualRows.BlockSource287.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page035, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page035, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page035partition1, page035partition3,
     EN.Certificate.ReplayResidualRows.BlockSource280.source,
     EN.Certificate.ReplayResidualRows.BlockSource281Rows000Count008.source,
@@ -3456,19 +3315,16 @@ theorem page035_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page035.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page035, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block280.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block281.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block282.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block283.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block284.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block285.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block286.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block287.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block281.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block283.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block286.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))))
 
 theorem page035_support : ReplayCanonicalSupport (page035.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page035, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block280.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block281.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block282.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block283.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block284.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block285.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block286.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block287.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block281.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block283.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block286.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))
 
 noncomputable def page036 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block288.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block289.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block290.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block291.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block292.terms),
-  (1, EN.Certificate.ReplayVerifiedBlock.Block293.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block294.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block295.terms)]
 
@@ -3522,7 +3378,7 @@ theorem page036_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource294Rows032Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource295.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page036, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries] <;> simp only [page036, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page036partition2, page036partition4, page036partition6,
     EN.Certificate.ReplayResidualRows.BlockSource288.source,
     EN.Certificate.ReplayResidualRows.BlockSource289.source,
@@ -3546,11 +3402,11 @@ theorem page036_eval {V : Type u} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page036.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
   simpa only [page036, EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block288.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block289.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block290.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block291.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block292.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block293.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block294.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block295.terms_nonneg H w D hD hmax hw) ((le_refl (0 : ℝ)))))))))))
+    List.sum_nil, Rat.cast_one, one_mul] using (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block288.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block290.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block292.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block294.terms_nonneg H w D hD hmax hw) (add_nonneg (EN.Certificate.ReplayVerifiedBlock.Block295.terms_nonneg H w D hD hmax hw) (le_refl (0 : ℝ)))))))
 
 theorem page036_support : ReplayCanonicalSupport (page036.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   simpa only [page036, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, List.append_nil, List.append_assoc] using
-    (EN.Certificate.ReplayCertifiedSupport.Block288.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block289.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block290.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block291.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block292.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block293.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block294.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block295.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp))))))))))
+    (EN.Certificate.ReplayCertifiedSupport.Block288.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block290.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block292.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block294.canonical.append (EN.Certificate.ReplayCertifiedSupport.Block295.canonical.append (ReplayCanonicalSupport.of_rows [] (by simp)))))))
 
 noncomputable def page037 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block296.terms),
@@ -4897,6 +4753,10 @@ theorem group05Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
 theorem group05Part000_support : ReplayCanonicalSupport (group05Part000.flatMap (fun (q, rows) => scaleReplayTerms q rows)) := by
   rw [group05Part000, List.flatMap_append]
   exact group04Part000_support.append group03Part002_support
+
+/-- Exactly the 207 flag lists in Section 3. The zero contributions have
+already been removed before the nonnegativity and support arguments. -/
+theorem active_list_count : group05Part000.length = 207 := by decide +kernel
 
 end EN.Certificate.ReplayResidualRows.AssemblyComposedBlocks
 end

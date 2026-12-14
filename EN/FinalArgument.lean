@@ -81,9 +81,23 @@ theorem adj_of_noMissing_cycleSide
     exact (adj_of_noMissing G r hm hw ((hh i).symm ▸ hv)).symm
   · exact adj_of_noMissing G r hm hv hw
 
-/-- For a large family of prescribed singleton classes, each common forbidden
-colour covers all but at most ℓ/(0.49D) vertices of a part adjacent to a
-zero-deficit part. The set T contains the other prescribed singletons. -/
+/-- Vertices that see every common forbidden colour. -/
+noncomputable def allCovered (colour : Edge G → C) (W : Finset C) : Finset V := by
+  classical
+  let R := enlargedRegionVertices G r
+  let E := Finset.univ \ R
+  exact R.filter fun v => ∀ c ∈ W, v ∈ neighbourCover G R E (exteriorColoursAt G E colour) c
+
+theorem mem_allCovered (colour : Edge G → C) (W : Finset C) {v : V} :
+    v ∈ allCovered G r colour W ↔ v ∈ enlargedRegionVertices G r ∧
+      ∀ c ∈ W, v ∈ neighbourCover G (enlargedRegionVertices G r)
+        (Finset.univ \ enlargedRegionVertices G r)
+        (exteriorColoursAt G (Finset.univ \ enlargedRegionVertices G r) colour) c := by
+  classical
+  simp [allCovered]
+
+/-- Count unused prescribed pairs from each vertex outside the common cover
+to a neighbouring zero-deficit part. Each such edge is missing from S. -/
 theorem oddThree_uncovered_bound (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegree ≤ D)
     (hm : missingPrescribed G (enlargedPart G r) = 0)
     {i j : Fin 5} (hj : j ∈ cycleSides i)
@@ -92,11 +106,11 @@ theorem oddThree_uncovered_bound (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegree ≤ D)
     (hUsed : ∀ v, (used.filter (fun e => v ∈ e.val)).card ≤ 10000)
     (S T : Finset (Edge G))
     (hT : presentPrescribedEdges G r \ used ⊆ S ∪ T)
-    (colour : Edge G → C) (c : C)
-    (hc : ∀ e ∈ S, c ∈ forbiddenPalette G (Finset.univ \ enlargedRegionVertices G r) colour {e}) :
+    (colour : Edge G → C) (W : Finset C)
+    (hc : ∀ e ∈ S, ∀ c ∈ W, c ∈ forbiddenPalette G (Finset.univ \ enlargedRegionVertices G r) colour {e}) :
     let R := enlargedRegionVertices G r
     let E := Finset.univ \ R
-    let J := neighbourCover G R E (exteriorColoursAt G E colour) c
+    let J := allCovered G r colour W
     ((enlargedPart G r i \ J).card : ℝ) * ((49 / 100 : ℝ) * D) ≤ T.card := by
   classical
   intro R E J
@@ -144,9 +158,14 @@ theorem oddThree_uncovered_bound (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegree ≤ D)
     have hPres := prescribed_edge_mem_present G r (hAdj v w)
       ⟨i, (Finset.mem_sdiff.mp v.property).1, hSide w.property⟩
     rcases Finset.mem_union.mp (hT (Finset.mem_sdiff.mpr ⟨hPres, hn⟩)) with hS | hT'
-    · obtain ⟨z, hz, hzJ⟩ := coveredEndpoint_of_forbidden_singleton G r colour hPres (hc _ hS)
+    · exfalso
+      apply (Finset.mem_sdiff.mp v.property).2
+      apply (mem_allCovered G r colour W).mpr
+      refine ⟨enlarged_mem_core G r (Finset.mem_sdiff.mp v.property).1, ?_⟩
+      intro c hc'
+      obtain ⟨z, hz, hzJ⟩ := coveredEndpoint_of_forbidden_singleton G r colour hPres (hc _ hS c hc')
       rcases Sym2.mem_iff.mp hz with rfl | rfl
-      · exact ((Finset.mem_sdiff.mp v.property).2 hzJ).elim
+      · exact hzJ
       · exact (not_covered_of_no_external_neighbor G r colour c
           (zeroDeficit_exteriorNeighbors_empty G r hd hmax hm hZero w.property) hzJ).elim
     · exact hT'
@@ -221,168 +240,107 @@ private theorem no_heavy_opposite (hD : 0 < D) (hmax : G.maxDegree ≤ D)
   · exact HeavyPart.not_heavy_two_apart G r hD hmax hx hL (by simpa using h)
   · exact HeavyPart.not_heavy_two_apart G r hD hmax hx h hR
 
-/-- A marked endpoint of a boundary singleton cannot be a neighbour of
-an exterior vertex that is heavy on its part. -/
-theorem oddThree_boundary_endpoint_exclusion (hD : 0 < D) (hmax : G.maxDegree ≤ D)
-    (hm : missingPrescribed G (enlargedPart G r) = 0)
-    {i j : Fin 5} {v x y : V} (hv : v ∈ enlargedPart G r i)
-    (hx : x ∉ enlargedRegionVertices G r) (hAdj : G.Adj v x)
-    (hMark : partDeficit (enlargedSize G r) D i = 1)
-    (hH : HeavyPart G r x (i - 2) ∨ HeavyPart G r x (i + 2))
-    (hy : y ∉ enlargedRegionVertices G r) (hHeavy : HeavyPart G r y j) :
-    v ∉ G.neighborFinset y ∩ enlargedPart G r j := by
-  intro h
-  obtain ⟨hvy, hvj⟩ := Finset.mem_inter.mp h
-  obtain rfl := enlargedPart_index_unique G r hD hmax hv hvj
-  have hX : x ∈ G.neighborFinset v ∩ (Finset.univ \ enlargedRegionVertices G r) :=
-    Finset.mem_inter.mpr ⟨(G.mem_neighborFinset _ _).mpr hAdj, by simp [hx]⟩
-  have hY : y ∈ G.neighborFinset v ∩ (Finset.univ \ enlargedRegionVertices G r) :=
-    Finset.mem_inter.mpr ⟨(G.mem_neighborFinset _ _).mpr ((G.mem_neighborFinset _ _).mp hvy).symm,
-      by simp [hy]⟩
-  have hxy := Finset.card_le_one_iff.mp
-    (externalNeighbor_card_le_one G r hD hmax hm hMark.le hv) hX hY
-  exact no_heavy_opposite G r hD hmax hx (hxy.symm ▸ hHeavy) hH
-
-private theorem markedParts_card (hT : totalDeficit (enlargedSize G r) D = 3)
-    (hProfile : ∀ i, partDeficit (enlargedSize G r) D i = 0 ∨ partDeficit (enlargedSize G r) D i = 1) :
-    ((Finset.univ : Finset (Fin 5)).filter (fun i => partDeficit (enlargedSize G r) D i = 1)).card = 3 := by
+/-- Sum the quadratic bound on the singleton boundary edges. The parameter
+b is zero for the class count and the common forbidden count for Hall. -/
+theorem odd_boundary_sum (hD : 0 < D) (hmax : G.maxDegree ≤ D)
+    (b : ℝ) (hb : b ≤ D)
+    (hHeavy : ∀ x ∉ enlargedRegionVertices G r, ∀ i, HeavyPart G r x i →
+      b + (G.neighborFinset x ∩ enlargedRegionVertices G r).card ≤ D) :
+    ((oddBoundarySingletons G r).card : ℝ) ≤
+      (((D : ℝ) - b) / ((8 / 5 : ℝ) * D)) *
+        ∑ x ∈ Finset.univ \ enlargedRegionVertices G r,
+          ((G.neighborFinset x ∩ enlargedRegionVertices G r).card : ℝ) := by
   classical
-  let M := (Finset.univ : Finset (Fin 5)).filter (fun i => partDeficit (enlargedSize G r) D i = 1)
-  have h : (M.card : ℝ) = ∑ i : Fin 5, partDeficit (enlargedSize G r) D i := by
-    unfold M
-    rw [Finset.card_filter, Nat.cast_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    rcases hProfile i with hi | hi <;> simp [hi]
-  exact_mod_cast h.trans hT
+  let R := enlargedRegionVertices G r
+  let E := Finset.univ \ R
+  let A (x : V) := G.neighborFinset x ∩ R
+  let T (x : V) := (A x).filter fun v => ∃ i, v ∈ enlargedPart G r i ∧
+    (HeavyPart G r x (i - 2) ∨ HeavyPart G r x (i + 2))
+  let U (x : V) := (T x).image (fun v => s(v, x))
+  have hC : (oddBoundarySingletons G r).image Subtype.val ⊆ E.biUnion U := by
+    intro a ha
+    obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨i, v, hv, x, hx, heq, hH⟩ := oddBoundarySingleton_origin G r he
+    have ha : G.Adj v x := G.mem_edgeSet.mp (heq ▸ e.property)
+    have ht : v ∈ T x := Finset.mem_filter.mpr ⟨Finset.mem_inter.mpr
+      ⟨(G.mem_neighborFinset _ _).mpr ha.symm, enlarged_mem_core G r hv⟩, i, hv, hH⟩
+    exact Finset.mem_biUnion.mpr ⟨x, Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hx⟩,
+      Finset.mem_image.mpr ⟨v, ht, heq.symm⟩⟩
+  have hc := (Finset.card_le_card hC).trans Finset.card_biUnion_le
+  rw [Finset.card_image_of_injective _ Subtype.val_injective] at hc
+  have hd : (0 : ℝ) < D := by exact_mod_cast hD
+  refine (Nat.cast_le.mpr hc).trans ?_
+  rw [Nat.cast_sum, Finset.mul_sum]
+  refine Finset.sum_le_sum fun x hx => ?_
+  have hxR := (Finset.mem_sdiff.mp hx).2
+  refine (Nat.cast_le.mpr (Finset.card_image_le : (U x).card ≤ (T x).card)).trans ?_
+  by_cases ht : (T x).Nonempty
+  · obtain ⟨v, hv⟩ := ht
+    obtain ⟨_, i, _, hi⟩ := Finset.mem_filter.mp hv
+    obtain ⟨j, hj⟩ : ∃ j, HeavyPart G r x j :=
+      hi.elim (fun h => ⟨i - 2, h⟩) (fun h => ⟨i + 2, h⟩)
+    let M := G.neighborFinset x ∩ enlargedPart G r j
+    have hdis : Disjoint (T x) M := by
+      rw [Finset.disjoint_left]
+      intro u hu hm
+      obtain ⟨_, l, hl, hp⟩ := Finset.mem_filter.mp hu
+      have hl' := enlargedPart_index_unique G r hD hmax hl (Finset.mem_inter.mp hm).2
+      subst l
+      exact no_heavy_opposite G r hD hmax hxR hj hp
+    have hsub : T x ∪ M ⊆ A x := Finset.union_subset (Finset.filter_subset _ _)
+      (fun u hu => Finset.mem_inter.mpr ⟨(Finset.mem_inter.mp hu).1,
+        enlarged_mem_core G r (Finset.mem_inter.mp hu).2⟩)
+    have hsum : ((T x).card : ℝ) + M.card ≤ (A x).card := by
+      exact_mod_cast (Finset.card_union_of_disjoint hdis).symm.trans_le (Finset.card_le_card hsub)
+    have hm : (995 / 1000 : ℝ) * (enlargedPart G r j).card ≤ M.card := hj
+    have hs := enlargedPart_card_lower G r j
+    norm_num at hs
+    have hσ : ((T x).card : ℝ) ≤ (A x).card - (494 / 1000 : ℝ) * D := by
+      linarith only [hs, hm, hsum, hd]
+    refine (singleton_quadratic D (A x).card (T x).card hd (Or.inr hσ)).trans ?_
+    rw [sq]
+    conv_rhs => rw [div_mul_eq_mul_div]
+    apply div_le_div_of_nonneg_right _ (by positivity)
+    have hbx : b + (A x).card ≤ D := hHeavy x hxR j hj
+    exact mul_le_mul_of_nonneg_right (by linarith only [hbx]) (Nat.cast_nonneg _)
+  · rw [Finset.not_nonempty_iff_eq_empty.mp ht, Finset.card_empty, Nat.cast_zero]
+    exact mul_nonneg (div_nonneg (sub_nonneg.mpr hb) (by positivity)) (Nat.cast_nonneg _)
 
-/-- A heavy exterior vertex with maximum core degree accounts for the saving
-in the number of boundary singletons. -/
-theorem oddThree_boundary_saving_of_heavy (hD : 0 < D) (hmax : G.maxDegree ≤ D)
+/-- For T=3 the sum of all exterior degrees and twice the number of
+interior extras is below 1.6D. -/
+theorem odd_charge (hD : 0 < D) (hmax : G.maxDegree ≤ D)
+    (hm : missingPrescribed G (enlargedPart G r) = 0)
+    (hT : totalDeficit (enlargedSize G r) D = 3) :
+    coreCharge G r ≤ (8 / 5 : ℝ) * D := by
+  have hp : positiveDeficit G r = 3 := by
+    unfold positiveDeficit
+    simp_rw [max_eq_right (deficit_nonnegative_of_noMissing G r hD hmax hm _)]
+    exact hT
+  have h := core_budget G r hD hmax
+  have h' := weightedDeficit_upper G r hD hmax
+  rw [hp] at h'
+  rw [hm, Nat.cast_zero] at h
+  linarith only [h, h', Nat.cast_nonneg D (α := ℝ)]
+
+theorem odd_leftover_bound (hD : 0 < D) (hmax : G.maxDegree ≤ D)
     (hm : missingPrescribed G (enlargedPart G r) = 0)
     (hT : totalDeficit (enlargedSize G r) D = 3)
-    (hProfile : ∀ i, partDeficit (enlargedSize G r) D i = 0 ∨ partDeficit (enlargedSize G r) D i = 1)
-    (h : (heavyExteriorVertices G r).Nonempty) :
-    ∃ x₀ ∈ heavyExteriorVertices G r,
-      ((oddBoundarySingletons G r).card : ℝ) ≤
-        (G.neighborFinset x₀ ∩ enlargedRegionVertices G r).card - (13 / 100 : ℝ) * D := by
-  classical
-  let H := heavyExteriorVertices G r
-  let B := oddBoundarySingletons G r
-  let R := enlargedRegionVertices G r
-  let f₀ (x : V) := (G.neighborFinset x ∩ R).card
-  obtain ⟨x₀, hx₀, hMax⟩ := Finset.exists_max_image H f₀ h
-  refine ⟨x₀, hx₀, ?_⟩
-  have hX (x : H) : x.val ∉ R ∧ ∃ i, HeavyPart G r x.val i :=
-    (mem_heavyExteriorVertices G r).mp x.property
-  choose i v hv x hx he hAdj hMark hOpp using
-    fun e : B => oddThree_boundary_origin G r hD hmax hm hProfile e.property
-  have hOutside (e : B) : x e ∉ R := (hX ⟨x e, hx e⟩).1
-  have hInjV : Function.Injective v := by
-    intro e d hV
-    have hVx (a : B) (ha : v a = v e) :
-        x a ∈ G.neighborFinset (v e) ∩ (Finset.univ \ R) :=
-      Finset.mem_inter.mpr ⟨(G.mem_neighborFinset _ _).mpr (ha ▸ hAdj a), by simp [hOutside a]⟩
-    have hExt := externalNeighbor_card_le_one G r hD hmax hm (hMark e).le (hv e)
-    have hxEq := Finset.card_le_one_iff.mp hExt (hVx e rfl) (hVx d hV.symm)
-    exact Subtype.ext (Subtype.ext ((he e).trans (by rw [hV, hxEq, ← he d])))
-  let N (x : V) := G.neighborFinset x ∩ R
-  have lowerHeavy {x : V} {j : Fin 5} (hj : HeavyPart G r x j) :
-      (494 / 1000 : ℝ) * D ≤ ((G.neighborFinset x ∩ enlargedPart G r j).card : ℝ) := by
-    have hs := enlargedPart_card_lower G r j
-    have hd : (0 : ℝ) ≤ D := Nat.cast_nonneg _
-    unfold HeavyPart at hj
-    norm_num at hj hs ⊢
-    linarith only [hj, hs, hd]
-  have subHeavy (x : V) (j : Fin 5) :
-      G.neighborFinset x ∩ enlargedPart G r j ⊆ N x := by
-    intro v hv
-    obtain ⟨hN, hR⟩ := Finset.mem_inter.mp hv
-    exact Finset.mem_inter.mpr ⟨hN, enlarged_mem_core G r hR⟩
-  obtain ⟨j₀, hj₀⟩ := (hX ⟨x₀, hx₀⟩).2
-  have hF₀ : (494 / 1000 : ℝ) * D ≤ f₀ x₀ :=
-    (lowerHeavy hj₀).trans (Nat.cast_le.mpr (Finset.card_le_card (subHeavy x₀ j₀)))
-  have hFiber (a : V) (ha : a ∈ H) :
-      (((Finset.univ : Finset B).filter (fun e => x e = a)).card : ℝ) ≤
-        f₀ x₀ - (494 / 1000 : ℝ) * D := by
-    obtain ⟨j, hj⟩ := (hX ⟨a, ha⟩).2
-    let Q := G.neighborFinset a ∩ enlargedPart G r j
-    have hExcl (e : B) (hx' : x e = a) : v e ∉ Q :=
-      oddThree_boundary_endpoint_exclusion G r hD hmax hm (hv e) (hOutside e) (hAdj e)
-        (hMark e) (hOpp e) (hX ⟨a, ha⟩).1 hj
-    have hCard := Finset.card_le_card_of_injOn
-      (s := (Finset.univ : Finset B).filter (fun e => x e = a)) (t := N a \ Q)
-      v (fun e he => by
-        have he' := (Finset.mem_filter.mp he).2
-        exact Finset.mem_sdiff.mpr ⟨Finset.mem_inter.mpr
-          ⟨(G.mem_neighborFinset _ _).mpr (he' ▸ (hAdj e).symm), enlarged_mem_core G r (hv e)⟩,
-          hExcl e he'⟩) hInjV.injOn
-    have hEq := Finset.card_sdiff_add_card_eq_card (subHeavy a j)
-    have hEq' : (((N a \ Q).card : ℕ) : ℝ) + (Q.card : ℝ) = f₀ a := by exact_mod_cast hEq
-    have hmax' : (f₀ a : ℝ) ≤ f₀ x₀ := by exact_mod_cast hMax a ha
-    exact (Nat.cast_le.mpr hCard).trans (by linarith only [hEq', lowerHeavy hj, hmax'])
-  have hSum : B.card = ∑ a ∈ H, ((Finset.univ : Finset B).filter (fun e => x e = a)).card := by
-    rw [Finset.sum_card_fiberwise_eq_card_filter]
-    have hAll : (Finset.univ.filter (fun e : B => x e ∈ H)) = Finset.univ := by
-      ext e
-      simp [H, hx e]
-    rw [hAll, Finset.card_univ, Fintype.card_coe]
-  have hTotal : (B.card : ℝ) ≤ (H.card : ℝ) * (f₀ x₀ - (494 / 1000 : ℝ) * D) := by
-    rw [hSum, Nat.cast_sum, ← nsmul_eq_mul, ← Finset.sum_const]
-    exact Finset.sum_le_sum hFiber
-  apply oddThree_boundary_saving (D : ℝ) (f₀ x₀) (B.card : ℝ) (Nat.cast_nonneg _)
-    H.card (Finset.card_pos.mpr h) (heavyExteriorVertices_card_le_three G r hD hmax hm hT hProfile)
-    hF₀ hTotal
-  intro hTwo
-  obtain ⟨a, b, ha, hb, hab⟩ := Finset.one_lt_card_iff.mp (show 1 < H.card by omega)
-  obtain ⟨j, hj⟩ := (hX ⟨a, ha⟩).2
-  obtain ⟨k, hk⟩ := (hX ⟨b, hb⟩).2
-  have hJa := heavyPart_deficit_one G r hD hmax hm hProfile (hX ⟨a, ha⟩).1 hj
-  have hJb := heavyPart_deficit_one G r hD hmax hm hProfile (hX ⟨b, hb⟩).1 hk
-  have hne : j ≠ k := fun hEq => hab (heavyPart_exterior_unique G r hD hmax hm
-    hJa (hX ⟨a, ha⟩).1 (hX ⟨b, hb⟩).1 hj (hEq.symm ▸ hk))
-  let M := (Finset.univ : Finset (Fin 5)).filter (fun i => partDeficit (enlargedSize G r) D i = 1)
-  let W := M.biUnion (enlargedPart G r)
-  let Q := G.neighborFinset a ∩ enlargedPart G r j
-  let Z := G.neighborFinset b ∩ enlargedPart G r k
-  have hDis : Disjoint Q Z := (enlargedPart_disjoint G r hD hmax hne).mono
-    Finset.inter_subset_right Finset.inter_subset_right
-  have subW {i : Fin 5} (hi : partDeficit (enlargedSize G r) D i = 1) :
-      enlargedPart G r i ⊆ W := fun _ hv =>
-    Finset.mem_biUnion.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩, hv⟩
-  have hW : (W.card : ℝ) ≤ (1503 / 1000 : ℝ) * D := by
-    have hM := markedParts_card G r hT hProfile
-    have hCard : (W.card : ℝ) ≤ ∑ i ∈ M, ((enlargedPart G r i).card : ℝ) := by
-      exact_mod_cast (Finset.card_biUnion_le (s := M) (t := enlargedPart G r))
-    calc
-      _ ≤ _ := hCard
-      _ ≤ ∑ _i ∈ M, (501 / 1000 : ℝ) * D := by
-        apply Finset.sum_le_sum
-        intro i _
-        have h := enlargedPart_card_upper G r hD hmax i
-        norm_num at h ⊢
-        linarith
-      _ = _ := by
-        change M.card = 3 at hM
-        rw [Finset.sum_const, hM, nsmul_eq_mul]
-        push_cast
-        ring
-  have hQZ : Q ∪ Z ⊆ W := Finset.union_subset
-    (Finset.inter_subset_right.trans (subW hJa)) (Finset.inter_subset_right.trans (subW hJb))
-  have hQu : (B.card : ℝ) ≤ ((W \ (Q ∪ Z)).card : ℝ) := by
-    have h := Finset.card_le_card_of_injOn (s := (Finset.univ : Finset B)) (t := W \ (Q ∪ Z))
-      v (fun e _ => Finset.mem_sdiff.mpr ⟨subW (hMark e) (hv e), fun hu => (Finset.mem_union.mp hu).elim
-        (oddThree_boundary_endpoint_exclusion G r hD hmax hm (hv e) (hOutside e) (hAdj e)
-          (hMark e) (hOpp e) (hX ⟨a, ha⟩).1 hj)
-        (oddThree_boundary_endpoint_exclusion G r hD hmax hm (hv e) (hOutside e) (hAdj e)
-          (hMark e) (hOpp e) (hX ⟨b, hb⟩).1 hk)⟩) hInjV.injOn
-    rw [Finset.card_univ, Fintype.card_coe] at h
-    exact_mod_cast h
-  have hEq := Finset.card_sdiff_add_card_eq_card hQZ
-  rw [Finset.card_union_of_disjoint hDis] at hEq
-  have hEq' : (((W \ (Q ∪ Z)).card : ℕ) : ℝ) + ((Q.card : ℝ) + Z.card) = W.card := by
-    exact_mod_cast hEq
-  linarith only [hW, hQu, hEq', lowerHeavy hj, lowerHeavy hk, (Nat.cast_nonneg D : (0 : ℝ) ≤ D)]
+    (hProfile : ∀ i, partDeficit (enlargedSize G r) D i = 0 ∨ partDeficit (enlargedSize G r) D i = 1) :
+    (oddLeftover G r).card ≤ D := by
+  have hd : (0 : ℝ) < D := by exact_mod_cast hD
+  have hB := odd_boundary_sum G r hD hmax 0 hd.le (by
+    intro x _ i _
+    rw [zero_add]
+    exact_mod_cast (Finset.card_le_card Finset.inter_subset_left).trans
+      ((G.degree_le_maxDegree x).trans hmax))
+  rw [show ((D : ℝ) - 0) / (8 / 5 * D) = 5 / 8 by field_simp; ring] at hB
+  have hI : ((oddInside G r).card : ℝ) ≤ internalExtraCount G r :=
+    Nat.cast_le.mpr (oddInside_le G r hD hmax hm hProfile)
+  have h := odd_charge G r hD hmax hm hT
+  unfold coreCharge at h
+  refine (oddLeftover_le G r).trans ?_
+  exact_mod_cast (show ((oddBoundarySingletons G r).card : ℝ) + (oddInside G r).card ≤ D by
+    linarith only [h, hI, hB, Nat.cast_nonneg (internalExtraCount G r) (α := ℝ)])
 
 end EN.Extension
 end
@@ -623,106 +581,112 @@ theorem oddThree_cover_bound_lt_five (hD : 0 < D) {m ell : ℕ}
 
 variable {C : Type*} [DecidableEq C]
 
-/-- For a large family missing ℓ prescribed singletons, its common forbidden
-colours number at most D−1+5ℓ/D. -/
-theorem oddThree_cover_count (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegree ≤ D)
+/-- When a forbidden colour exists, the surplus in Hall covers every
+internal singleton. One uncovered endpoint per edge suffices for the count. -/
+theorem inside_le_surplus (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegree ≤ D)
     (hm : missingPrescribed G (enlargedPart G r) = 0)
     (hProfile : ∀ i, partDeficit (enlargedSize G r) D i = 0 ∨ partDeficit (enlargedSize G r) D i = 1)
-    (colour : Edge G → C) (B : Finset C) (i : Fin 5) (ell : ℕ) (hell : ell < 2 * D)
-    (hCover : ∀ c ∈ B, let R := enlargedRegionVertices G r
-      let E := Finset.univ \ R
-      (((enlargedPart G r i \ neighbourCover G R E (exteriorColoursAt G E colour) c).card : ℕ) : ℝ) *
+    (colour : Edge G → C) (W : Finset C) (hw : W.Nonempty) (ell : ℕ)
+    (hCover : ∀ i, partDeficit (enlargedSize G r) D i = 1 →
+      ((enlargedPart G r i \ allCovered G r colour W).card : ℝ) *
         ((49 / 100 : ℝ) * D) ≤ ell) :
-    (B.card : ℝ) ≤ (D : ℝ) - 1 + 5 * ell / D := by
+    (oddInside G r).card ≤ ell := by
+  classical
+  have hd : 0 < D := by omega
+  let I := oddInside G r
+  let P (i : Fin 5) := if partDeficit (enlargedSize G r) D i = 1 then
+    enlargedPart G r i \ allCovered G r colour W else ∅
+  choose i v hv x hx hi he ha hn using fun e : ↥I =>
+    oddInside_origin G r hd hmax hm hProfile e.property
+  have hinj : Function.Injective v := by
+    intro e e' h
+    have heq := enlargedPart_index_unique G r hd hmax (hv e) (h.symm ▸ hv e' :
+      v e ∈ enlargedPart G r (i e'))
+    have hxe : x e = x e' := extraNeighbor_unique_of_deficit_one G r hd hmax hm (hi e) (hv e)
+      (ha e) (h.symm ▸ ha e') (hn e) (heq.symm ▸ hn e')
+    apply Subtype.ext
+    apply Subtype.ext
+    rw [he e, he e', h, hxe]
+  have hsub : Finset.univ.image v ⊆ Finset.univ.biUnion P := by
+    intro u hu
+    obtain ⟨e, _, rfl⟩ := Finset.mem_image.mp hu
+    refine Finset.mem_biUnion.mpr ⟨i e, Finset.mem_univ _, ?_⟩
+    rw [show P (i e) = _ from ite_eq_left (hi e)]
+    refine Finset.mem_sdiff.mpr ⟨hv e, ?_⟩
+    intro hall
+    obtain ⟨c, hc⟩ := hw
+    exact not_covered_of_no_external_neighbor G r colour c
+      (no_exterior_after_unique_extra G r hd hmax hm (hi e) (hv e) (hx e) (ha e) (hn e))
+      (((mem_allCovered G r colour W).mp hall).2 c hc)
+  have hcnt := (Finset.card_le_card hsub).trans Finset.card_biUnion_le
+  rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_coe] at hcnt
+  have hP (j : Fin 5) : ((P j).card : ℝ) ≤ (ell : ℝ) / 5 := by
+    unfold P
+    split_ifs with hj
+    · have h₁ : (5 : ℝ) ≤ 49 / 100 * (D : ℝ) := by
+        linarith only [show (10 : ℝ)^12 ≤ D by exact_mod_cast hD]
+      exact (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).mpr
+        ((mul_le_mul_of_nonneg_left h₁ (Nat.cast_nonneg _)).trans (hCover j hj))
+    · simp; positivity
+  have hsum := Finset.sum_le_sum (s := Finset.univ) (fun j _ => hP j)
+  rw [← Nat.cast_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsum
+  norm_num only [Nat.cast_ofNat] at hsum
+  have hu : ((∑ i, (P i).card : ℕ) : ℝ) ≤ ell := by linarith only [hsum]
+  exact hcnt.trans (Nat.cast_le.mp hu)
+
+/-- Any one of the many remaining vertices in a marked part sees the
+entire forbidden set. A heavy exterior vertex therefore loses b colours. -/
+theorem boundary_and_forbidden_le (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegree ≤ D)
+    (hm : missingPrescribed G (enlargedPart G r) = 0)
+    (hT : totalDeficit (enlargedSize G r) D = 3)
+    (hProfile : ∀ i, partDeficit (enlargedSize G r) D i = 0 ∨ partDeficit (enlargedSize G r) D i = 1)
+    (colour : Edge G → C) (W : Finset C) (k : Fin 5)
+    (hk : partDeficit (enlargedSize G r) D k = 1) (ell : ℕ) (hell : ell < 2 * D)
+    (hCover : ∀ i, partDeficit (enlargedSize G r) D i = 1 →
+      ((enlargedPart G r i \ allCovered G r colour W).card : ℝ) *
+        ((49 / 100 : ℝ) * D) ≤ ell) :
+    (oddBoundarySingletons G r).card + W.card ≤ D := by
   classical
   let R := enlargedRegionVertices G r
   let E := Finset.univ \ R
   let J := neighbourCover G R E (exteriorColoursAt G E colour)
-  let P := enlargedPart G r i
-  let t := (ell : ℝ) / ((49 / 100 : ℝ) * D)
   have hd : 0 < D := by omega
-  have hd' : (0 : ℝ) < D := Nat.cast_pos.mpr hd
-  have hD' : (1000000000000 : ℝ) ≤ (D : ℝ) := by exact_mod_cast hD
-  have hDen : 0 < (49 / 100 : ℝ) * D := by positivity
-  have hCover' (c : C) (hc : c ∈ B) :
-      (P.card : ℝ) - t ≤ ((P.filter fun v => v ∈ J c).card : ℝ) := by
-    have h := (le_div_iff₀ hDen).mpr (hCover c hc)
-    change ((P \ J c).card : ℝ) ≤ t at h
-    have hEq := Finset.card_sdiff_add_card_eq_card (Finset.filter_subset (fun v => v ∈ J c) P)
-    have hSet : P \ (P.filter fun v => v ∈ J c) = P \ J c := by
-      ext v
-      simp only [Finset.mem_sdiff, Finset.mem_filter]
-      tauto
-    rw [hSet] at hEq
-    have hSum : ((P \ J c).card : ℝ) + ((P.filter fun v => v ∈ J c).card : ℝ) = P.card := by
-      exact_mod_cast hEq
-    linarith only [h, hSum]
-  have hCount : (B.card : ℝ) * ((P.card : ℝ) - t) ≤ ((D : ℝ) - 1) * P.card := by
-    calc
-      _ = ∑ _c ∈ B, ((P.card : ℝ) - t) := by simp [nsmul_eq_mul, mul_sub]
-      _ ≤ ∑ c ∈ B, ((P.filter fun v => v ∈ J c).card : ℝ) :=
-        Finset.sum_le_sum hCover'
-      _ = ∑ v ∈ P, ((B.filter fun c => v ∈ J c).card : ℝ) := by
-        simp only [Finset.card_filter, Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
-        rw [Finset.sum_comm]
-      _ ≤ ∑ _v ∈ P, ((D : ℝ) - 1) := by
-        apply Finset.sum_le_sum
-        intro v hv
-        have h := oddThree_coveredColours_le G r hd hmax hm hProfile colour B (enlarged_mem_core G r hv)
-        have h' : ((B.filter fun c => v ∈ J c).card : ℝ) ≤ ((D - 1 : ℕ) : ℝ) := by exact_mod_cast h
-        simpa only [Nat.cast_sub (show 1 ≤ D by omega), Nat.cast_one] using h'
-      _ = _ := by simp [nsmul_eq_mul, mul_comm, mul_sub, sub_mul]
-  have ht : t < 5 := by
-    apply (div_lt_iff₀ hDen).mpr
-    have hE : (ell : ℝ) < (2 : ℝ) * D := by exact_mod_cast hell
-    linarith only [hE, hd']
-  have hSize := enlargedPart_card_lower G r i
-  change (1 / 2 - 1 / 10 ^ 8 : ℝ) * D ≤ (P.card : ℝ) at hSize
-  norm_num at hSize
-  have hPos : 0 < (P.card : ℝ) - t := by linarith only [ht, hSize, hD']
-  have hEst : ((D : ℝ) - 1) * (100 / 49 : ℝ) ≤ 5 * ((P.card : ℝ) - t) := by
-    linarith only [ht, hSize, hD']
-  have hRel : t = (100 / 49 : ℝ) * ((ell : ℝ) / D) := by
-    dsimp only [t]
-    field_simp
-  have hEst' := mul_le_mul_of_nonneg_right hEst (by positivity : 0 ≤ (ell : ℝ) / D)
-  apply (le_of_mul_le_mul_right ?_ hPos)
-  calc
-    _ ≤ _ := hCount
-    _ = ((D : ℝ) - 1) * ((P.card : ℝ) - t) + ((D : ℝ) - 1) * t := by ring
-    _ ≤ ((D : ℝ) - 1) * ((P.card : ℝ) - t) + 5 * ((ell : ℝ) / D) * ((P.card : ℝ) - t) := by
-      rw [hRel] at hEst' ⊢
-      nlinarith only [hEst']
-    _ = _ := by ring
-
-/-- If every marked vertex must be covered, an edge in a long class rules out
-every common forbidden colour. -/
-theorem oddThree_cover_empty_of_long (hD : 0 < D) (hmax : G.maxDegree ≤ D)
-    (hm : missingPrescribed G (enlargedPart G r) = 0)
-    {i j : Fin 5} (hδ : partDeficit (enlargedSize G r) D i = 1) (hj : j ∉ cycleSides i)
-    (hLong : (oddLongClass G r i j).Nonempty)
-    (colour : Edge G → C) (B : Finset C)
-    (hCover : ∀ c ∈ B, let R := enlargedRegionVertices G r
-      let E := Finset.univ \ R
-      (((enlargedPart G r i \ neighbourCover G R E (exteriorColoursAt G E colour) c).card : ℕ) : ℝ) *
-        ((49 / 100 : ℝ) * D) ≤ 0) :
-    B = ∅ := by
-  apply Finset.eq_empty_iff_forall_notMem.mpr
-  intro c hc
-  obtain ⟨e, he⟩ := hLong
-  obtain ⟨v, hv, x, hx, heq⟩ := oddLongClass_origin G r he
-  have ha := G.mem_edgeSet.mp (heq ▸ e.property)
-  have hNo := no_exterior_after_unique_extra G r hD hmax hm hδ hv
-    (enlarged_mem_core G r hx) ha (not_mem_prescribed_of_nonconsecutive G r hD hmax hj hx)
-  have hNot := not_covered_of_no_external_neighbor G r colour c hNo
-  let R := enlargedRegionVertices G r
-  let E := Finset.univ \ R
-  let J := neighbourCover G R E (exteriorColoursAt G E colour) c
-  have hp : 0 < (enlargedPart G r i \ J).card :=
-    Finset.card_pos.mpr ⟨v, Finset.mem_sdiff.mpr ⟨hv, hNot⟩⟩
-  have hp' : (0 : ℝ) < (enlargedPart G r i \ J).card := Nat.cast_pos.mpr hp
-  have hd : (0 : ℝ) < D := Nat.cast_pos.mpr hD
-  exact (not_lt_of_ge (hCover c hc)) (mul_pos hp' (by positivity))
+  have hd' : (0 : ℝ) < D := by exact_mod_cast hd
+  have hlarge : 5 ≤ (enlargedPart G r k).card := by
+    have h := enlargedPart_card_lower G r k
+    norm_num at h
+    exact_mod_cast (show (5 : ℝ) ≤ (enlargedPart G r k).card by
+      linarith only [h, show (10 : ℝ)^12 ≤ D by exact_mod_cast hD])
+  have hw : W.card ≤ D - 1 := by
+    have hlt := oddThree_cover_bound_lt_five hd (hCover k hk) hell
+    obtain ⟨v, hv, hn⟩ := Finset.exists_mem_notMem_of_card_lt_card (hlt.trans_le hlarge)
+    have hv' : v ∈ allCovered G r colour W := by
+      by_contra h
+      exact hn (Finset.mem_sdiff.mpr ⟨hv, h⟩)
+    have hsub : W ⊆ W.filter (fun c => v ∈ J c) := fun c hc =>
+      Finset.mem_filter.mpr ⟨hc, ((mem_allCovered G r colour W).mp hv').2 c hc⟩
+    exact (Finset.card_le_card hsub).trans (oddThree_coveredColours_le G r hd hmax hm
+      hProfile colour W (enlarged_mem_core G r hv))
+  have hb : (W.card : ℝ) ≤ D := by exact_mod_cast (show W.card ≤ D by omega)
+  have hHeavy (x : V) (hx : x ∉ R) (i) (hi : HeavyPart G r x i) :
+      (W.card : ℝ) + (G.neighborFinset x ∩ R).card ≤ D := by
+    have hδ := heavyPart_deficit_one G r hd hmax hm hProfile hx hi
+    have hlt := oddThree_cover_bound_lt_five hd (hCover i hδ) hell
+    have hs (c : C) (hc : c ∈ W) : (enlargedPart G r i \ J c).card < 5 := by
+      refine lt_of_le_of_lt (Finset.card_le_card ?_) hlt
+      exact Finset.sdiff_subset_sdiff (Finset.Subset.refl _) (fun v hv =>
+        ((mem_allCovered G r colour W).mp hv).2 c hc)
+    exact_mod_cast oddThree_heavy_forbidden_le G r hD hmax hm hProfile colour W hx hi hs
+  have hsum := odd_boundary_sum G r hd hmax W.card hb hHeavy
+  have hch := odd_charge G r hd hmax hm hT
+  unfold coreCharge at hch
+  have hExt : (∑ x ∈ E, ((G.neighborFinset x ∩ R).card : ℝ)) ≤ (8 / 5 : ℝ) * D :=
+    (le_add_of_nonneg_left (by positivity : (0 : ℝ) ≤ 2 * internalExtraCount G r)).trans hch
+  have hdif : ((oddBoundarySingletons G r).card : ℝ) ≤ (D : ℝ) - W.card := by
+    refine (hsum.trans (mul_le_mul_of_nonneg_left hExt (div_nonneg (sub_nonneg.mpr hb)
+      (by positivity)))).trans_eq ?_
+    exact div_mul_cancel₀ _ (by positivity)
+  exact_mod_cast (le_sub_iff_add_le.mp hdif)
 
 end EN.Extension
 end
@@ -730,7 +694,7 @@ end
 /- EN.Extension.OddThreeColouring -/
 section
 /-! Completing the colouring for three marked parts without consecutive
-zero deficits, the last case in Section 7.4. -/
+zero deficits, the last case in Section 7.5. -/
 
 namespace EN.Extension
 
@@ -742,7 +706,7 @@ variable {V : Type u} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 variable {D : ℕ} (r : NearlySaturatedRegion G D)
 
-/-- Section 7.4 in the absence of consecutive zero deficits. -/
+/-- Section 7.5 in the absence of consecutive zero deficits. -/
 theorem oddThree_extension_from_exterior (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegree ≤ D)
     (hOdd : D % 2 = 1) (hm : missingPrescribed G (enlargedPart G r) = 0)
     (hT : totalDeficit (enlargedSize G r) D = 3)
@@ -758,8 +722,7 @@ theorem oddThree_extension_from_exterior (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegre
   have hd : 0 < D := by omega
   have hd' : (1000000000000 : ℝ) ≤ (D : ℝ) := by exact_mod_cast hD
   let P := presentPrescribedEdges G r
-  let B := oddBoundarySingletons G r
-  let H := heavyExteriorVertices G r
+  let B := oddLeftover G r
   let R := enlargedRegionVertices G r
   let E := Finset.univ \ R
   let F := forbiddenPalette G E exterior
@@ -768,8 +731,7 @@ theorem oddThree_extension_from_exterior (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegre
   have hProfile' := (deficit_three_profile_of_no_consecutive_zeros G r hd hmax hm hT hn).1
   have hProfile (i : Fin 5) : δ i = 0 ∨ δ i = 1 := (hProfile' i).imp id And.left
   obtain ⟨f, hfInj, hf, hCapacity⟩ := oddThree_choose_reused_edges G r hD hmax hm hT hProfile
-  let p := oddThreePartition G r hd hmax hm hProfile k hk₀ hk₁ hk₂ hk₃ hk₄ f hfInj hf
-  let L := oddThreeLongClasses G r k
+  let p := oddThreePartition G r hd hmax f hfInj hf
   let A := oddThreeRequests G r
   let used := (Finset.univ : Finset A).image f
   let unusedEdges := P \ used
@@ -788,42 +750,34 @@ theorem oddThree_extension_from_exterior (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegre
       rcases oddThreeBaseClass_shape G r hfInj e with h | ⟨q, hq, _⟩
       · exact h.1
       · exact (heU ((hUsed e).mpr ⟨q, hq⟩)).elim
-    change single e ∈ oddThreeClasses G r k f
+    change single e ∈ oddThreeClasses G r f
     rw [show single e = oddThreeBaseClass G r f e from hEq.symm]
-    exact Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_union_left _ heP))
+    exact Finset.mem_image_of_mem _ (Finset.mem_union_left _ heP)
   have hU : U = regular := by
     ext κ
     simp only [U, special, Finset.mem_sdiff]
     exact ⟨fun ⟨hc, hn⟩ => not_not.mp (fun hr => hn ⟨hc, hr⟩),
       fun hr => ⟨hRegular hr, fun h => h.2 hr⟩⟩
-  have hSpecial : special ⊆ pairs ∪ (B.image single) ∪ L := by
+  have hSpecial : special ⊆ pairs ∪ B.image single := by
     intro κ hκ
     obtain ⟨hc, hr⟩ := Finset.mem_sdiff.mp hκ
-    rcases Finset.mem_union.mp hc with h | h
-    · obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp h
-      rcases oddThreeBaseClass_shape G r hfInj e with ⟨heq, hUnused⟩ | ⟨q, hq, heq⟩
-      · rw [heq]
-        rcases Finset.mem_union.mp he with hp | hb
-        · exact (hr (heq.symm ▸ Finset.mem_image_of_mem single
-            (Finset.mem_sdiff.mpr ⟨hp, fun h => hUnused ((hUsed e).mp h)⟩))).elim
-        · exact Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem single hb))
-      · rw [heq, ← hq]
-        exact Finset.mem_union_left _ (Finset.mem_union_left _
-          (Finset.mem_image_of_mem _ (Finset.mem_univ q)))
-    · exact Finset.mem_union_right _ h
-  have hLong : L.card ≤ 2 := oddThreeLongClasses_card_le G r k
-  have hSpecialCard : (special.card : ℝ) ≤ (151 / 100 : ℝ) * D + 2 := by
-    have hCount := (Finset.card_le_card hSpecial).trans ((Finset.card_union_le _ _).trans
-      (Nat.add_le_add_right (Finset.card_union_le _ _) _))
+    obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hc
+    rcases oddThreeBaseClass_shape G r hfInj e with ⟨heq, hUnused⟩ | ⟨q, hq, heq⟩
+    · rw [heq]
+      rcases Finset.mem_union.mp he with hp | hb
+      · exact (hr (heq.symm ▸ Finset.mem_image_of_mem single
+          (Finset.mem_sdiff.mpr ⟨hp, fun h => hUnused ((hUsed e).mp h)⟩))).elim
+      · exact Finset.mem_union_right _ (Finset.mem_image_of_mem single hb)
+    · rw [heq, ← hq]
+      exact Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ q))
+  have hSpecialCard : (special.card : ℝ) ≤ (151 / 100 : ℝ) * D := by
+    have hCount := (Finset.card_le_card hSpecial).trans (Finset.card_union_le _ _)
     have hPair : pairs.card ≤ A.card := Finset.card_image_le.trans_eq (by simp)
     have hB : (B.image single).card ≤ B.card := Finset.card_image_le
-    have hUnion : A.card + B.card ≤ (extraEdges G r).card := by
-      rw [← Finset.card_union_of_disjoint (oddBoundary_disjoint_requests G r hd hmax).symm]
-      exact Finset.card_le_card (Finset.union_subset (oddThreeRequests_subset_extra G r)
-        (oddBoundarySingletons_subset_extra G r))
-    have h' : special.card ≤ (extraEdges G r).card + 2 := by omega
-    have h'' : (special.card : ℝ) ≤ (extraEdges G r).card + 2 := by exact_mod_cast h'
-    linarith only [h'', oddThree_extraEdges_card_le G r hd hmax hm hT hProfile]
+    have heq : B.card + A.card = (extraEdges G r).card :=
+      Finset.card_sdiff_add_card_eq_card (oddThreeRequests_subset_extra G r)
+    have h' : special.card ≤ (extraEdges G r).card := by omega
+    exact (Nat.cast_le.mpr h').trans (oddThree_extraEdges_card_le G r hd hmax hm hT hProfile)
   have hPreCount : (special.card : ℝ) ≤ (3 / 10 : ℝ) * u₀ D * D := by
     have hDmul := mul_le_mul_of_nonneg_right hd' (Nat.cast_nonneg D : (0 : ℝ) ≤ D)
     norm_num [u₀]
@@ -831,32 +785,20 @@ theorem oddThree_extension_from_exterior (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegre
   have hPreForbidden (κ : Finset (Edge G)) (hκ : κ ∈ special) :
       ((F κ).card : ℝ) ≤ (102 / 100 : ℝ) * (D : ℝ) ^ 2 := by
     have hBound : (F κ).card ≤ D ^ 2 + 3 * D := by
-      rcases Finset.mem_union.mp (hSpecial hκ) with h | h
-      · rcases Finset.mem_union.mp h with hp | hb
-        · obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hp
-          have ha := oddThree_prescribed_forbidden_le G r hd hmax hm hProfile exterior (hf q).1
-          have hb' := oddThree_forbidden_singleton_le G r hd hmax hm hProfile exterior
-            (extra_mem_interior G r (oddThreeRequests_subset_extra G r q.property))
-          have hc := forbiddenPalette_pair_card_le G E exterior (f q) q.val
-          change (F {f q, q.val}).card ≤ (F {f q}).card + (F {q.val}).card at hc
-          change (F {f q}).card ≤ 2 * D at ha
-          change (F {q.val}).card ≤ D ^ 2 + D at hb'
-          omega
-        · obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hb
-          have h := oddThree_forbidden_singleton_le G r hd hmax hm hProfile exterior
-            (extra_mem_interior G r (oddBoundarySingletons_subset_extra G r he))
-          exact h.trans (by omega)
-      · have htype : κ = oddLongClass G r k (k + 2) ∨ κ = oddLongClass G r k (k + 3) := by
-          simpa only [Finset.mem_insert, Finset.mem_singleton] using (Finset.mem_filter.mp h).1
-        have hOpp : ∀ k : Fin 5, k + 2 ∉ cycleSides k ∧ k ∉ cycleSides (k + 2) ∧
-            k + 3 ∉ cycleSides k ∧ k ∉ cycleSides (k + 3) := by decide
-        have hEmpty : F κ = ∅ := by
-          rcases htype with rfl | rfl
-          · exact longClass_forbidden_empty G r hd hmax hm (hOpp k).1 (hOpp k).2.1 hk₀ hk₂ exterior _
-              (fun _ he => oddLongClass_origin G r he)
-          · exact longClass_forbidden_empty G r hd hmax hm (hOpp k).2.2.1 (hOpp k).2.2.2 hk₀ hk₃ exterior _
-              (fun _ he => oddLongClass_origin G r he)
-        simp [hEmpty]
+      rcases Finset.mem_union.mp (hSpecial hκ) with hp | hb
+      · obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hp
+        have ha := oddThree_prescribed_forbidden_le G r hd hmax hm hProfile exterior (hf q).1
+        have hb' := oddThree_forbidden_singleton_le G r hd hmax hm hProfile exterior
+          (extra_mem_interior G r (oddThreeRequests_subset_extra G r q.property))
+        have hc := forbiddenPalette_pair_card_le G E exterior (f q) q.val
+        change (F {f q, q.val}).card ≤ (F {f q}).card + (F {q.val}).card at hc
+        change (F {f q}).card ≤ 2 * D at ha
+        change (F {q.val}).card ≤ D ^ 2 + D at hb'
+        omega
+      · obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hb
+        have h := oddThree_forbidden_singleton_le G r hd hmax hm hProfile exterior
+          (extra_mem_interior G r (Finset.mem_sdiff.mp he).1)
+        exact h.trans (by omega)
     have h' : ((F κ).card : ℝ) ≤ (D : ℝ) ^ 2 + 3 * D := by exact_mod_cast hBound
     have hDmul := mul_le_mul_of_nonneg_right hd' (Nat.cast_nonneg D : (0 : ℝ) ≤ D)
     norm_num
@@ -869,22 +811,10 @@ theorem oddThree_extension_from_exterior (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegre
     exact h'
   have hPCount : P.card + D ≤ paletteSize D := by
     exact_mod_cast (show (P.card : ℝ) + D ≤ (paletteSize D : ℝ) by linarith only [hP])
-  have hPClasses : p.classes.card ≤ P.card + B.card + L.card := oddThreeClasses_card_le G r k f
+  have hPClasses : p.classes.card ≤ P.card + B.card := oddThreeClasses_card_le G r f
   have hClassCount : p.classes.card ≤ paletteSize D := by
-    by_cases h : H.Nonempty
-    · obtain ⟨x₀, _, hx₀⟩ := oddThree_boundary_saving_of_heavy G r hd hmax hm hT hProfile h
-      have hn : (G.neighborFinset x₀ ∩ R).card ≤ D :=
-        (Finset.card_le_card Finset.inter_subset_left).trans ((G.degree_le_maxDegree x₀).trans hmax)
-      have hn' : ((G.neighborFinset x₀ ∩ R).card : ℝ) ≤ D := by exact_mod_cast hn
-      have hb : B.card + 2 ≤ D := by
-        exact_mod_cast (show (B.card : ℝ) + 2 ≤ (D : ℝ) by
-          norm_num at hx₀
-          linarith only [hx₀, hn', hd'])
-      omega
-    · have hEmp := oddBoundary_empty_of_no_heavy G r
-        (Finset.card_eq_zero.mpr (Finset.not_nonempty_iff_eq_empty.mp h))
-      have hb : B.card = 0 := by simp [B, hEmp]
-      omega
+    have hb : B.card ≤ D := odd_leftover_bound G r hd hmax hm hT hProfile
+    omega
   let palette : Finset (Fin (paletteSize D)) := Finset.univ
   let unused := palette \ special.attach.image pre
   let hSpecialSub : special ⊆ p.classes := Finset.sdiff_subset
@@ -925,8 +855,8 @@ theorem oddThree_extension_from_exterior (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegre
       change TT.card + SS.card = unusedEdges.card at hEq
       dsimp [ell]
       omega
-    have hCover (i : Fin 5) (hi : δ i = 1) (c : _) (hc : c ∈ W) :
-        ((enlargedPart G r i \ neighbourCover G R E (exteriorColoursAt G E exterior) c).card : ℝ) *
+    have hCover (i : Fin 5) (hi : δ i = 1) :
+        ((enlargedPart G r i \ allCovered G r exterior W).card : ℝ) *
           ((49 / 100 : ℝ) * D) ≤ ell := by
       obtain ⟨_, hZero⟩ := (hProfile' i).resolve_left (by simp [δ, hi])
       have hAdj : ∃ j ∈ cycleSides i, δ j = 0 := by
@@ -947,54 +877,19 @@ theorem oddThree_extension_from_exterior (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegre
         by_cases hs : a ∈ SS
         · exact Finset.mem_union_left _ hs
         · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨ha, hs⟩)
-      have hForbid (a : Edge G) (ha : a ∈ SS) : c ∈ F {a} := by
+      have hForbid (a : Edge G) (ha : a ∈ SS) (c : _) (hc : c ∈ W) : c ∈ F {a} := by
         obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp ha
         rw [show ({e b} : Finset (Edge G)) = b.val from heEq b]
         exact (mem_commonForbidden.mp hc).2 b hb
       rw [← hTT]
-      exact oddThree_uncovered_bound G r hD hmax hm hj hj₀ used hUsedBound SS TT hUnion exterior c hForbid
-    by_cases hHeavy : H.Nonempty
-    · obtain ⟨x₀, hx₀, hSave⟩ := oddThree_boundary_saving_of_heavy G r hd hmax hm hT hProfile hHeavy
-      obtain ⟨hxR, j, hj⟩ := (mem_heavyExteriorVertices G r).mp hx₀
-      have hJ := heavyPart_deficit_one G r hd hmax hm hProfile hxR hj
-      have hb := oddThree_heavy_forbidden_le G r hD hmax hm hProfile exterior W hxR hj
-        (fun c hc => oddThree_cover_bound_lt_five hd (hCover j hJ c hc) hEll)
-      have hb' : (W.card : ℝ) ≤ D - (G.neighborFinset x₀ ∩ R).card := by
-        have ha : (W.card : ℝ) + (G.neighborFinset x₀ ∩ R).card ≤ D := by exact_mod_cast hb
-        linarith only [ha]
-      have hν' : (p.classes.card : ℝ) ≤ (paletteSize D : ℝ) - D + B.card + 2 := by
-        have ha : (p.classes.card : ℝ) ≤ P.card + B.card + L.card := by exact_mod_cast hPClasses
-        have hL : (L.card : ℝ) ≤ 2 := by exact_mod_cast hLong
-        linarith only [ha, hL, hP]
-      have hν : p.classes.card + W.card ≤ paletteSize D := by
-        exact_mod_cast (oddThree_Hall_heavy (D : ℝ) (paletteSize D : ℝ) (p.classes.card : ℝ)
-          (B.card : ℝ) ((G.neighborFinset x₀ ∩ R).card : ℝ) (W.card : ℝ)
-          (by exact_mod_cast hD) hSave hν' hb')
+      exact oddThree_uncovered_bound G r hD hmax hm hj hj₀ used hUsedBound SS TT hUnion exterior W hForbid
+    by_cases hw : W.Nonempty
+    · have hI := inside_le_surplus G r hD hmax hm hProfile exterior W hw ell hCover
+      have hB := boundary_and_forbidden_le G r hD hmax hm hT hProfile exterior W k hk₀ ell hEll hCover
+      have hL : B.card ≤ (oddBoundarySingletons G r).card + (oddInside G r).card := oddLeftover_le G r
+      dsimp [ell] at hI
       omega
-    · have hbE := oddBoundary_empty_of_no_heavy G r
-        (Finset.card_eq_zero.mpr (Finset.not_nonempty_iff_eq_empty.mp hHeavy))
-      have hb : B.card = 0 := by simp [B, hbE]
-      have hν : p.classes.card + D ≤ paletteSize D + L.card := by omega
-      have hCount := oddThree_cover_count G r hD hmax hm hProfile exterior W k ell hEll (hCover k hk₀)
-      have hLzero (hEllZero : ell = 0) (hTwo : L.card = 2) : W.card + 2 ≤ D := by
-        obtain ⟨l, hl⟩ := Finset.card_pos.mp (show 0 < L.card by omega)
-        have hl' := Finset.mem_filter.mp hl
-        have hType : l = oddLongClass G r k (k + 2) ∨ l = oddLongClass G r k (k + 3) := by
-          simpa only [Finset.mem_insert, Finset.mem_singleton] using hl'.1
-        have hNo : W = ∅ := by
-          have hi : ∀ k : Fin 5, k + 2 ∉ cycleSides k ∧ k + 3 ∉ cycleSides k := by decide
-          have hCover₀ (c : _) (hc : c ∈ W) :
-              ((enlargedPart G r k \ neighbourCover G R E (exteriorColoursAt G E exterior) c).card : ℝ) *
-                ((49 / 100 : ℝ) * D) ≤ 0 := by
-            simpa only [hEllZero, Nat.cast_zero] using hCover k hk₀ c hc
-          rcases hType with rfl | rfl
-          · exact oddThree_cover_empty_of_long G r hd hmax hm hk₀ (hi k).1 hl'.2 exterior W hCover₀
-          · exact oddThree_cover_empty_of_long G r hd hmax hm hk₀ (hi k).2 hl'.2 exterior W hCover₀
-        rw [hNo, Finset.card_empty]
-        omega
-      have hFinal := oddThree_Hall_no_heavy D (paletteSize D) p.classes.card ell L.card W.card
-        hD hLong hν hEll hCount hLzero
-      dsimp [ell] at hFinal
+    · have hWzero : W.card = 0 := Finset.card_eq_zero.mpr (Finset.not_nonempty_iff_eq_empty.mp hw)
       omega
   obtain ⟨assign, hInj, hAvoid, _⟩ := assignClassesAfterPrecolouring hSpecialSub palette F pre
     hpreInj (fun κ => ⟨Finset.mem_univ _, hpre κ⟩) hHall
@@ -1137,18 +1032,6 @@ theorem initialExterior_card_lt {D : ℕ} (hD : 0 < D) (r : NearlySaturatedRegio
   intro hSurj
   obtain ⟨w, rfl⟩ := hSurj v
   exact w.property.1 (mem_biUnion.mpr ⟨0, mem_univ _, hv⟩)
-
-theorem weightedLossBound_of_no_region (h : MainInequality.{u}) (D : ℕ) (hD : 10 ≤ D)
-    (hmax : G.maxDegree ≤ D) (hNone : IsEmpty (NearlySaturatedRegion G D)) :
-    Samplers.WeightedLossBound G D (5 / 2 - stabilitySaving) := by
-  classical
-  intro S
-  dsimp only
-  intro w hw
-  let ι := SimpleGraph.Embedding.induce (G := G) S
-  exact stability (G.induce S) h D hD (induced_maxDegree_le G S D hmax) univ
-    (fun r _ _ => (hNone.false (mapNearlySaturatedRegion ι r)).elim)
-    w hw (fun e he => (he (mem_univ e)).elim)
 
 end EN
 end
@@ -2177,90 +2060,4 @@ theorem local_samplers_of_fixed_point (hFix : TruncatedSimplexFixedPoint.{u})
     simpa only [p₀, N, mul_one_div] using hThin v (mem_univ v)
 
 end EN.Samplers
-end
-
-/- EN.FinalArgument -/
-section
-/-! The induction and the final palette bound in Section 7.5. -/
-
-namespace EN
-
-open Stability Extension Rounding Samplers Finset
-
-universe u
-
-/-- Section 7.5, with the fixed-point theorem used in Section 4.5 supplied
-as a separate mathematical hypothesis. -/
-theorem main_of_fixed_point (hFix : TruncatedSimplexFixedPoint.{u})
-    (h : MainInequality.{u}) : ErdosNesetrilLarge.{u} := by
-  classical
-  let β := stabilitySaving
-  let Λ : ℝ := 5 / 2 - β
-  let K : ℝ := 5 / 4 - β / 4
-  let ε : ℝ := β / 8
-  have hβ : 0 < β := by norm_num [β, stabilitySaving]
-  have hΛ : 0 < Λ := by norm_num [Λ, β, stabilitySaving]
-  have hK : Λ / 2 < K := by unfold Λ K; linarith only [hβ]
-  have hK₀ : 0 < K := (div_pos hΛ (by norm_num)).trans hK
-  have hε : 0 < ε := by positivity
-  obtain ⟨k, L, A, hk, hL, hA, hSampler⟩ := local_samplers_of_fixed_point hFix Λ K hΛ hK
-  obtain ⟨N₀, hRound⟩ := rounding.{u, 0} 2 K A ε (by norm_num) hK₀ hA.le hε k L hk hL
-  obtain ⟨d₀, hd₀⟩ := exists_nat_gt (max (10^12 : ℝ) (max N₀ (4 / β)))
-  refine ⟨d₀, ?_⟩
-  intro V _ G _
-  dsimp only
-  intro hD₀
-  let D := G.maxDegree
-  change d₀ ≤ D at hD₀
-  have hd : (d₀ : ℝ) ≤ (D : ℝ) := Nat.cast_le.mpr hD₀
-  have hDmin : 10^12 ≤ D := by
-    have h' := (le_max_left (10^12 : ℝ) (max N₀ (4 / β))).trans (hd₀.le.trans hd)
-    exact_mod_cast h'
-  have hDpos : 0 < D := by omega
-  have hN₀ : N₀ ≤ (D : ℝ)^2 := by
-    have hu := (le_max_left N₀ (4 / β)).trans ((le_max_right (10^12 : ℝ) _).trans (hd₀.le.trans hd))
-    have hp : (1 : ℝ) ≤ D := Nat.one_le_cast.mpr hDpos
-    exact hu.trans (by nlinarith only [hp, mul_nonneg (show (0 : ℝ) ≤ D by positivity) (sub_nonneg.mpr hp)])
-  have hDb : 4 < β * (D : ℝ) := by
-    have h' := (le_max_right N₀ (4 / β)).trans_lt ((le_max_right (10^12 : ℝ) _).trans_lt (hd₀.trans_le hd))
-    simpa only [mul_comm β] using (div_lt_iff₀ hβ).mp h'
-  have hPalette : (K + ε) * (D : ℝ)^2 ≤ paletteSize D := by
-    refine le_trans ?_ (paletteSize_lower D)
-    have hs := mul_le_mul_of_nonneg_right hDb.le (Nat.cast_nonneg D : (0 : ℝ) ≤ D)
-    unfold K ε
-    nlinarith only [hs]
-  have hColour : ∀ n (U : Type u) [Fintype U] (H : SimpleGraph U) [DecidableRel H.Adj],
-      Fintype.card U = n → H.maxDegree ≤ D →
-        ∃ c : Edge H → Fin (paletteSize D), IsStrongEdgeColouring H c := by
-    intro n
-    induction n using Nat.strong_induction_on with
-    | h n ih =>
-      intro U _ H _ hn hMax
-      letI : DecidableEq U := Classical.decEq U
-      by_cases hRegion : Nonempty (NearlySaturatedRegion H D)
-      · obtain ⟨r⟩ := hRegion
-        let S := initialExteriorSet H r
-        have hlt : Fintype.card S < n := (initialExterior_card_lt H hDpos r).trans_le hn.le
-        have hDeg := induced_maxDegree_le H S D hMax
-        obtain ⟨c, hc⟩ := ih _ hlt S (H.induce S) rfl hDeg
-        obtain ⟨c', hc', _⟩ := extension_from_initial H r hDmin hMax c hc
-        exact ⟨c', hc'⟩
-      · by_cases hEdge : Nonempty (Edge H)
-        · letI := hEdge
-          have hEmpty : IsEmpty (NearlySaturatedRegion H D) := ⟨fun r => hRegion ⟨r⟩⟩
-          have hLoss := weightedLossBound_of_no_region H h D (by omega) hMax hEmpty
-          obtain ⟨m, R, hAct, hMean⟩ := hSampler U H D hMax hDpos hLoss
-          let X := conflictGraph H
-          have hX : (X.maxDegree : ℝ) ≤ 2 * (D : ℝ)^2 := by
-            exact_mod_cast X.maxDegree_le_of_forall_degree_le (2 * D^2)
-              (conflictGraph_degree_le H D hMax)
-          obtain ⟨b, hB, hBcol⟩ := hRound ((D : ℝ)^2) hN₀ (Edge H) X
-            (Fin (m + 1) × Bool) R hX hAct hMean
-          have hb : b ≤ paletteSize D := Nat.cast_le.mp (hB.trans hPalette)
-          obtain ⟨c, hc⟩ := colourableOn_mono_palette X hb hBcol
-          exact ⟨fun e => c ⟨e, mem_univ e⟩, fun e f he => hc ⟨e, mem_univ e⟩ ⟨f, mem_univ f⟩ he⟩
-        · exact ⟨fun e => (hEdge ⟨e⟩).elim, fun e _ _ => (hEdge ⟨e⟩).elim⟩
-  exact hColour (Fintype.card V) V G rfl le_rfl
-
-end EN
 end

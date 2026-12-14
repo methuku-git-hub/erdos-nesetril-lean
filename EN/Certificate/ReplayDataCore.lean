@@ -13,9 +13,10 @@ open EN.Certificate
 abbrev ReplayTerms := List (PatternKey × Rat)
 
 def replayPatternOrderKey (p : PatternKey) : Nat :=
-  let marks := p.firstMark * 32 + p.secondMark
-  let leaves := p.leaves.toList.foldl (fun out digit => out * 8 + digit) 0
-  ((p.activeSize * 2^21 + p.mask) * 2^10 + marks) * 2^21 + leaves
+  let high := (p.activeSize * 2097152 + p.mask) * 1024 + p.firstMark * 32 + p.secondMark
+  let low := if p.activeSize = 7 then 0
+             else p.leaves.toList.foldl (fun out digit => out * 8 + digit) 0
+  high * 2097152 + low
 
 def replayPatternDescending (p q : PatternKey) : Bool :=
   decide (replayPatternOrderKey q ≤ replayPatternOrderKey p)

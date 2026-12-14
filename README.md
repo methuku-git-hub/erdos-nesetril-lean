@@ -1,8 +1,10 @@
 # A proof of the Erdős–Nešetřil conjecture for large $\Delta$
 
-**Paper author:** Abhishek Methuku.
+**Paper authors**  Ramon I. Garcia and Abhishek Methuku.
 
-This repository formalizes Theorem 1.2 of the paper in Lean 4 and Mathlib, including the weighted inequality in Proposition 3.6 and its exact rational certificate. The main declaration is `EN.erdosNesetrilLarge`.
+This repository formalizes Theorem 1.2 of the simplified manuscript in Lean 4 and Mathlib, including the weighted inequality in Proposition 3.5 and its exact rational certificate. The main declaration is `EN.erdosNesetrilLarge`.
+
+The 22 project modules through `EN.main` compiled and passed local Lean kernel replay against their imports. That intermediate theorem takes the weighted inequality as a hypothesis. The solution supplies its proof from the certificate. A fresh end-to-end check of this revision is pending. The separate fractional result, Theorem 1.3, is outside the scope of this release.
 
 ## Abstract
 
@@ -23,11 +25,7 @@ def ErdosNesetrilLarge : Prop :=
 
 ### Proof entry point
 
-[`ENPalomar/Solution.lean`](ENPalomar/Solution.lean) proves `EN.mainInequality`, the weighted loss inequality in Proposition 3.6, and applies it to obtain `EN.erdosNesetrilLarge`.
-
-## Certificate and data
-
-The [companion certificate repository](https://github.com/methuku-git-hub/erdos-nesetril-certificate) holds the exact rational certificate used by Lean, the indexed data, independent Python checkers, and SHA-256 checksums.
+[`ENPalomar/Solution.lean`](ENPalomar/Solution.lean) proves `EN.mainInequality`, the weighted loss inequality in Proposition 3.5, and applies it to obtain `EN.erdosNesetrilLarge`.
 
 ## Building
 
@@ -40,28 +38,39 @@ lake exe cache get
 lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution
 ```
 
-## Verification
+## Following the proof
 
-The [axiom audit](evidence/axioms.txt) for [the original layout](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/1f68c72a5822d28d025aaedbd535a3eb2752f6d3) found that `EN.erdosNesetrilLarge` and `EN.mainInequality` depend only on `propext`, `Classical.choice`, and `Quot.sound`. The theorem statement and the permitted axioms are unchanged. Full verification of this branch is pending.
+The argument in the manuscript maps to the following declarations. The names refer to modules in this project and its pinned packages.
 
-This branch uses a sequential traversal of the 980 full-width matrix rows. For 4,503 rows in which the orbit indices are distinct, it collects the pattern coefficients directly. In 19 blocks, Lean proves that the column computed from packed images agrees with the column obtained by applying the original action. The [column-check generator](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/f45b71dc93598af8ddd26ead25024ec25c05b013/column-checks) reproduces those changes.
+| Part of the paper | Lean proof |
+| --- | --- |
+| Sections 2–3, weighted loss with slack | The potential and flag identities enter `EN.Certificate.ReplayResidualRows.Residual.mainInequality`. The solution exposes this as `EN.mainInequality`. |
+| Section 4, colouring from loss | `EN.Samplers.Potential`, `EN.Samplers.BinProcess` and the truncated simplex fixed point supply the samplers. `EN.Paper.colouring_of_loss` includes the graph with no edges. |
+| Section 5, common palette | `survival_scheduled` in `EN.Rounding.Reindex` and `survival_tolerance`, `rounding_round`, `scheduled_rounds` and `rounding` in `EN.Rounding.Iteration` implement the fixed exponential schedule and simultaneous local estimates. Uniform finite tolerances make the asymptotic estimates explicit. |
+| Section 6, stability | `EN.Stability.LossCount` bounds the closed conflict count by the degree term, paths and common neighbours. `cycle_of_loss_gt` and `pathDensity_sq_le_cycle` convert high loss into a cycle with the required properties. The count of missing incidences uses ordered pairs. |
+| Section 7, extension | `core_identity`, `core_budget`, `singleton_quadratic` and `boundary_cover_budget` are in `EN.Extension.PairCapacity`. `EN.Extension.OddThreePartition` treats the boundary requests first, proves the palette budget and bounds the auxiliary choices with two separate caps. |
+| Exceptional cases and conclusion | In `EN.FinalArgument`, `inside_le_surplus` and `boundary_and_forbidden_le` control the singleton case for odd deficit three. `extension_from_initial` handles the case split. In `EN.Paper.Colour`, `strict_palette`, `induced_loss` and `final_argument` implement the final induction with the manuscript’s loss threshold. |
 
-In 50 blocks, Lean now checks the route from each pair of flags to its representative by traversing each stored row once. The proof for each row establishes the original indexed statement for every column. For 220,747 representatives, the list of pattern keys is obtained directly from the checked relabelling witnesses. The [generator and checks](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/9b427e6b4fa77e791729536364c74937dccb3f08/route-checks/CHECKS.md) document these changes relative to the [column-check revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/de130bfa09a1160ff183b5dd228d2a6def65aa00).
+## Exact certificate
 
-For the rational coefficient sums, Lean checks an explicit order for merging two lists. When the next instruction calls for addition, Lean verifies that the pattern keys agree. The proof establishes that every merge preserves the coefficient of each pattern and the set of keys, for any sequence of instructions. In the preceding revision, combining files imported by the same parent reduced the number of modules needed to build the solution from 11,541 to 9,244. The [reproduction instructions and checks](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/23a057ef5fab05639f4bc0c05cab3218e82596f4/merge-checks/CHECKS.md) describe the changes and the scope of the tests.
+The [certificate for the simplified manuscript](https://github.com/methuku-git-hub/erdos-nesetril-certificate/tree/eb1734a8ab5c4a1798afe252eeff59ba65840e30) has 207 lists. The Lean proof sums 207 nonnegative block contributions. It keeps the original numbering and places empty lists at 144 unused positions so it can reuse the balanced coefficient sums. These empty inputs carry no flag data or positivity assumptions.
 
-For groups of at most 32 relabelling witnesses, Lean checks the conjunction of their conditions and uses the proof of each condition to construct the corresponding representative. The witness batches combine 134,386 individual checks into 4,204 groups. The [measurements and audit](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/cf6ac0d9418ac5e327dffb6c4993641c9df9d2f3/witness-checks/CHECKS.md) describe which groups were selected and how their order was verified.
+There is a representation difference. In 70 retained lists the Lean data keep redundant flag positions. The paper prunes these positions, then adds the coordinates of flags that become identical. Lean checks the rational identity in expanded coordinates. The 1,240,465 upper triangular entries there represent the 1,231,161 entries in the paper. The same vectors give the same quadratic form after merging. [Reproducible comparisons](paper-checks/README.md) explain the correspondence and which checks use Python. The solution needs no assertion about an external ZIP file.
 
-For the seven-vertex graph catalogue, Lean verifies a table of 1,044 masks stored in 21-bit fields. In six blocks of the rational certificate, Lean also verifies 262,987 representative indices stored in 16-bit fields against the original routes. The [lookup proofs and measurements](lookup-checks/CHECKS.md) describe the equivalences, local timings and independent checks.
+## Changes for verification
 
-In 15 blocks, the proof selects pages of representative keys and coordinates by a balanced sequence of comparisons. Lean proves that each lookup agrees with the original array lookup for every natural index, including indices outside the array. The largest table has 1,040 pages, so at most 11 comparisons select a page after the range check. The certificate entries and the statements of the route lemmas are unchanged.
+The solution imports 5,189 project modules, down from 5,493 in [the previous candidate](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/de9989c3a83c71b01d46a7648e902ebd60e21586). The two other project modules are the convenience import `EN` and the separate comparator challenge. The longest source has 9,068 lines.
 
-For each of 10,452 pages, Lean checks that the list of recorded coordinates equals the list obtained by reading the coordinates of the representatives in order. The theorem `Array.toList_inj` then gives the required equality of arrays. The [coordinate checks](coordinate-checks/CHECKS.md) include a reproducible transformation of the earlier proof, local timings and the axiom audit.
+* The certificate uses compact degree evidence, equality proofs for ordered and collected term lists, packed orbit indices, checked action images and balanced page lookups.
+* Representative and coordinate witnesses are batched, including the expanded flag pages. Coefficient merges use checked instructions, shared length proofs and indexed access to short slices.
+* The new assembly removes the zero blocks. Grouping 420 related files into 146 retains their proof bodies. The ordering calculation skips the leaf fold for seven active vertices. The merge still checks equality of the actual keys before adding coefficients.
 
-In each merge module, if two proofs require the length of the same list of coefficients, they now use a single proof of that equality. The [source checks and timings](length-checks/CHECKS.md) describe how the proof references were matched and tested.
+These changes reduce repeated work. They do not establish a wall-clock runtime for the complete comparator. The Lean toolchain, Mathlib revision, challenge, solution statement and permitted axioms are unchanged.
 
-On Linux with bubblewrap, compare the proof with the standalone statement by running `lake comparator --config comparator.json --paranoid`.
+The earlier checks for [degree evidence](compact-checks/CHECKS.md), [lookups](lookup-checks/CHECKS.md), [coordinates](coordinate-checks/CHECKS.md) and [proof reuse](length-checks/CHECKS.md) document the development of these methods. Their timings and the [historical axiom audit](evidence/axioms.txt) apply to the versions indicated there.
+
+The Linux preflight runs the comparator with the standalone statement in `ENPalomar/Challenge.lean` and configuration in `comparator.json`.
 
 ## Sources and attribution
 
-The mathematical source is Theorem 1.2 and Proposition 3.6 of Abhishek Methuku’s manuscript. The Lean formalization uses the 9 December 2026 revision, whose TeX source has SHA-256 digest `b0ecd05d0009c682d4f2815e1db5f6029a42730a0e1e2ad1e48a3754feb25c21`. Methuku supplied the manuscript and directed the formalization. OpenAI Codex assisted with the Lean implementation and its checks. [Project metadata](formalization.yaml) records the scope and provenance.
+The mathematical source is the simplified manuscript by Ramon I. Garcia and Abhishek Methuku, Theorem 1.2 and Proposition 3.5. The SHA-256 digest of the supplied TeX is `1d46cf93308a66cfb67c9f41e4199e5c2966fdb9e592a88736b9690903ef7e45`. Abhishek Methuku supplied the manuscript and directed the formalization. OpenAI Codex assisted with the Lean implementation and its checks. [Project metadata](formalization.yaml) records the scope and provenance.

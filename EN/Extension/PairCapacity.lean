@@ -783,6 +783,16 @@ theorem totalDeficit_parity (r : Fin 5 → ℕ) (D : ℕ) :
     ((D : ℤ) - (r 3 : ℤ) - (r 0 : ℤ))) % 2 = (D : ℤ) % 2
   omega
 
+/-- The core identity, retaining the deficit weighted by the size of its part. -/
+theorem core_identity (r : Fin 5 → ℝ) (D : ℝ) :
+    (∑ i, r i * r (i + 1)) = 5 / 4 * D ^ 2 - D * totalDeficit r D / 4 -
+      (∑ i, r i * partDeficit r D i) / 2 := by
+  rw [totalDeficit_eq]
+  simp only [sum_fin_five, partDeficit]
+  change r 0 * r 1 + r 1 * r 2 + r 2 * r 3 + r 3 * r 4 + r 4 * r 0 = 5 / 4 * D ^ 2 - D * (5 * D - 2 * (r 0 + r 1 + r 2 + r 3 + r 4)) / 4 -
+    (r 0 * (D - r 4 - r 1) + r 1 * (D - r 0 - r 2) + r 2 * (D - r 1 - r 3) + r 3 * (D - r 2 - r 4) + r 4 * (D - r 3 - r 0)) / 2
+  ring
+
 /-- Each part size is determined by the total deficit and the two opposite deficits. -/
 theorem partSize_eq_deficits (r : Fin 5 → ℝ) (D : ℝ) (i : Fin 5) :
     r i = (D - totalDeficit r D) / 2 +
@@ -2589,66 +2599,75 @@ theorem internalDegree_sum (hD : 0 < D) (hmax : G.maxDegree ≤ D) :
       exact hi
   simp [hu, Finset.sum_ite_eq']
 
-/-- The exterior bound W in the degree budget, computed by summing the
-exterior degree toward R_i and dividing by r_i. -/
-noncomputable def exteriorBudget : ℝ :=
-  ∑ i : Fin 5, (exteriorDegreeAtPart G r i : ℝ) / enlargedSize G r i
-
-/-- The contribution φ_x of an exterior vertex in the degree budget. -/
-noncomputable def exteriorLoad (x : V) : ℝ :=
-  ∑ i : Fin 5, ((G.neighborFinset x ∩ enlargedPart G r i).card : ℝ) / enlargedSize G r i
-
-theorem exteriorBudget_eq_load :
-    exteriorBudget G r =
-      ∑ x ∈ Finset.univ \ enlargedRegionVertices G r, exteriorLoad G r x := by
-  let E := Finset.univ \ enlargedRegionVertices G r
-  unfold exteriorBudget exteriorLoad
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [← Finset.sum_div]
+private theorem exteriorPart_card_sum (hD : 0 < D) (hmax : G.maxDegree ≤ D) (x : V) :
+    (∑ i : Fin 5, (G.neighborFinset x ∩ enlargedPart G r i).card) =
+      (G.neighborFinset x ∩ enlargedRegionVertices G r).card := by
+  have hdis : ((Finset.univ : Finset (Fin 5)) : Set (Fin 5)).PairwiseDisjoint
+      (fun i => G.neighborFinset x ∩ enlargedPart G r i) := by
+    intro i _ j _ hij
+    exact (enlargedPart_disjoint G r hD hmax hij).mono
+      Finset.inter_subset_right Finset.inter_subset_right
+  rw [← Finset.card_biUnion hdis]
   congr 1
-  unfold exteriorDegreeAtPart
-  push_cast
-  have h := count_adjacent_between G (enlargedPart G r i) E
-  have hn (v : V) : G.neighborFinset v ∩ E =
-      G.neighborFinset v \ enlargedRegionVertices G r := by
-    ext z
-    simp [E]
-  simp_rw [hn] at h
-  exact_mod_cast h
+  ext v
+  simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_inter, enlargedRegionVertices]
+  exact ⟨fun ⟨i, hN, hR⟩ => ⟨hN, i, hR⟩, fun ⟨hN, i, hR⟩ => ⟨i, hN, hR⟩⟩
 
-/-- The maximum of the five part sizes. -/
-noncomputable def maxEnlargedSize : ℝ :=
-  (Finset.univ.sup fun i : Fin 5 => (enlargedPart G r i).card : ℕ)
+/-- Total deficit weighted by part sizes. -/
+noncomputable def weightedDeficit : ℝ :=
+  ∑ i, enlargedSize G r i * partDeficit (enlargedSize G r) D i
 
-private theorem enlargedSize_le_max (i : Fin 5) :
-    enlargedSize G r i ≤ maxEnlargedSize G r := by
-  unfold enlargedSize maxEnlargedSize
-  exact_mod_cast Finset.le_sup (f := fun j : Fin 5 => (enlargedPart G r j).card) (Finset.mem_univ i)
+/-- The draft's unnormalised charge, counting both ends of an extra interior edge. -/
+noncomputable def coreCharge : ℝ :=
+  2 * (internalExtraCount G r : ℝ) +
+    ∑ x ∈ Finset.univ \ enlargedRegionVertices G r,
+      ((G.neighborFinset x ∩ enlargedRegionVertices G r).card : ℝ)
 
-/-- The bound on W' in the degree budget, with internal edges charged at twice
-their count divided by the maximum size of an enlarged part. -/
-theorem exterior_plus_internal_budget (hD : 0 < D) (hmax : G.maxDegree ≤ D) :
-    exteriorBudget G r + 2 * (internalExtraCount G r : ℝ) / maxEnlargedSize G r ≤
-      totalDeficit (enlargedSize G r) D +
-        (401 / 100 : ℝ) * (missingPrescribed G (enlargedPart G r) : ℝ) / D := by
-  have hPos (i : Fin 5) : 0 < enlargedSize G r i := by
-    exact lt_of_lt_of_le (mul_pos (by norm_num) (by exact_mod_cast hD)) (enlargedPart_card_lower G r i)
-  have hcount : (∑ i, (internalDegreeAtPart G r i : ℝ)) = 2 * internalExtraCount G r := by
-    exact_mod_cast internalDegree_sum G r hD hmax
-  refine le_trans ?_ (totalExtraDegree_le G r hD hmax)
-  rw [← hcount, Finset.sum_div, totalExtraDegree, exteriorBudget]
-  simp_rw [extraDegreeAtPart_eq, Nat.cast_add, add_div, Finset.sum_add_distrib]
-  apply add_le_add le_rfl
-  exact Finset.sum_le_sum fun i _ =>
-    div_le_div_of_nonneg_left (Nat.cast_nonneg _) (hPos i) (enlargedSize_le_max G r i)
+theorem core_budget (hD : 0 < D) (hmax : G.maxDegree ≤ D) :
+    coreCharge G r ≤ weightedDeficit G r + 2 * missingPrescribed G (enlargedPart G r) := by
+  let E := Finset.univ \ enlargedRegionVertices G r
+  have hExt : (∑ i, exteriorDegreeAtPart G r i) =
+      ∑ x ∈ E, (G.neighborFinset x ∩ enlargedRegionVertices G r).card := by
+    have h (i : Fin 5) : exteriorDegreeAtPart G r i =
+        ∑ x ∈ E, (G.neighborFinset x ∩ enlargedPart G r i).card := by
+      have hc := count_adjacent_between G (enlargedPart G r i) E
+      have hn (v : V) : G.neighborFinset v ∩ E =
+          G.neighborFinset v \ enlargedRegionVertices G r := by ext z; simp [E]
+      simp_rw [hn] at hc
+      exact hc
+    simp_rw [h]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun x _ => exteriorPart_card_sum G r hD hmax x
+  have hi := internalDegree_sum G r hD hmax
+  have hm : (∑ i, missingAtPart G r i) = 2 * missingPrescribed G (enlargedPart G r) :=
+    (missingPrescribed_double G (enlargedPart G r) (enlargedPart_disjoint G r hD hmax)).symm
+  have h := Finset.sum_le_sum (s := Finset.univ) (fun i _ => extraDegree_part_le G r hD hmax i)
+  simp only [← Nat.cast_sum, Finset.sum_add_distrib, extraDegreeAtPart_eq, hm, hExt, hi] at h
+  rw [add_comm] at h
+  unfold coreCharge weightedDeficit
+  push_cast at h
+  exact h
+
+theorem weightedDeficit_upper (hD : 0 < D) (hmax : G.maxDegree ≤ D) :
+    weightedDeficit G r ≤ (501 / 1000 : ℝ) * D * positiveDeficit G r := by
+  unfold weightedDeficit positiveDeficit
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i _
+  have h := enlargedPart_card_upper G r hD hmax i
+  have hu : enlargedSize G r i ≤ (501 / 1000 : ℝ) * D := by
+    unfold enlargedSize
+    norm_num at h ⊢
+    linarith only [h, Nat.cast_nonneg D (α := ℝ)]
+  exact (mul_le_mul_of_nonneg_left (le_max_right _ _) (enlargedSize_pos G r hD i).le).trans
+    (mul_le_mul_of_nonneg_right hu (le_max_left _ _))
 
 end EN.Extension
 end
 
 /- EN.Extension.MissingRequests -/
 section
-/-! Indexing the twelve pairing requests at each missing prescribed pair. -/
+/-! Indexing the five pairing requests at each missing prescribed pair. -/
 
 namespace EN.Extension
 
@@ -2663,7 +2682,7 @@ variable {D : ℕ} (r : NearlySaturatedRegion G D)
 
 /-- Each missing pair is indexed by its starting part and its ordered endpoints. -/
 abbrev MissingRequest :=
-  ((i : Fin 5) × ↥(missingBetween G (enlargedPart G r i) (enlargedPart G r (i + 1)))) × Fin 12
+  ((i : Fin 5) × ↥(missingBetween G (enlargedPart G r i) (enlargedPart G r (i + 1)))) × Fin 5
 
 namespace MissingRequest
 
@@ -2689,10 +2708,10 @@ theorem nonadjacent (j : MissingRequest G r) : ¬G.Adj j.first j.last :=
 
 end MissingRequest
 
-/-- There are twelve requests for each missing prescribed pair. -/
+/-- There are five requests for each missing prescribed pair. -/
 theorem missingRequest_card :
     Fintype.card (MissingRequest G r) =
-      12 * missingPrescribed G (enlargedPart G r) := by
+      5 * missingPrescribed G (enlargedPart G r) := by
   simp [MissingRequest, missingPrescribed, mul_comm]
 
 omit [Fintype V] [DecidableEq V] in
@@ -2701,14 +2720,14 @@ private theorem missing_between_members (A B : Finset V) (p : V × V) :
   simp only [missingBetween, Finset.mem_filter, Finset.mem_product]
 
 /-- For a fixed first endpoint and part, the requests inject into the missing
-neighbours in the next part times the twelve repetitions. -/
+neighbours in the next part times the five repetitions. -/
 theorem missingRequest_firstEndpoint_card_le (i : Fin 5) (x : V) :
     (Finset.univ.filter fun p : MissingRequest G r => p.1.1 = i ∧ p.1.2.val.1 = x).card ≤
-      12 * (enlargedPart G r (i + 1) \ G.neighborFinset x).card := by
+      5 * (enlargedPart G r (i + 1) \ G.neighborFinset x).card := by
   let S := Finset.univ.filter fun p : MissingRequest G r => p.1.1 = i ∧ p.1.2.val.1 = x
   let B := enlargedPart G r (i + 1) \ G.neighborFinset x
-  let T := B ×ˢ (Finset.univ : Finset (Fin 12))
-  let toPair (p : MissingRequest G r) : V × Fin 12 := (p.1.2.val.2, p.2)
+  let T := B ×ˢ (Finset.univ : Finset (Fin 5))
+  let toPair (p : MissingRequest G r) : V × Fin 5 := (p.1.2.val.2, p.2)
   have hf : Set.MapsTo toPair (S : Set (MissingRequest G r)) T := by
     intro p hp
     have hh := (Finset.mem_filter.mp hp).2
@@ -2737,11 +2756,11 @@ theorem missingRequest_firstEndpoint_card_le (i : Fin 5) (x : V) :
 /-- For a fixed last endpoint and part, count the requests from the previous part. -/
 theorem missingRequest_lastEndpoint_card_le (i : Fin 5) (y : V) :
     (Finset.univ.filter fun p : MissingRequest G r => p.1.1 = i ∧ p.1.2.val.2 = y).card ≤
-      12 * (enlargedPart G r i \ G.neighborFinset y).card := by
+      5 * (enlargedPart G r i \ G.neighborFinset y).card := by
   let S := Finset.univ.filter fun p : MissingRequest G r => p.1.1 = i ∧ p.1.2.val.2 = y
   let A := enlargedPart G r i \ G.neighborFinset y
-  let T := A ×ˢ (Finset.univ : Finset (Fin 12))
-  let toPair (p : MissingRequest G r) : V × Fin 12 := (p.1.2.val.1, p.2)
+  let T := A ×ˢ (Finset.univ : Finset (Fin 5))
+  let toPair (p : MissingRequest G r) : V × Fin 5 := (p.1.2.val.1, p.2)
   have hf : Set.MapsTo toPair (S : Set (MissingRequest G r)) T := by
     intro p hp
     have hh := (Finset.mem_filter.mp hp).2
@@ -2758,7 +2777,7 @@ theorem missingRequest_lastEndpoint_card_le (i : Fin 5) (y : V) :
     dsimp at hA hB
     obtain rfl := hA.1
     obtain rfl := hB.1
-    have h₁ : a.val.1 = b.val.1 := congrArg (fun p : V × Fin 12 => p.1) heq
+    have h₁ : a.val.1 = b.val.1 := congrArg (fun p : V × Fin 5 => p.1) heq
     have h₂ : a.val.2 = b.val.2 := hA.2.trans hB.2.symm
     have hab : a = b := Subtype.ext (Prod.ext h₁ h₂)
     have hk : k = k' := congrArg Prod.snd heq
@@ -3035,116 +3054,45 @@ section
 
 namespace EN.Extension
 
-/-- The bound relating the number of unreused boundary edges and the number
-of common forbidden colours to the exterior contribution of one vertex. -/
-theorem boundary_cover_budget (D f σ φ : ℝ) (hD : 0 < D) (hf : 0 ≤ f) (hfd : f ≤ D)
-    (hφ : f ≤ (50001 / 100000 : ℝ) * (D * φ))
+/-- Equation (sigma) in Section 7. The argument is the square (f − 0.8D)². -/
+theorem singleton_quadratic (D f σ : ℝ) (hD : 0 < D)
     (hσ : σ = 0 ∨ σ ≤ f - (494 / 1000 : ℝ) * D) :
-    σ + f * (D - f) / ((149 / 100 : ℝ) * D) ≤ (336 / 1000 : ℝ) * (D * φ) ∧
-      σ ≤ (254 / 1000 : ℝ) * (D * φ) := by
-  let v := f / D
-  have hv : 0 ≤ v := div_nonneg hf hD.le
-  have hv1 : v ≤ 1 := (div_le_one hD).mpr hfd
-  have hf_eq : f = v * D := by unfold v; field_simp
-  have hφ_nonneg : 0 ≤ D * φ := by linarith
-  have hbound :
-      σ + f * (D - f) / ((149 / 100 : ℝ) * D) ≤
-        ((336 / 1000 : ℝ) / (50001 / 100000 : ℝ)) * f := by
-    have hrewrite :
-        f * (D - f) / ((149 / 100 : ℝ) * D) = (v * (1 - v) / (149 / 100 : ℝ)) * D := by
-      rw [hf_eq]
-      field_simp
-    rw [hrewrite]
-    rcases hσ with hz | hlt
-    · rw [hz, zero_add, hf_eq]
-      rw [← mul_assoc]
-      apply mul_le_mul_of_nonneg_right _ hD.le
-      nlinarith only [hv, sq_nonneg v]
-    · have hv' : v - 494 / 1000 + v * (1 - v) / (149 / 100 : ℝ) ≤
-          ((336 / 1000 : ℝ) / (50001 / 100000 : ℝ)) * v := by
-        nlinarith only [sq_nonneg (v - (74437 / 100000 : ℝ)), hv, hv1]
-      have hprod := mul_le_mul_of_nonneg_right hv' hD.le
-      rw [hf_eq] at hlt ⊢
-      linarith only [hprod, hlt]
+    σ ≤ f ^ 2 / ((8 / 5 : ℝ) * D) := by
+  rcases hσ with h | h
+  · rw [h]; positivity
+  apply (le_div_iff₀ (by positivity)).mpr
+  nlinarith only [mul_le_mul_of_nonneg_right h hD.le, sq_nonneg (f - 4 * D / 5), sq_nonneg D]
+
+/-- The two quadratic charges cancel at each exterior vertex. -/
+theorem boundary_cover_budget (D f σ : ℝ) (hD : 0 < D) (hf : 0 ≤ f) (hfd : f ≤ D)
+    (hσ : σ = 0 ∨ σ ≤ f - (494 / 1000 : ℝ) * D) :
+    σ + f * (D - f) / ((149 / 100 : ℝ) * D) ≤ (675 / 1000 : ℝ) * f ∧
+      σ ≤ (5 / 8 : ℝ) * f := by
+  have hs := singleton_quadratic D f σ hD hσ
   constructor
-  · apply hbound.trans
-    nlinarith only [hφ]
-  · rcases hσ with hz | hlt
-    · rw [hz]
-      positivity
-    · have h₁ : f - (494 / 1000 : ℝ) * D ≤ (506 / 1000 : ℝ) * f := by linarith
-      have h₂ : (506 / 1000 : ℝ) * f ≤ (254 / 1000 : ℝ) * (D * φ) := by
-        nlinarith only [hφ, hφ_nonneg]
-      exact hlt.trans (h₁.trans h₂)
-
-noncomputable def u₀real (D : ℝ) : ℝ := D / 10 ^ 6
-
-/-- In the general case of Section 7.3, the signed-deficit budget and the
-class bound imply the required savings when T is nonnegative. -/
-theorem savings_of_nonnegative_deficit (D T Tminus m b Q a C E W : ℝ)
-    (hD : 0 < D) (hm : 0 ≤ m) (hT : 0 ≤ T) (hTmax : T ≤ 5 * u₀real D)
-    (hminus : 0 ≤ Tminus) (hminus_le : Tminus ≤ (401 / 100 : ℝ) * m / D)
-    (ha0 : 0 ≤ a) (ha : a ≤ 336 / 1000)
-    (hC : C ≤ (1 / 10 : ℝ) * u₀real D)
-    (hE : E ≤ (5 / 4 : ℝ) * D ^ 2 - (1 / 2 : ℝ) * D * T + T ^ 2 / 4 + 5 * u₀real D * Tminus)
-    (hW : W ≤ T + (401 / 100 : ℝ) * m / D)
-    (hQ : Q ≤ E - 11 * m - b + a * D * W + C * (T + Tminus)) :
-    Q ≤ (5 / 4 : ℝ) * D ^ 2 - (1 / 2 - a - (1 / 100000 : ℝ)) * D * T - 9 * m - b := by
-  have hT2 := mul_le_mul_of_nonneg_right hTmax hT
-  have hnegD := (le_div_iff₀ hD).mp hminus_le
-  have hW' := mul_le_mul_of_nonneg_left hW (mul_nonneg ha0 hD.le)
-  have haM := mul_le_mul_of_nonneg_right ha hm
-  have hCt := mul_le_mul_of_nonneg_right hC (add_nonneg hT hminus)
-  have hh : a * D * ((401 / 100 : ℝ) * m / D) = (401 / 100 : ℝ) * a * m := by field_simp
-  rw [mul_add, hh] at hW'
-  unfold u₀real at *
-  nlinarith only [hQ, hE, hT2, hnegD, hW', haM, hCt, hm,
-    mul_nonneg hD.le hT, mul_nonneg hD.le hminus]
-
-/-- In the general case, a negative total deficit gives at least eight times
-the number of missing prescribed pairs in savings. -/
-theorem savings_of_negative_deficit (D T Tminus m b Q a C E W : ℝ)
-    (hD : 0 < D) (hb : 0 ≤ b) (hT : T < 0) (hTminus : -T ≤ Tminus)
-    (hminus_max : Tminus ≤ 5 * u₀real D)
-    (hminus_le : Tminus ≤ (401 / 100 : ℝ) * m / D)
-    (ha0 : 0 ≤ a) (ha : a ≤ 336 / 1000)
-    (hC0 : 0 ≤ C) (hC : C ≤ (1 / 10 : ℝ) * u₀real D)
-    (hE : E ≤ (5 / 4 : ℝ) * D ^ 2 - (1 / 2 : ℝ) * D * T +
-      T ^ 2 / 4 + 5 * u₀real D * Tminus)
-    (hW : W ≤ T + (401 / 100 : ℝ) * m / D)
-    (hQ : Q ≤ E - 11 * m - b + a * D * W + C * (T + Tminus)) :
-    Q ≤ (5 / 4 : ℝ) * D ^ 2 - 8 * m := by
-  have htm : 0 ≤ Tminus := by linarith
-  have hT2 : T ^ 2 ≤ Tminus ^ 2 := by
-    simpa using pow_le_pow_left₀ (neg_nonneg.mpr hT.le) hTminus 2
-  have hminus2 := mul_le_mul_of_nonneg_right hminus_max htm
-  have hnegD := (le_div_iff₀ hD).mp hminus_le
-  have hW' := mul_le_mul_of_nonneg_left hW (mul_nonneg ha0 hD.le)
-  have hCt : C * (T + Tminus) ≤ (1 / 10 : ℝ) * u₀real D * Tminus := by
-    have h := mul_le_mul_of_nonneg_right hC htm
-    nlinarith only [h, mul_nonpos_of_nonneg_of_nonpos hC0 hT.le]
-  have hh : a * D * ((401 / 100 : ℝ) * m / D) = (401 / 100 : ℝ) * a * m := by field_simp
-  rw [mul_add, hh] at hW'
-  have hS : (-T) * D ≤ (401 / 100 : ℝ) * m :=
-    (mul_le_mul_of_nonneg_right hTminus hD.le).trans hnegD
-  have hSa := mul_le_mul_of_nonneg_left hS (show 0 ≤ (1 / 2 : ℝ) - a by linarith)
-  unfold u₀real at *
-  nlinarith only [hQ, hE, hT2, hminus2, hnegD, hW', hSa, hCt, hb]
+  · have h' : σ ≤ f ^ 2 / ((149 / 100 : ℝ) * D) :=
+      hs.trans (div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) (by linarith only [hD]))
+    refine (add_le_add_left h' _).trans ?_
+    rw [← add_div]
+    apply (div_le_iff₀ (by positivity)).mpr
+    nlinarith only [mul_nonneg hf hD.le]
+  · refine hs.trans ((div_le_iff₀ (by positivity)).mpr ?_)
+    nlinarith only [mul_le_mul_of_nonneg_left hfd hf]
 
 /-- The nonnegative-deficit bound suffices in the general odd case, when
 there is a missing pair or the total deficit is at least five. -/
 theorem palette_le_of_general_case (D : ℕ) (T m Q b : ℝ)
     (hD : 10 ^ 12 ≤ D) (hm : 0 ≤ m) (hb : 0 ≤ b) (hT : 1 ≤ T)
     (hcase : 5 ≤ T ∨ (1 ≤ m ∧ (36 / 100 : ℝ) * D - 1 ≤ b))
-    (hQ : Q ≤ (5 / 4 : ℝ) * (D : ℝ) ^ 2 - (16399 / 100000 : ℝ) * D * T - 9 * m - b) :
+    (hQ : Q ≤ (5 / 4 : ℝ) * (D : ℝ) ^ 2 - (16 / 100 : ℝ) * D * T - m - b) :
     Q ≤ (paletteSize D : ℝ) := by
   have hD' : (10 : ℝ) ^ 12 ≤ D := by exact_mod_cast hD
   have hd : (0 : ℝ) ≤ D := Nat.cast_nonneg _
   apply le_trans _ (paletteSize_lower D)
   rcases hcase with hcase | ⟨hm', hb'⟩
-  · have hh := mul_le_mul_of_nonneg_left hcase (by positivity : 0 ≤ (16399 / 100000 : ℝ) * D)
+  · have hh := mul_le_mul_of_nonneg_left hcase (by positivity : 0 ≤ (16 / 100 : ℝ) * D)
     linarith only [hQ, hh, hd, hm, hb]
-  · have hh := mul_le_mul_of_nonneg_left hT (by positivity : 0 ≤ (16399 / 100000 : ℝ) * D)
+  · have hh := mul_le_mul_of_nonneg_left hT (by positivity : 0 ≤ (16 / 100 : ℝ) * D)
     linarith only [hQ, hh, hD', hm', hb']
 
 end EN.Extension
@@ -3265,16 +3213,16 @@ private theorem cast_div_le_of_large (D n : ℕ) (hn : 0 < n)
     nlinarith only [h1, h2]
   exact hcompare.trans hfloor
 
-/-- In the missing-pair phase, fewer than 0.0007D vertices reach capacity. -/
+/-- In the missing-pair phase, fewer than 0.00016D vertices reach capacity. -/
 theorem missingPair_fullEndpoints_lt {V K : Type*} [Fintype V] [DecidableEq V]
     (D : ℕ) (hD : 10 ^ 12 ≤ D) (done : Finset K) (left right : K → V)
-    (hn : (done.card : ℝ) ≤ (29 / 1000 : ℝ) * u₀ D * D) :
-    ((Finset.univ.filter fun v => D / 10000 ≤ pairEndpointUses done left right v).card : ℝ) <
-      (7 / 10000 : ℝ) * D := by
-  let F := Finset.univ.filter fun v => D / 10000 ≤ pairEndpointUses done left right v
-  have hbudget : (F.card : ℝ) * ((D / 10000 : ℕ) : ℝ) ≤ 2 * done.card := by
-    exact_mod_cast fullPairEndpoints_mul_le done left right (D / 10000)
-  have hcap := cast_div_le_of_large D 10000 (by decide) (by omega)
+    (hn : (done.card : ℝ) ≤ (12 / 1000 : ℝ) * u₀ D * D) :
+    ((Finset.univ.filter fun v => D / 6000 ≤ pairEndpointUses done left right v).card : ℝ) <
+      (16 / 100000 : ℝ) * D := by
+  let F := Finset.univ.filter fun v => D / 6000 ≤ pairEndpointUses done left right v
+  have hbudget : (F.card : ℝ) * ((D / 6000 : ℕ) : ℝ) ≤ 2 * done.card := by
+    exact_mod_cast fullPairEndpoints_mul_le done left right (D / 6000)
+  have hcap := cast_div_le_of_large D 6000 (by decide) (by omega)
   have hb := (mul_le_mul_of_nonneg_left hcap (Nat.cast_nonneg F.card)).trans hbudget
   have hd : (0 : ℝ) < D := by exact_mod_cast (show 0 < D by omega)
   change (F.card : ℝ) < _
@@ -3283,33 +3231,33 @@ theorem missingPair_fullEndpoints_lt {V K : Type*} [Fintype V] [DecidableEq V]
   nlinarith only [hn, hb, sq_pos_of_pos hd]
 
 /-- The missing-pair bound supplies the capacity count throughout the
-twelve-requests-per-pair phase. -/
+five-requests-per-pair phase. -/
 theorem missingRequest_fullEndpoints_lt {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {D : ℕ}
     (r : Stability.NearlySaturatedRegion G D)
     (hD : 10 ^ 12 ≤ D) (hmax : G.maxDegree ≤ D) (done : Finset (MissingRequest G r))
     (left right : MissingRequest G r → V) :
-    ((Finset.univ.filter fun v => D / 10000 ≤ pairEndpointUses done left right v).card : ℝ) <
-      (7 / 10000 : ℝ) * D := by
+    ((Finset.univ.filter fun v => D / 6000 ≤ pairEndpointUses done left right v).card : ℝ) <
+      (16 / 100000 : ℝ) * D := by
   apply missingPair_fullEndpoints_lt D hD done left right
   have hcard := Finset.card_le_univ done
   rw [missingRequest_card G r] at hcard
-  have hc : (done.card : ℝ) ≤ 12 * (missingPrescribed G (enlargedPart G r) : ℝ) := by
+  have hc : (done.card : ℝ) ≤ 5 * (missingPrescribed G (enlargedPart G r) : ℝ) := by
     exact_mod_cast hcard
   have hm := missing_enlarged_lt G r (by omega) hmax
   have hu : 0 ≤ u₀ D * D := by unfold u₀; positivity
   linarith only [hc, hm, hu]
 
-/-- In the boundary phase, fewer than 0.00012D vertices reach the reuse capacity. -/
+/-- In the boundary phase, fewer than 0.00016D vertices reach the reuse capacity. -/
 theorem boundaryPair_fullEndpoints_lt {V K : Type*} [Fintype V] [DecidableEq V]
     (D : ℕ) (hD : 10 ^ 12 ≤ D) (done : Finset K) (left right : K → V)
     (hn : (done.card : ℝ) ≤ (55 / 1000 : ℝ) * u₀ D * D) :
-    ((Finset.univ.filter fun v => D / 1000 ≤ pairEndpointUses done left right v).card : ℝ) <
-      (12 / 100000 : ℝ) * D := by
-  let F := Finset.univ.filter fun v => D / 1000 ≤ pairEndpointUses done left right v
-  have hbudget : (F.card : ℝ) * ((D / 1000 : ℕ) : ℝ) ≤ 2 * done.card := by
-    exact_mod_cast fullPairEndpoints_mul_le done left right (D / 1000)
-  have hcap := cast_div_le_of_large D 1000 (by decide) (by omega)
+    ((Finset.univ.filter fun v => D / 1250 ≤ pairEndpointUses done left right v).card : ℝ) <
+      (16 / 100000 : ℝ) * D := by
+  let F := Finset.univ.filter fun v => D / 1250 ≤ pairEndpointUses done left right v
+  have hbudget : (F.card : ℝ) * ((D / 1250 : ℕ) : ℝ) ≤ 2 * done.card := by
+    exact_mod_cast fullPairEndpoints_mul_le done left right (D / 1250)
+  have hcap := cast_div_le_of_large D 1250 (by decide) (by omega)
   have hb := (mul_le_mul_of_nonneg_left hcap (Nat.cast_nonneg F.card)).trans hbudget
   have hd : (0 : ℝ) < D := by exact_mod_cast (show 0 < D by omega)
   change (F.card : ℝ) < _

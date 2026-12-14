@@ -1,0 +1,62 @@
+module
+
+public import EN.Certificate.ReplayBlock
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+namespace EN.Certificate.Merge
+open scoped BigOperators
+
+/-- Add the coordinates of a square vector belonging to identical flags. -/
+def merge {m n : ℕ} (p : Fin m → Fin n) (v : Fin m → ℚ) (a : Fin n) : ℚ :=
+  ∑ i, if p i = a then v i else 0
+
+theorem sum_merge {m n : ℕ} (p : Fin m → Fin n) (v : Fin m → ℚ) (f : Fin n → ℝ) :
+    (∑ a, (merge p v a : ℝ) * f a) = ∑ i, (v i : ℝ) * f (p i) := by
+  simp only [merge, Rat.cast_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_eq_single (p i)]
+  · simp
+  · intro a _ h
+    simp [Ne.symm h]
+  · simp
+
+variable {S : Type} [Fintype S] {m n : ℕ}
+
+/-- Evaluate the block one square at a time. -/
+theorem expand (w : S → ℚ) (v : S → Fin m → ℚ)
+    (keys : Fin m → Fin m → List PatternKey) (t : Pattern → ℝ) :
+    evaluate (replayBlockTable (fun i j => ∑ s, w s * v s i * v s j) keys) t =
+    ∑ s, (w s : ℝ) * ∑ i, (v s i : ℝ) * ∑ j, (v s j : ℝ) *
+      evaluate (gluingKeysTable (keys i j)) t := by
+  rw [evaluate_replayBlockTable]
+  simp only [Rat.cast_sum, Rat.cast_mul, Finset.sum_mul, Finset.mul_sum]
+  conv_lhs =>
+    arg 2
+    ext i
+    rw [Finset.sum_comm]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun i _ =>
+    Finset.sum_congr rfl fun j _ => ?_
+  ring
+
+/-- The projection may be many-to-one. Equality of the gluing entries,
+including multiplicities, suffices for every weighted sum of squares. -/
+theorem transfer (p : Fin m → Fin n) (w : S → ℚ) (v : S → Fin m → ℚ)
+    (old : Fin m → Fin m → List PatternKey) (new : Fin n → Fin n → List PatternKey)
+    (t : Pattern → ℝ)
+    (h : ∀ i j, evaluate (gluingKeysTable (old i j)) t =
+      evaluate (gluingKeysTable (new (p i) (p j))) t) :
+    evaluate (replayBlockTable (fun i j => ∑ s, w s * v s i * v s j) old) t =
+    evaluate (replayBlockTable
+      (fun a b => ∑ s, w s * merge p (v s) a * merge p (v s) b) new) t := by
+  rw [expand, expand w (fun s => merge p (v s))]
+  refine Finset.sum_congr rfl fun s _ => congrArg ((w s : ℝ) * ·) ?_
+  rw [sum_merge]
+  refine Finset.sum_congr rfl fun i _ => congrArg ((v s i : ℝ) * ·) ?_
+  rw [sum_merge]
+  exact Finset.sum_congr rfl fun j _ => by rw [h]
+
+#print axioms EN.Certificate.Merge.transfer
+end EN.Certificate.Merge

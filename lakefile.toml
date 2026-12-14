@@ -9,37 +9,37 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 [[require]]
 name = "enReleaseBlocks000_325"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-000-325.git"
-rev = "ed424a484c6f4925676f3dcc7a1fd59fcbc592de"
+rev = "25d6e39e11cce652bede9ff2c60ec7d757bec2c8"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseBlocks326_337"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-326-337.git"
-rev = "f7481ae1a91eea598dfc155b1f1680fe6610452e"
+rev = "e3a79ba1421235b699039e89f34d464a2df0ed07"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseBlocks338_345"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-338-345.git"
-rev = "4542519f4f580443198ff956ea66740c4ae320a5"
+rev = "75643bda7c70ebf044387ae7eedc0d1edb88fb80"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseBlocks346_350"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-346-350.git"
-rev = "d3ffc74779d03d683727dd113067e4a58eec84bc"
+rev = "f72e0192c36a681f1d0effa14979f2ef0ddabfe8"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseDegreeEvidence"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-degree-evidence.git"
-rev = "190f4060ccc6e74e215592f5e0bbf8d4128020b2"
+rev = "34715dd3eabc091a5d533c5f627a335635ca42dd"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseFoundation"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-foundation.git"
-rev = "bb42e7d20133e59b3a60a90a2a44393e2710767f"
+rev = "ff3bcc142ac0b4b9837be9dc0a98c3b1c71e3b31"
 options = { enShared = "true" }
 
 [[lean_lib]]
@@ -55,26 +55,10 @@ globs = [
   "EN.Certificate.ReplayLoss.Objective",
   "EN.Certificate.ReplayLoss.Targets",
   "EN.Certificate.ReplayLoss.Targets00",
-  "EN.Certificate.ReplayLoss.Targets01",
-  "EN.Certificate.ReplayLoss.Targets02",
-  "EN.Certificate.ReplayLoss.Targets03",
   "EN.Certificate.ReplayLoss.Terms00",
-  "EN.Certificate.ReplayLoss.Terms01",
-  "EN.Certificate.ReplayLoss.Terms02",
-  "EN.Certificate.ReplayLoss.Terms03",
-  "EN.Certificate.ReplayLoss.Terms04",
   "EN.Certificate.ReplayLoss.Terms05",
-  "EN.Certificate.ReplayLoss.Terms06",
-  "EN.Certificate.ReplayLoss.Terms07",
-  "EN.Certificate.ReplayLoss.Terms08",
-  "EN.Certificate.ReplayLoss.Terms09",
   "EN.Certificate.ReplayLoss.Terms10",
-  "EN.Certificate.ReplayLoss.Terms11",
-  "EN.Certificate.ReplayLoss.Terms12",
-  "EN.Certificate.ReplayLoss.Terms13",
-  "EN.Certificate.ReplayLoss.Terms14",
   "EN.Certificate.ReplayLoss.Terms15",
-  "EN.Certificate.ReplayLoss.Terms16",
   "EN.Certificate.ReplayResidualRows.AssemblyComposed",
   "EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms",
   "EN.Certificate.ReplayResidualRows.AssemblyComposedBlocks",
@@ -368,6 +352,7 @@ globs = [
   "EN.Extension.PairCapacity",
   "EN.FinalArgument",
   "EN.Main",
+  "EN.Paper.Colour",
   "EN.Rounding.Iteration",
   "EN.Rounding.Reindex",
   "EN.Samplers.BinProcess",

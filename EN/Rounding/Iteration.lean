@@ -8,7 +8,7 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 
 /- EN.Rounding.TestInfluence -/
 section
-/-! Influence bounds for the output probability tests in Section 5.1. -/
+/-! Influence bounds for the output probability tests in Section 5. -/
 
 namespace EN.Rounding
 
@@ -107,7 +107,7 @@ end
 /- EN.Rounding.UniformConcentration -/
 section
 /-! Uniform concentration of a weighted test on the uncoloured set,
-as in Step 4 of Section 5.1. -/
+as in Step 4 of Section 5. -/
 
 namespace EN.Rounding
 
@@ -234,7 +234,7 @@ end
 
 /- EN.Rounding.InfluenceBounds -/
 section
-/-! Uniform bounds on sums of test influences in Section 5.1. -/
+/-! Uniform bounds on sums of test influences in Section 5. -/
 
 namespace EN.Rounding
 
@@ -342,7 +342,7 @@ end
 /- EN.Rounding.TestComparison -/
 section
 /-! Comparison of test means on the actual and independently retained
-sets, from the small-set survival probabilities in Section 5.1. -/
+sets, from the small-set survival probabilities in Section 5. -/
 
 namespace EN.Rounding
 
@@ -557,7 +557,7 @@ end
 
 /- EN.Rounding.TestMean -/
 section
-/-! The mean of the accelerated rule test in Step 2 of Section 5.1. -/
+/-! The mean of the accelerated rule test in Step 2 of Section 5. -/
 
 namespace EN.Rounding
 
@@ -591,40 +591,32 @@ theorem independent_retention (Y S : Finset V) (hS : S ⊆ Y)
 small-set error plus a tail term for the active ball. -/
 theorem accelerated_test_mean (k m : ℕ) (R : Fin k → LocalRule X M L)
     (Y : Finset V) {v : V} (hv : v ∈ Y) (i : Fin k)
-    (a p : ℝ) (ha : 0 ≤ a) (hp : 0 ≤ p ∧ p < 1) (hpa : p ≤ a)
-    (hAct : ∀ i v, v ∈ Y → (R i).activation v ≤ a)
-    (hMean : ∀ v ∈ Y, (∑ i, (R i).outputProbability Y v) = (k : ℝ) * p)
+    (τ ε : ℝ) (hτ : 0 < τ) (hτ' : τ ≤ 1) (hε : 0 ≤ ε)
     (a' C : ℝ) (ha' : 0 ≤ a') (D : ℕ) (hdeg : ∀ v, X.degree v ≤ D) (hD : (D : ℝ) * a' ≤ C)
     (r : ℕ) (hr : 0 < r)
-    (hAccel : ∀ u, (1 / (1 - p) ^ (k * m)) * (R i).activation u ≤ 1)
-    (haAccel : ∀ u, (1 / (1 - p) ^ (k * m)) * (R i).activation u ≤ a') :
-    let τ := (1 - p) ^ (k * m)
+    (hAccel : ∀ u, (1 / τ) * (R i).activation u ≤ 1)
+    (haAccel : ∀ u, (1 / τ) * (R i).activation u ≤ a')
+    (hs : ∀ S : Finset V, S ⊆ Y → S.card ≤ r →
+      |(colourTrial (fun c : Fin m × Fin k => R c.2)).chance
+        (fun a => S ⊆ uncoloured Y (fun c : Fin m × Fin k => (R c.2).output Y (a c))) -
+          τ ^ S.card| ≤ ε) :
     let rules (c : Fin m × Fin k) := R c.2
     let U (b : (Fin m × Fin k) → V → Option M) :=
       uncoloured Y (fun c => (rules c).output Y (b c))
-    let A := (R i).accelerate (1 / τ) (one_div_nonneg.mpr (pow_nonneg (sub_nonneg.mpr hp.2.le) _)) hAccel
+    let A := (R i).accelerate (1 / τ) (one_div_nonneg.mpr hτ.le) hAccel
     |(colourTrial rules).mean (fun b => A.rootTest Y (U b) v) - (R i).outputProbability Y v / τ| ≤
-      a' * ((4 : ℝ) ^ r * ((m : ℝ) * ((k : ℝ) ^ 2 + k) * ((r : ℝ) * a) ^ 2) +
+      a' * ((4 : ℝ) ^ r * ε +
         (∑ j ∈ Finset.Icc 1 L, C ^ j) / r) := by
   classical
-  intro τ rules U A
-  have hτ : 0 < τ := pow_pos (sub_pos.mpr hp.2) _
-  have hτ' : τ ≤ 1 := pow_le_one₀ (sub_nonneg.mpr hp.2.le) (sub_le_self _ hp.1)
+  intro rules U A
   let μ := colourTrial rules
   let ν := independent (fun _ : V => bernoulli τ hτ.le hτ')
   let W (b : V → Bool) := Y.filter (fun u => b u)
-  let ε := (m : ℝ) * ((k : ℝ) ^ 2 + k) * ((r : ℝ) * a) ^ 2
-  have hε : 0 ≤ ε := by unfold ε; positivity
   have hSmall (S : Finset V) (hR : S.card ≤ r) :
       |μ.chance (fun b => S ⊆ U b) - ν.chance (fun b => S ⊆ W b)| ≤ ε := by
     by_cases hS : S ⊆ Y
     · rw [independent_retention Y S hS τ hτ.le hτ']
-      have h := survival_balanced k m R Y S hS a p ha ⟨hp.1, hp.2.le⟩ hpa hAct hMean
-      refine h.trans ?_
-      unfold ε
-      apply mul_le_mul_of_nonneg_left _ (by positivity)
-      apply pow_le_pow_left₀ (by positivity)
-      exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hR) ha
+      exact hs S hS hR
     · have h₁ : μ.chance (fun b => S ⊆ U b) = 0 := by
         have hNo (b : (Fin m × Fin k) → V → Option M) : ¬S ⊆ U b :=
           fun h => hS (h.trans Finset.sdiff_subset)
@@ -655,7 +647,6 @@ theorem accelerated_test_mean (k m : ℕ) (R : Fin k → LocalRule X M L)
   have hMain := add_le_add
     (mul_le_mul_of_nonneg_right (haAccel v) (by positivity : 0 ≤ (4 : ℝ) ^ r * ε)) hTail
   refine hCompare.trans (hMain.trans_eq ?_)
-  dsimp only [ε]
   ring
 
 end EN.Rounding
@@ -663,7 +654,7 @@ end
 
 /- EN.Rounding.OneRound -/
 section
-/-! Lemma 5.2, one balanced colour round. -/
+/-! Section 5, one round at fixed retention probability. -/
 
 namespace EN.Rounding
 
@@ -672,47 +663,71 @@ open FiniteLaw
 
 universe uV uM
 
+/-- Uniform tolerances for the bounded-set comparison in Section 5. -/
+theorem survival_tolerance (k r : ℕ) (κ θ : ℝ) (hκ : 0 < κ) (hθ : 0 < θ) :
+    ∃ ξ : ℝ, 0 < ξ ∧ ∃ N₀ : ℝ, ∀ N : ℝ, N₀ ≤ N → 0 < N →
+      ∀ m s : ℕ, (m : ℝ) ≤ κ * N → s ≤ r →
+        (m : ℝ) * (((k : ℝ) ^ 2 + k) * ((s : ℝ) * (κ / N)) ^ 2 + k * s * (ξ / N)) +
+          s * k * (κ / N) ≤ θ := by
+  let a := κ * (((k : ℝ) ^ 2 + k) * ((r : ℝ) * κ) ^ 2) + r * k * κ
+  let b := κ * k * r
+  have hb : 0 ≤ b := by unfold b; positivity
+  let ξ := θ / (2 * (b + 1))
+  have hξ : 0 < ξ := by unfold ξ; positivity
+  refine ⟨ξ, hξ, 2 * a / θ, ?_⟩
+  intro N hN hN' m s hm hs
+  have h₁ : a / N ≤ θ / 2 := (div_le_iff₀ hN').mpr (by
+    linarith only [(div_le_iff₀ hθ).mp hN])
+  have h₂ : b * ξ ≤ θ / 2 := by
+    have hc : ξ * (2 * (b + 1)) = θ := div_mul_cancel₀ _ (by positivity)
+    linarith only [hc, hξ]
+  calc
+    _ ≤ κ * N * (((k : ℝ) ^ 2 + k) * ((r : ℝ) * (κ / N)) ^ 2 + k * r * (ξ / N)) +
+          r * k * (κ / N) := by gcongr
+    _ = a / N + b * ξ := by unfold a b; field_simp; ring
+    _ ≤ θ := by linarith only [h₁, h₂]
+
 set_option maxHeartbeats 1800000 in
-/-- One colour round simultaneously reduces residual degrees and permits
-the surviving vertices' marginal probabilities to be equalized by thinning. -/
-theorem rounding_round (C₁ κ δ η : ℝ) (hC₁ : 1 ≤ C₁) (hκ : 1 ≤ κ)
-    (hδ : 0 < δ) (hη : 0 < η ∧ η < 1) (hδη : δ ≤ η / κ)
-    (k L : ℕ) (hk : 0 < k) (hL : 1 ≤ L) :
-    ∃ N₀ : ℝ, ∀ N : ℝ, N₀ ≤ N →
+/-- One round with fixed q. For an arbitrary required output precision δ,
+choose the input precision ξ before the graph and its size are known. -/
+theorem rounding_round (C₁ κ δ h : ℝ) (hC₁ : 1 ≤ C₁) (hκ : 1 ≤ κ)
+    (hδ : 0 < δ) (hh : 0 < h) (k L : ℕ) (hk : 0 < k) (hL : 1 ≤ L) :
+    ∃ ξ : ℝ, 0 < ξ ∧ ∃ N₀ : ℝ, ∀ N : ℝ, N₀ ≤ N →
       ∀ (V : Type uV) [Fintype V] [DecidableEq V] (X : SimpleGraph V) [DecidableRel X.Adj]
         (M : Type uM) [Fintype M] [Inhabited M],
       ∀ (m : ℕ) (R : Fin k → LocalRule X M L) (Y : Finset V) (p : ℝ),
       (X.maxDegree : ℝ) ≤ C₁ * N →
       ((k * m : ℕ) : ℝ) ≤ κ * N →
-      1 / (κ * N) ≤ p → p ≤ κ / N →
+      0 ≤ p → p ≤ κ / N →
+      (h ≤ ((k * m : ℕ) : ℝ) * p ∧ ((k * m : ℕ) : ℝ) * p ≤ h + k * (κ / N)) →
       (∀ i v, (R i).activation v ≤ κ / N) →
-      (∀ v ∈ Y, (∑ i, (R i).outputProbability Y v) = (k : ℝ) * p) →
-      let τ := (1 - p) ^ (k * m)
+      (∀ v ∈ Y, |(∑ i, (R i).outputProbability Y v) - (k : ℝ) * p| ≤ k * (ξ / N)) →
+      let τ := Real.exp (-h)
       ∃ U : Finset V, U ⊆ Y ∧
         (∃ colour : ↥(Y \ U) → Fin m × Fin k,
           ∀ v w, X.Adj v.val w.val → colour v ≠ colour w) ∧
         (∀ v ∈ U, ((X.neighborFinset v ∩ U).card : ℝ) ≤
           τ * (X.neighborFinset v ∩ Y).card + δ * N) ∧
-        ∃ R' : Fin k → LocalRule X (M × Bool) L,
+        ∃ R' : Fin k → LocalRule X M L,
           (∀ i v, (R' i).activation v = (1 / τ) * (R i).activation v) ∧
-          ∀ v ∈ U, (∑ i, (R' i).outputProbability U v) = (k : ℝ) * ((1 - η) * p / τ) := by
+          ∀ i v, v ∈ U →
+            |(R' i).outputProbability U v - (R i).outputProbability Y v / τ| ≤ δ / N := by
   classical
-  let τ₀ := Real.exp (-2 * κ ^ 2)
-  let K := κ / τ₀
+  let q := Real.exp (-h)
+  let K := κ / q
   let C := C₁ * K
   let paths := ∑ j ∈ Finset.Icc 1 L, C ^ j
   let pairs := ∑ j ∈ Finset.Icc 1 L, C ^ (j - 1)
   let W := 1 + K ^ 2 * pairs
   let B := C₁ + K * paths
   let F := C₁ + K
-  let e₀ := κ ^ 3 * ((k : ℝ) ^ 2 + k)
-  have hτ₀ : 0 < τ₀ := Real.exp_pos _
-  have hK : 0 < K := div_pos (by linarith only [hκ]) hτ₀
+  have hq : 0 < q := Real.exp_pos _
+  have hκ0 : 0 < κ := by linarith only [hκ]
+  have hK : 0 < K := div_pos hκ0 hq
   have hC : 0 ≤ C := by unfold C; positivity
   have hPath : 0 ≤ paths := Finset.sum_nonneg fun _ _ => by positivity
   have hPairs : 0 ≤ pairs := Finset.sum_nonneg fun _ _ => by positivity
   have hF : 0 ≤ F := by unfold F; positivity
-  have he₀ : 0 ≤ e₀ := by unfold e₀; positivity
   obtain ⟨r, hr⟩ := exists_nat_gt (6 * K * paths / δ)
   have hr' : 0 < r := Nat.cast_pos.mp ((by positivity : 0 ≤ 6 * K * paths / δ).trans_lt hr)
   have hR : K * (paths / r) ≤ δ / 6 := by
@@ -722,32 +737,23 @@ theorem rounding_round (C₁ κ δ η : ℝ) (hC₁ : 1 ≤ C₁) (hκ : 1 ≤ �
     nlinarith only [hh]
   obtain ⟨N₁, hTests⟩ := simultaneous_round_tests.{uV, uM, 0, 0} (I := Option (Fin k)) L
     C₁ κ W B F (δ / 3) (by linarith only [hC₁]) (by linarith only [hκ]) hF (by positivity)
-  let N₂ := max (2 * κ + K + 1) (3 * C₁ * e₀ / δ)
-  let N₃ := 6 * K * 4 ^ r * (r : ℝ) ^ 2 * e₀ / δ
-  refine ⟨max N₁ (max N₂ N₃), ?_⟩
-  intro N hN V _ _ X _ M _ _ m R Y p hDeg hNum hp₀ hp hAct hMean τ
+  let e := min (δ / (3 * C₁)) (δ / (6 * K * 4 ^ r))
+  have he : 0 < e := lt_min (by positivity) (by positivity)
+  obtain ⟨ξ, hξ, N₂, hSmall⟩ := survival_tolerance k r κ e hκ0 he
+  refine ⟨ξ, hξ, max N₁ (max N₂ K), ?_⟩
+  intro N hN V _ _ X _ M _ _ m R Y p hDeg hNum hp₀ hp hb hAct hMean τ
   have hN₁ : N₁ ≤ N := (le_max_left _ _).trans hN
   have hN₂ : N₂ ≤ N := (le_max_left _ _).trans ((le_max_right _ _).trans hN)
-  have hN₃ : N₃ ≤ N := (le_max_right _ _).trans ((le_max_right _ _).trans hN)
-  have hBase : 2 * κ + K + 1 ≤ N := (le_max_left _ _).trans hN₂
-  have hN0 : 0 < N := by linarith only [hBase, hK, hκ]
-  have hκ0 : 0 < κ := by linarith only [hκ]
-  have hP0 : 0 < p := (by positivity : 0 < 1 / (κ * N)).trans_le hp₀
-  have hP : p < 1 := by
-    have h := hp.trans ((div_le_iff₀ hN0).mpr (show κ ≤ (1 / 2 : ℝ) * N by
-      linarith only [hBase, hK]))
-    linarith only [h]
-  have hτ : 0 < τ := pow_pos (sub_pos.mpr hP) _
-  have hτB := survival_floor κ N p (k * m) hκ0.le hN0
-    (by linarith only [hBase, hK]) hP0.le hp hNum
-  have hτ' : τ ≤ 1 := hτB.2
+  have hBase : K ≤ N := (le_max_right _ _).trans ((le_max_right _ _).trans hN)
+  have hN0 : 0 < N := hK.trans_le hBase
+  have hτ : 0 < τ := hq
+  have hτ' : τ ≤ 1 := Real.exp_le_one_iff.mpr (neg_nonpos.mpr hh.le)
   have hAccelBound (i : Fin k) (v : V) : (1 / τ) * (R i).activation v ≤ K / N := by
-    have hInv : 1 / τ ≤ 1 / τ₀ := one_div_le_one_div_of_le hτ₀ hτB.1
-    exact (mul_le_mul hInv (hAct i v) ((R i).activation_nonneg v) (by positivity)).trans_eq (by
-      unfold K
-      ring)
+    refine (mul_le_mul_of_nonneg_left (hAct i v) (by positivity : 0 ≤ 1 / τ)).trans_eq ?_
+    change 1 / q * (κ / N) = (κ / q) / N
+    ring
   have hAccel (i : Fin k) (v : V) : (1 / τ) * (R i).activation v ≤ 1 :=
-    (hAccelBound i v).trans ((div_le_one hN0).mpr (by linarith only [hBase, hκ]))
+    (hAccelBound i v).trans ((div_le_one hN0).mpr hBase)
   let A (i : Fin k) := (R i).accelerate (1 / τ) (by positivity) (hAccel i)
   let J := Fin m × Fin k
   let rules (c : J) := R c.2
@@ -870,36 +876,27 @@ theorem rounding_round (C₁ κ δ η : ℝ) (hC₁ : 1 ≤ C₁) (hκ : 1 ≤ �
     choose colour hColour using hAvail
     exact ⟨colour, fun v w h he => (rules (colour v)).independent_output Y (a (colour v))
       (hColour v) (he.symm ▸ hColour w) h⟩
-  let e := (m : ℝ) * ((k : ℝ) ^ 2 + k) * (κ / N) ^ 2
   have hm : (m : ℝ) ≤ κ * N := by
     have h' : (m : ℝ) ≤ (k : ℝ) * m :=
       le_mul_of_one_le_left (Nat.cast_nonneg _) (by exact_mod_cast hk)
     exact h'.trans (by exact_mod_cast hNum)
-  have he : e ≤ e₀ / N := by
-    unfold e
-    refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hm (by positivity))
-      (sq_nonneg _)).trans_eq ?_
-    unfold e₀
-    field_simp
   have hDegError : C₁ * e ≤ δ / 3 := by
-    refine (mul_le_mul_of_nonneg_left he (by linarith only [hC₁])).trans ?_
-    have hh := (le_max_right (2 * κ + K + 1) (3 * C₁ * e₀ / δ)).trans hN₂
-    have hh' := (div_le_iff₀ hδ).mp hh
-    rw [← mul_div_assoc]
-    exact (div_le_iff₀ hN0).mpr (by nlinarith only [hh'])
+    have h' : e ≤ δ / (3 * C₁) := min_le_left _ _
+    linarith only [(le_div_iff₀ (by positivity)).mp h']
+  have hs (T : Finset V) (hT : T ⊆ Y) (ht : T.card ≤ r) :
+      |μ.chance (fun b => T ⊆ U b) - τ ^ T.card| ≤ e :=
+    (survival_scheduled k m R Y T hT (κ / N) p (ξ / N) h (by positivity)
+      hp₀ hp hh hb (fun i v _ => hAct i v) hMean).trans (hSmall N hN₂ hN0 m _ hm ht)
   have hChance (v : V) (hv : v ∈ Y) : μ.chance (fun b => v ∈ U b) ≤ τ + e := by
-    have hs : ({v} : Finset V) ⊆ Y := Finset.singleton_subset_iff.mpr hv
-    have h := survival_balanced k m R Y {v} hs (κ / N) p (by positivity)
-      ⟨hP0.le, hP.le⟩ hp (fun i u _ => hAct i u) hMean
-    simp only [Finset.singleton_subset_iff, Finset.card_singleton, Nat.cast_one, one_mul, pow_one] at h
-    change |μ.chance (fun b => v ∈ U b) - τ| ≤ e at h
-    linarith only [(abs_le.mp h).2]
+    have hw := hs {v} (Finset.singleton_subset_iff.mpr hv) (by rw [Finset.card_singleton]; omega)
+    simp only [Finset.singleton_subset_iff, Finset.card_singleton, pow_one] at hw
+    linarith only [(abs_le.mp hw).2]
   have hDegrees (v : V) (hv : v ∈ S) : ((X.neighborFinset v ∩ S).card : ℝ) ≤
       τ * (X.neighborFinset v ∩ Y).card + δ * N := by
     have h := degreeTest_mean_le X μ U Y (fun _ => Finset.sdiff_subset) N τ e hN0 v hChance
     have hn : ((X.neighborFinset v ∩ Y).card : ℝ) / N ≤ C₁ := (div_le_iff₀ hN0).mpr
       ((Nat.cast_le.mpr ((Finset.card_le_card Finset.inter_subset_left).trans (X.degree_le_maxDegree v))).trans hDeg)
-    have hne := mul_le_mul_of_nonneg_right hn (show 0 ≤ e by unfold e; positivity)
+    have hne := mul_le_mul_of_nonneg_right hn he.le
     have hTest := (abs_le.mp (ha v (hS hv) none)).2
     change degreeTest X N v S - μ.mean (fun b => degreeTest X N v (U b)) ≤ δ / 3 at hTest
     have hf : degreeTest X N v S ≤ τ * ((X.neighborFinset v ∩ Y).card : ℝ) / N + δ := by
@@ -909,23 +906,13 @@ theorem rounding_round (C₁ κ δ η : ℝ) (hC₁ : 1 ≤ C₁) (hκ : 1 ≤ �
     have hConverted := (div_le_iff₀ hN0).mp hf
     field_simp at hConverted
     nlinarith only [hConverted]
-  have hTestError : K * (4 ^ r * ((m : ℝ) * ((k : ℝ) ^ 2 + k) * ((r : ℝ) * (κ / N)) ^ 2)) ≤ δ / 6 := by
-    have he' : (m : ℝ) * ((k : ℝ) ^ 2 + k) * ((r : ℝ) * (κ / N)) ^ 2 = (r : ℝ) ^ 2 * e := by
-      unfold e
-      ring
-    rw [he']
-    have h' := mul_le_mul_of_nonneg_left he (by positivity : 0 ≤ K * 4 ^ r * (r : ℝ) ^ 2)
-    have hh := (div_le_iff₀ hδ).mp hN₃
-    refine (show _ ≤ K * 4 ^ r * (r : ℝ) ^ 2 * (e₀ / N) by
-      simpa only [mul_assoc] using h').trans ?_
-    rw [← mul_div_assoc]
-    apply (div_le_iff₀ hN0).mpr
-    nlinarith only [hh]
+  have hTestError : K * (4 ^ r * e) ≤ δ / 6 := by
+    have h' : e ≤ δ / (6 * K * 4 ^ r) := min_le_right _ _
+    linarith only [(le_div_iff₀ (by positivity)).mp h']
   have hMarg (i : Fin k) (v : V) (hv : v ∈ S) :
       |(A i).outputProbability S v - (R i).outputProbability Y v / τ| ≤ δ / N := by
-    have h := accelerated_test_mean k m R Y (hS hv) i (κ / N) p (by positivity)
-      ⟨hP0.le, hP⟩ hp (fun i v _ => hAct i v) hMean (K / N) C (by positivity) D hD' hDK r hr'
-      (hAccel i) (hAccelBound i)
+    have h := accelerated_test_mean k m R Y (hS hv) i τ e hτ hτ' he.le
+      (K / N) C (by positivity) D hD' hDK r hr' (hAccel i) (hAccelBound i) hs
     have h' := mul_le_mul_of_nonneg_left h hN0.le
     have he : N * (K / N) = K := by field_simp
     rw [← mul_assoc, he] at h'
@@ -945,27 +932,20 @@ theorem rounding_round (C₁ κ δ η : ℝ) (hC₁ : 1 ≤ C₁) (hκ : 1 ≤ �
     rw [(A i).rootTest_of_mem hS hv, ← mul_sub, abs_mul, abs_of_pos hN0] at hTri
     apply (le_div_iff₀ hN0).mpr
     linarith only [hTri, hδ]
-  have hδ' : δ / N ≤ η * p := by
-    refine (div_le_div_of_nonneg_right hδη hN0.le).trans ?_
-    have h := mul_le_mul_of_nonneg_left hp₀ hη.1.le
-    convert h using 1
-    field_simp
-  obtain ⟨θ, hθ₀, hθ₁, hNew⟩ := thin_after_round k hk R A hS p τ η (δ / N)
-    hP0.le hτ hτ' ⟨hη.1.le, hη.2.le⟩ hδ' hMean hMarg
-  exact ⟨S, hS, hCol, hDegrees, fun i => (A i).thin θ hθ₀ hθ₁, fun _ _ => rfl, hNew⟩
+  exact ⟨S, hS, hCol, hDegrees, A, fun _ _ => rfl, hMarg⟩
 
 end EN.Rounding
 end
 
 /- EN.Rounding.Palette -/
 section
-/-! Combining the disjoint palettes from successive rounds in Section 5.2. -/
+/-! Combining the disjoint palettes from successive rounds in Section 5. -/
 
 namespace EN.Rounding
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (X : SimpleGraph V) [DecidableRel X.Adj]
 
-/-- Section 5.2. A proper colouring of the vertices in a finite set using
+/-- Section 5. A proper colouring of the vertices in a finite set using
 a given number of colours. -/
 def ColourableOn (S : Finset V) (b : ℕ) : Prop :=
   ∃ c : ↥S → Fin b, ∀ v w, X.Adj v.val w.val → c v ≠ c w
@@ -1059,17 +1039,149 @@ universe uV uM
 variable {V : Type uV} [Fintype V] [DecidableEq V]
 variable (X : SimpleGraph V) [DecidableRel X.Adj]
 
-/-- Section 5.2. The surviving vertices, scale and samplers after a round. -/
-structure RoundState (k L : ℕ) where
-  scale : ℝ
-  vertices : Finset V
-  colours : ℕ
-  Mark : Type uM
-  [markFintype : Fintype Mark]
-  [markInhabited : Inhabited Mark]
-  rules : Fin k → LocalRule X Mark L
+/-- Replacing every rule by its acceleration multiplies the previous error
+by 1/q, in addition to the new comparison error. -/
+private theorem propagate_mean (k : ℕ) (x y : Fin k → ℝ) (p q N η δ : ℝ)
+    (hq : 0 < q) (hN : 0 < N)
+    (h₁ : |(∑ i, x i) - (k : ℝ) * p| ≤ k * ((η * q / 2) / N))
+    (h₂ : ∀ i, |y i - x i / q| ≤ δ / N) (hδ : δ ≤ η / 2) :
+    |(∑ i, y i) - (k : ℝ) * (p / q)| ≤ k * (η / N) := by
+  have h₃ : |(∑ i, y i) - (∑ i, x i) / q| ≤ k * (δ / N) := by
+    rw [Finset.sum_div, ← Finset.sum_sub_distrib]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    simpa [nsmul_eq_mul] using Finset.sum_le_sum (s := Finset.univ) (fun i _ => h₂ i)
+  have h₄ : |(∑ i, x i) / q - k * (p / q)| ≤ k * (η / 2 / N) := by
+    rw [← mul_div_assoc, ← sub_div, abs_div, abs_of_pos hq]
+    refine (div_le_div_of_nonneg_right h₁ hq.le).trans_eq ?_
+    field_simp
+  refine (abs_sub_le _ ((∑ i, x i) / q) _).trans ((add_le_add h₃ h₄).trans ?_)
+  rw [← mul_add, ← add_div]
+  exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (by linarith only [hδ]) hN.le)
+    (Nat.cast_nonneg _)
 
-attribute [instance] RoundState.markFintype RoundState.markInhabited
+set_option maxHeartbeats 1500000 in
+/-- At any fixed stage and any prescribed precision, the schedule in
+Proposition 5.1 works uniformly over the admissible graphs and local rules.
+Only activations are rescaled. The colour budget sums the geometric series. -/
+theorem scheduled_rounds (C₁ K A ε γ δ : ℝ) (hC₁ : 1 ≤ C₁)
+    (hK : 0 < K) (hA : 0 ≤ A) (hε : 0 < ε) (hγ : 0 < γ) (hδ : 0 < δ)
+    (k L : ℕ) (hk : 0 < k) (hL : 1 ≤ L)
+    (hRate : γ / (1 - Real.exp (-(γ / K))) ≤ K + ε / 3)
+    (j : ℕ) (η : ℝ) (hη : 0 < η) :
+    let q := Real.exp (-(γ / K))
+    ∃ N₀ : ℝ, ∀ N : ℝ, N₀ ≤ N →
+      ∀ (V : Type uV) [Fintype V] [DecidableEq V] (X : SimpleGraph V) [DecidableRel X.Adj]
+        (M : Type uM) [Fintype M] [Inhabited M],
+      ∀ R : Fin k → LocalRule X M L,
+      (X.maxDegree : ℝ) ≤ C₁ * N →
+      (∀ i v, (R i).activation v ≤ A / N) →
+      (∀ v, (∑ i, (R i).outputProbability Finset.univ v) = (k : ℝ) / (K * N)) →
+      ∃ (Y : Finset V) (c : ℕ) (R' : Fin k → LocalRule X M L),
+        ColourableOn X (Finset.univ \ Y) c ∧
+        (c : ℝ) ≤ (K + ε / 3) * (N - q ^ j * N) + j * k ∧
+        (∀ v ∈ Y, ((X.neighborFinset v ∩ Y).card : ℝ) ≤
+          C₁ * (q ^ j * N) + (j : ℝ) * δ * N) ∧
+        (∀ i v, (R' i).activation v ≤ A / (q ^ j * N)) ∧
+        (∀ v ∈ Y, |(∑ i, (R' i).outputProbability Y v) -
+          (k : ℝ) * (1 / (K * (q ^ j * N)))| ≤ k * (η / N)) := by
+  classical
+  intro q
+  have hh : 0 < γ / K := by positivity
+  have hq : 0 < q := Real.exp_pos _
+  have hq' : q < 1 := Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr hh)
+  induction j generalizing η with
+  | zero =>
+    refine ⟨1, ?_⟩
+    intro N hN V _ _ X _ M _ _ R hmax hAct hMean
+    have hn : 0 < N := zero_lt_one.trans_le hN
+    refine ⟨Finset.univ, 0, R, ?_, by simp, ?_, by simpa using hAct, ?_⟩
+    · simpa using colourable_empty X 0
+    · intro v _
+      simpa using (Nat.cast_le.mpr (X.degree_le_maxDegree v)).trans hmax
+    · intro v _
+      rw [hMean, pow_zero, one_mul, ← mul_div_assoc, mul_one, sub_self, abs_zero]
+      positivity
+  | succ j ih =>
+    let κ := 1 + 1 / (K * q ^ j) + A / q ^ j + γ + k
+    have hk₀ : (0 : ℝ) ≤ k := Nat.cast_nonneg _
+    have hA' : 0 ≤ A / q ^ j := by positivity
+    have hp' : 0 < 1 / (K * q ^ j) := by positivity
+    have hκ : 1 ≤ κ := by unfold κ; linarith only [hA', hp', hγ, hk₀]
+    have hκA : A / q ^ j ≤ κ := by unfold κ; linarith only [hp', hγ, hk₀]
+    have hκp : 1 / (K * q ^ j) ≤ κ := by unfold κ; linarith only [hA', hγ, hk₀]
+    have hκG : γ + k ≤ κ := by unfold κ; linarith only [hp', hA']
+    let ρ := min δ (η / 2)
+    have hρ : 0 < ρ := lt_min hδ (by positivity)
+    obtain ⟨ξ, hξ, N₁, hRound⟩ := rounding_round.{uV, uM} C₁ κ ρ (γ / K)
+      hC₁ hκ hρ hh k L hk hL
+    obtain ⟨N₂, hPrev⟩ := ih (min ξ (η * q / 2)) (lt_min hξ (by positivity))
+    refine ⟨max 1 (max N₁ N₂), ?_⟩
+    intro N hN V _ _ X _ M _ _ R hmax hAct hMean
+    have hN1 : 1 ≤ N := (le_max_left _ _).trans hN
+    have hN0 : 0 < N := zero_lt_one.trans_le hN1
+    have hN₁ : N₁ ≤ N := (le_max_left _ _).trans ((le_max_right _ _).trans hN)
+    have hN₂ : N₂ ≤ N := (le_max_right _ _).trans ((le_max_right _ _).trans hN)
+    obtain ⟨Y, c, A₀, hc, hSp, hDeg, hActS, hEqS⟩ := hPrev N hN₂ V X M R hmax hAct hMean
+    let n := q ^ j * N
+    have hn : 0 < n := by unfold n; positivity
+    have hHi : n ≤ N := mul_le_of_le_one_left hN0.le (pow_le_one₀ hq.le hq'.le)
+    let m := ⌈γ * n / (k : ℝ)⌉₊
+    let p := 1 / (K * n)
+    have hStep := round_size_bounds k hk γ n hγ.le hn.le
+    have hP : 0 < p := by unfold p; positivity
+    have hHighP : p ≤ κ / N := by
+      rw [show p = (1 / (K * q ^ j)) / N by unfold p n; field_simp]
+      exact div_le_div_of_nonneg_right hκp hN0.le
+    have hNum : ((k * m : ℕ) : ℝ) ≤ κ * N := by
+      have h' := hStep.2.trans (add_le_add_left (mul_le_mul_of_nonneg_left hHi hγ.le) _)
+      have h₁ : (k : ℝ) ≤ (k : ℝ) * N := le_mul_of_one_le_right hk₀ hN1
+      nlinarith only [h', h₁, mul_le_mul_of_nonneg_right hκG hN0.le]
+    have hAct' (i : Fin k) (v : V) : (A₀ i).activation v ≤ κ / N := by
+      refine (hActS i v).trans ?_
+      rw [show A / (q ^ j * N) = (A / q ^ j) / N by field_simp]
+      exact div_le_div_of_nonneg_right hκA hN0.le
+    have hb : γ / K ≤ ((k * m : ℕ) : ℝ) * p ∧
+        ((k * m : ℕ) : ℝ) * p ≤ γ / K + k * (κ / N) := by
+      have he : γ * n * p = γ / K := by unfold p; field_simp
+      have hi := mul_le_mul_of_nonneg_right hStep.2 hP.le
+      rw [add_mul, he] at hi
+      exact ⟨he ▸ mul_le_mul_of_nonneg_right hStep.1 hP.le,
+        hi.trans (add_le_add_right (mul_le_mul_of_nonneg_left hHighP hk₀) _)⟩
+    have hm (v : V) (hv : v ∈ Y) (x : ℝ) (hx : min ξ (η * q / 2) ≤ x) :
+        |(∑ i, (A₀ i).outputProbability Y v) - (k : ℝ) * p| ≤ k * (x / N) :=
+      (hEqS v hv).trans (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hx hN0.le) hk₀)
+    obtain ⟨U, hU, ⟨col, hCol⟩, hResid, R', hActR, hMargR⟩ :=
+      hRound N hN₁ V X M m A₀ Y p hmax hNum hP.le hHighP hb hAct'
+        (fun v hv => hm v hv _ (min_le_left _ _))
+    have hcNew : ColourableOn X (Y \ U) (k * m) := by
+      let e : Fin m × Fin k ≃ Fin (k * m) := finProdFinEquiv.trans (finCongr (Nat.mul_comm m k))
+      exact ⟨e ∘ col, fun v w h he => hCol v w h (e.injective he)⟩
+    have he : q ^ (j + 1) * N = q * n := by unfold n; rw [pow_succ]; ring
+    rw [he]
+    refine ⟨U, c + k * m, R', colourableOn_extend_round X hU hc hcNew, ?_, ?_, ?_, ?_⟩
+    · have hγ' : γ ≤ (K + ε / 3) * (1 - q) := (div_le_iff₀ (sub_pos.mpr hq')).mp hRate
+      have hs : (c : ℝ) ≤ (K + ε / 3) * (N - n) + j * k := hSp
+      have hu : ((k * m : ℕ) : ℝ) ≤ γ * n + k := hStep.2
+      push_cast at hu ⊢
+      linarith only [hu, hs, mul_le_mul_of_nonneg_right hγ' hn.le]
+    · intro v hv
+      have h₁ := mul_le_mul_of_nonneg_left (hDeg v (hU hv)) hq.le
+      have h₂ := mul_le_mul_of_nonneg_right hq'.le (by positivity : 0 ≤ (j : ℝ) * δ * N)
+      have h₃ : ρ * N ≤ δ * N := mul_le_mul_of_nonneg_right (min_le_left _ _) hN0.le
+      change q * ((X.neighborFinset v ∩ Y).card : ℝ) ≤ q * (C₁ * n + (j : ℝ) * δ * N) at h₁
+      have h₄ : ((X.neighborFinset v ∩ U).card : ℝ) ≤ q * (X.neighborFinset v ∩ Y).card + ρ * N :=
+        hResid v hv
+      push_cast
+      linarith only [h₄, h₁, h₂, h₃]
+    · intro i v
+      rw [hActR i v]
+      exact (mul_le_mul_of_nonneg_left (hActS i v) (by positivity : 0 ≤ 1 / q)).trans_eq (by
+        unfold n; field_simp)
+    · intro v hv
+      rw [show 1 / (K * (q * n)) = p / q by unfold p; field_simp]
+      exact propagate_mean k (fun i => (A₀ i).outputProbability Y v)
+        (fun i => (R' i).outputProbability U v) p q N η ρ hq hN0
+        (hm v (hU hv) _ (min_le_right _ _)) (fun i => hMargR i v hv) (min_le_right _ _)
 
 /-- Proposition 5.1 for finite marks. Uniform equal marginals on the
 initial graph yield an asymptotically optimal palette. -/
@@ -1084,178 +1196,37 @@ theorem rounding (C₁ K A ε : ℝ) (hC₁ : 1 ≤ C₁) (hK : 0 < K) (hA : 0 �
       (∀ v, (∑ i, (R i).outputProbability Finset.univ v) = (k : ℝ) / (K * N)) →
       ∃ b : ℕ, (b : ℝ) ≤ (K + ε) * N ∧ ColourableOn X Finset.univ b := by
   classical
-  obtain ⟨γ, J, η, hγ, hJ, hη₀, hη₁, hKJ, hEnd, hRate⟩ :=
-    choose_iteration_parameters K ε C₁ hK hε (by linarith only [hC₁])
-  let T := K + ε / 4
-  let lower := Real.exp (-4 * γ / K)
-  let upper := Real.exp (-(γ / T))
-  let s := lower ^ J
-  let κ := 1 + T + 1 / (K * s) + A / s + γ + k
-  let δ := min (η / κ) (ε / (8 * ((J : ℝ) + 1)))
-  have hT : 0 < T := by unfold T; positivity
-  have hLower : 0 < lower := Real.exp_pos _
-  have hLower' : lower ≤ 1 := Real.exp_le_one_iff.mpr (by
-    rw [neg_mul, neg_div]; exact neg_nonpos.mpr (by positivity))
-  have hUpper : 0 < upper := Real.exp_pos _
-  have hUpper' : upper ≤ 1 := Real.exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))
-  have hs : 0 < s := pow_pos hLower J
-  have hKs : 0 ≤ 1 / (K * s) := by positivity
-  have hAs : 0 ≤ A / s := by positivity
-  have hk₀ : (0 : ℝ) ≤ k := Nat.cast_nonneg _
-  have hκ : 1 ≤ κ := by unfold κ; linarith only [hT, hKs, hAs, hγ, hk₀]
-  have hκT : T ≤ κ := by unfold κ; linarith only [hKs, hAs, hγ, hk₀]
-  have hκp : 1 / (K * s) ≤ κ := by unfold κ; linarith only [hT, hAs, hγ, hk₀]
-  have hκA : A / s ≤ κ := by unfold κ; linarith only [hT, hKs, hγ, hk₀]
-  have hκG : γ + k ≤ κ := by unfold κ; linarith only [hT, hKs, hAs]
-  have hκ₀ : 0 < κ := zero_lt_one.trans_le hκ
-  have hδ : 0 < δ := lt_min (by positivity) (by positivity)
-  have hδb : δ ≤ η / κ := min_le_left _ _
+  obtain ⟨γ, J, hγ, hEnd, hRate⟩ := choose_iteration_parameters K ε C₁ hK hε
+    (by linarith only [hC₁])
+  let q := Real.exp (-(γ / K))
+  let δ := ε / (8 * ((J : ℝ) + 1))
+  have hq : 0 < q := Real.exp_pos _
+  have hδ : 0 < δ := by unfold δ; positivity
   have hδe : (J : ℝ) * δ ≤ ε / 8 := by
-    have h := (le_div_iff₀ (by positivity : 0 < 8 * ((J : ℝ) + 1))).mp
-      (min_le_right (η / κ) (ε / (8 * ((J : ℝ) + 1))))
+    have h : δ * (8 * ((J : ℝ) + 1)) = ε := div_mul_cancel₀ _ (by positivity)
     linarith only [h, hδ]
-  obtain ⟨N₁, hRound⟩ := rounding_round.{uV, uM} C₁ κ δ η hC₁ hκ hδ ⟨hη₀, hη₁⟩ hδb k L hk hL
-  let bound := max (2 / (K * s)) ((k : ℝ) / (γ * s))
+  obtain ⟨N₁, hRounds⟩ := scheduled_rounds.{uV,uM} C₁ K A ε γ δ hC₁ hK hA hε hγ hδ
+    k L hk hL hRate J 1 zero_lt_one
   let budget := max (6 * (J : ℝ) * k / ε) (4 / ε)
-  refine ⟨max N₁ (max 1 (max bound budget)), ?_⟩
+  refine ⟨max N₁ (max 1 budget), ?_⟩
   intro N hN V _ _ X _ M _ _ R hmax hAct hMean
   have hN₁ : N₁ ≤ N := (le_max_left _ _).trans hN
-  have hRest : max 1 (max bound budget) ≤ N := (le_max_right _ _).trans hN
-  have hN1 : 1 ≤ N := (le_max_left _ _).trans hRest
-  have hN0 : 0 < N := zero_lt_one.trans_le hN1
-  have hBounds : max bound budget ≤ N := (le_max_right _ _).trans hRest
-  have hBound : bound ≤ N := (le_max_left _ _).trans hBounds
-  have hBudget : budget ≤ N := (le_max_right _ _).trans hBounds
-  have hPBound : 2 / (K * s) ≤ N := (le_max_left _ _).trans hBound
-  have hKBound : (k : ℝ) / (γ * s) ≤ N := (le_max_right _ _).trans hBound
+  have hRest : max 1 budget ≤ N := (le_max_right _ _).trans hN
+  have hN0 : 0 < N := zero_lt_one.trans_le ((le_max_left _ _).trans hRest)
+  have hBudget : budget ≤ N := (le_max_right _ _).trans hRest
   have hSpend : (J : ℝ) * k ≤ ε / 6 * N := by
     have h := (div_le_iff₀ hε).mp ((le_max_left _ _).trans hBudget)
     linarith only [h]
   have hFinish : 1 ≤ ε / 4 * N := by
     have h := (div_le_iff₀ hε).mp ((le_max_right _ _).trans hBudget)
     linarith only [h]
-  let K' (j : ℕ) := K / (1 - η) ^ j
-  have hKeepPos : 0 < 1 - η := sub_pos.mpr hη₁
-  have hKeepLe : 1 - η ≤ 1 := sub_le_self _ hη₀.le
-  have hKlo (j : ℕ) : K ≤ K' j := by
-    apply (le_div_iff₀ (pow_pos hKeepPos _)).mpr
-    exact mul_le_of_le_one_right hK.le (pow_le_one₀ hKeepPos.le hKeepLe)
-  have hKhi (j : ℕ) (hj : j ≤ J) : K' j ≤ T :=
-    (div_le_div_of_nonneg_left hK.le (pow_pos hKeepPos _) (pow_le_pow_of_le_one hKeepPos.le hKeepLe hj)).trans hKJ
-  have hMarginal (j : ℕ) (n τ : ℝ) (hn : 0 < n) (hτ : 0 < τ) :
-      (1 - η) * (1 / (K' j * n)) / τ = 1 / (K' (j + 1) * (τ * n)) := by
-    unfold K'
-    rw [pow_succ]
-    field_simp
-  have hState (j : ℕ) (hj : j ≤ J) :
-      ∃ S : RoundState.{uV, uM} X k L,
-        lower ^ j * N ≤ S.scale ∧ S.scale ≤ upper ^ j * N ∧
-        ColourableOn X (Finset.univ \ S.vertices) S.colours ∧
-        (S.colours : ℝ) ≤ (K + ε / 3) * (N - S.scale) + j * k ∧
-        (∀ v ∈ S.vertices, ((X.neighborFinset v ∩ S.vertices).card : ℝ) ≤
-          C₁ * S.scale + (j : ℝ) * δ * N) ∧
-        (∀ i v, (S.rules i).activation v ≤ A / S.scale) ∧
-        (∀ v ∈ S.vertices, (∑ i, (S.rules i).outputProbability S.vertices v) =
-          (k : ℝ) * (1 / (K' j * S.scale))) := by
-    induction j with
-    | zero =>
-      let S : RoundState.{uV, uM} X k L :=
-        {scale := N, vertices := Finset.univ, colours := 0, Mark := M, rules := R}
-      refine ⟨S, by simp [S], by simp [S], ?_, by simp [S], ?_, hAct, ?_⟩
-      · simpa [S] using colourable_empty X 0
-      · intro v _
-        simpa [S] using (Nat.cast_le.mpr (X.degree_le_maxDegree v)).trans hmax
-      · intro v _
-        simpa [S, K', div_eq_mul_inv] using hMean v
-    | succ j ih =>
-      have hj' : j ≤ J := by omega
-      obtain ⟨S, hLo, hHi, hc, hSp, hDeg, hActS, hEqS⟩ := ih hj'
-      have hScale : s * N ≤ S.scale :=
-        (mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hLower.le hLower' hj') hN0.le).trans hLo
-      have hScale' : S.scale ≤ N :=
-        hHi.trans (mul_le_of_le_one_left hN0.le (pow_le_one₀ hUpper.le hUpper'))
-      have hn : 0 < S.scale := (mul_pos hs hN0).trans_le hScale
-      let m := ⌈γ * S.scale / (k : ℝ)⌉₊
-      let p := 1 / (K' j * S.scale)
-      let τ := (1 - p) ^ (k * m)
-      have hStep := round_size_bounds k hk γ S.scale hγ.le hn.le
-      have hPosK : 0 < K' j := hK.trans_le (hKlo j)
-      have hP : 0 < p := by unfold p; positivity
-      have hLowP : 1 / (κ * N) ≤ p := by
-        exact one_div_le_one_div_of_le (mul_pos hPosK hn)
-          (mul_le_mul ((hKhi j hj').trans hκT) hScale' hn.le hκ₀.le)
-      have hBoundp : p ≤ (1 / (K * s)) / N := by
-        have h := one_div_le_one_div_of_le (mul_pos hK (mul_pos hs hN0))
-          (mul_le_mul (hKlo j) hScale (mul_nonneg hs.le hN0.le) hPosK.le)
-        exact h.trans_eq (by field_simp)
-      have hHighP : p ≤ κ / N := hBoundp.trans (div_le_div_of_nonneg_right hκp hN0.le)
-      have hP₂ : p ≤ 1 / 2 := by
-        refine hBoundp.trans ((div_le_iff₀ hN0).mpr ?_)
-        simp only [div_eq_mul_inv, one_mul] at hPBound ⊢
-        linarith only [hPBound]
-      have hKP : (k : ℝ) * p ≤ γ / K := by
-        refine (mul_le_mul_of_nonneg_left hBoundp (Nat.cast_nonneg _)).trans ?_
-        have h := (div_le_iff₀ (mul_pos hγ hs)).mp hKBound
-        apply (le_div_iff₀ hK).mpr
-        field_simp
-        nlinarith only [h]
-      have hNum : ((k * m : ℕ) : ℝ) ≤ κ * N := by
-        have h' := hStep.2.trans (add_le_add_left (mul_le_mul_of_nonneg_left hScale' hγ.le) _)
-        have h₁ : (k : ℝ) ≤ (k : ℝ) * N := le_mul_of_one_le_right (Nat.cast_nonneg _) hN1
-        nlinarith only [h', h₁, mul_le_mul_of_nonneg_right hκG hN0.le]
-      have hAct' (i : Fin k) (v : V) : (S.rules i).activation v ≤ κ / N := by
-        refine (hActS i v).trans ((div_le_div_of_nonneg_left hA (mul_pos hs hN0) hScale).trans ?_)
-        rw [show A / (s * N) = (A / s) / N by field_simp]
-        exact div_le_div_of_nonneg_right hκA hN0.le
-      have hτ := iterated_survival_bounds k (k * m) K T (K' j) γ S.scale p
-        hK (hKlo j) (hKhi j hj') hγ hn rfl hP₂ hKP hStep
-      obtain ⟨U, hU, ⟨col, hCol⟩, hResid, R', hActR, hMargR⟩ :=
-        hRound N hN₁ V X S.Mark m S.rules S.vertices p hmax hNum hLowP hHighP hAct' hEqS
-      let S' : RoundState.{uV, uM} X k L :=
-        {scale := τ * S.scale, vertices := U, colours := S.colours + k * m,
-          Mark := S.Mark × Bool, rules := R'}
-      have hτ0 : 0 < τ := hLower.trans_le hτ.1
-      have hτ1 : τ ≤ 1 := hτ.2.trans hUpper'
-      have hcNew : ColourableOn X (S.vertices \ U) (k * m) := by
-        let e : Fin m × Fin k ≃ Fin (k * m) :=
-          finProdFinEquiv.trans (finCongr (Nat.mul_comm m k))
-        exact ⟨e ∘ col, fun v w h he => hCol v w h (e.injective he)⟩
-      refine ⟨S', ?_, ?_, colourableOn_extend_round X hU hc hcNew, ?_, ?_, ?_, ?_⟩
-      · change lower ^ (j + 1) * N ≤ τ * S.scale
-        rw [pow_succ, mul_right_comm]
-        nlinarith only [mul_le_mul hτ.1 hLo (mul_nonneg (pow_nonneg hLower.le _) hN0.le) hτ0.le]
-      · change τ * S.scale ≤ upper ^ (j + 1) * N
-        rw [pow_succ, mul_right_comm]
-        nlinarith only [mul_le_mul hτ.2 hHi hn.le hUpper.le]
-      · have hb := round_colour_charge (k * m) k K ε γ τ S.scale hK hε hγ hn.le hτ.2 hRate hStep.2
-        change ((S.colours + k * m : ℕ) : ℝ) ≤ (K + ε / 3) * (N - τ * S.scale) + ((j + 1 : ℕ) : ℝ) * k
-        push_cast
-        push_cast at hb
-        linarith only [hSp, hb]
-      · intro v hv
-        change ((X.neighborFinset v ∩ U).card : ℝ) ≤ C₁ * (τ * S.scale) + ((j + 1 : ℕ) : ℝ) * δ * N
-        have h₁ := mul_le_mul_of_nonneg_left (hDeg v (hU hv)) hτ0.le
-        have h₂ := mul_le_mul_of_nonneg_right hτ1 (by positivity : 0 ≤ (j : ℝ) * δ * N)
-        push_cast
-        nlinarith only [hResid v hv, h₁, h₂]
-      · intro i v
-        change (R' i).activation v ≤ A / (τ * S.scale)
-        rw [hActR i v]
-        change (1 / τ) * (S.rules i).activation v ≤ A / (τ * S.scale)
-        exact (mul_le_mul_of_nonneg_left (hActS i v) (by positivity)).trans_eq (by
-          field_simp)
-      · intro v hv
-        change (∑ i, (R' i).outputProbability U v) = (k : ℝ) * (1 / (K' (j + 1) * (τ * S.scale)))
-        rw [hMargR v hv, hMarginal j S.scale τ hn hτ0]
-  obtain ⟨S, hLo, hHi, hc, hSp, hDeg, _, _⟩ := hState J le_rfl
-  have hNend : S.scale ≤ ε / (8 * (C₁ + 1)) * N := by
-    have hh : upper ^ J ≤ ε / (8 * (C₁ + 1)) := by
-      rw [← Real.exp_nat_mul]
-      exact (by
-        rw [show (J : ℝ) * -(γ / T) = -((J : ℝ) * γ / T) by ring]
-        exact hEnd)
-    exact hHi.trans (mul_le_mul_of_nonneg_right hh hN0.le)
-  have hRem : C₁ * S.scale + (J : ℝ) * δ * N ≤ ε / 4 * N := by
+  obtain ⟨Y, c, _, hc, hSp, hDeg, _, _⟩ := hRounds N hN₁ V X M R hmax hAct hMean
+  have hNend : q ^ J * N ≤ ε / (8 * (C₁ + 1)) * N := by
+    refine mul_le_mul_of_nonneg_right ?_ hN0.le
+    unfold q
+    rw [← Real.exp_nat_mul, show (J : ℝ) * -(γ / K) = -((J : ℝ) * γ / K) by ring]
+    exact hEnd
+  have hRem : C₁ * (q ^ J * N) + (J : ℝ) * δ * N ≤ ε / 4 * N := by
     have h := mul_le_mul_of_nonneg_left hNend (show 0 ≤ C₁ by linarith only [hC₁])
     have hFrac : C₁ * (ε / (8 * (C₁ + 1))) ≤ ε / 8 := by
       rw [← mul_div_assoc]
@@ -1265,23 +1236,24 @@ theorem rounding (C₁ K A ε : ℝ) (hC₁ : 1 ≤ C₁) (hK : 0 < K) (hA : 0 �
     have hD := mul_le_mul_of_nonneg_right hδe hN0.le
     nlinarith only [h, h', hD]
   let b := ⌊ε / 4 * N⌋₊ + 1
-  have hb : ColourableOn X S.vertices b := by
+  have hb : ColourableOn X Y b := by
     apply colourableOn_of_residual_degree X (by dsimp [b]; omega)
     intro v hv
     exact_mod_cast ((hDeg v hv).trans hRem).trans_lt (Nat.lt_floor_add_one (ε / 4 * N))
-  have hDis : Disjoint (Finset.univ \ S.vertices) S.vertices :=
+  have hDis : Disjoint (Finset.univ \ Y) Y :=
     Finset.disjoint_left.mpr fun _ h₁ h₂ => (Finset.mem_sdiff.mp h₁).2 h₂
-  have hCover : (Finset.univ \ S.vertices) ∪ S.vertices = Finset.univ := by ext v; simp
+  have hCover : (Finset.univ \ Y) ∪ Y = Finset.univ := by ext v; simp
   have hFinishCol := colourableOn_union_disjoint X hDis hc hb
   rw [hCover] at hFinishCol
-  refine ⟨S.colours + b, ?_, hFinishCol⟩
+  refine ⟨c + b, ?_, hFinishCol⟩
   have hb' : (b : ℝ) ≤ ε / 4 * N + 1 := by
     unfold b
     push_cast
     exact add_le_add_left (Nat.floor_le (by positivity : 0 ≤ ε / 4 * N)) _
-  have hPositive : 0 ≤ S.scale := (by positivity : 0 ≤ lower ^ J * N).trans hLo
+  have hPositive : 0 ≤ q ^ J * N := by positivity
+  change (c : ℝ) ≤ (K + ε / 3) * (N - q ^ J * N) + J * k at hSp
   push_cast
-  nlinarith only [hSp, hb', hFinish, hSpend, mul_nonneg (show 0 ≤ K + ε / 3 by positivity) hPositive]
+  linarith only [hSp, hb', hFinish, hSpend, mul_nonneg (show 0 ≤ K + ε / 3 by positivity) hPositive]
 
 end EN.Rounding
 end
