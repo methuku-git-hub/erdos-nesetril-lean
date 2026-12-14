@@ -353,6 +353,7 @@ globs = [
   "EN.FinalArgument",
   "EN.Main",
   "EN.Paper.Colour",
+  "EN.Paper.Fractional",
   "EN.Rounding.Iteration",
   "EN.Rounding.Reindex",
   "EN.Samplers.BinProcess",
