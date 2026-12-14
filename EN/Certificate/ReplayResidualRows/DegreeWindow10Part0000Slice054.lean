@@ -2,10 +2,8 @@ module
 meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import EN.Certificate.ReplayDataCore
-public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage051
-public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage052
-public import EN.Certificate.ReplayResidualRows.Merge09Part0001DataPage053
-public import EN.Certificate.ReplayResidualRows.Merge09Part0001DataPage054
+public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage048
+public import EN.Certificate.ReplayResidualRows.Merge09Part0001DataPage048
 
 @[expose] public section
 
