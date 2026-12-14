@@ -8,7 +8,7 @@ public import ENReplay.Coefficients.Merge01Part0466Slice015
 public import ENReplay.Coefficients.Merge01Part0466Slice030
 public import ENReplay.Coefficients.Merge00Part0937Slice015
 public import ENReplay.Coefficients.Merge01Part0476Slice010
-public import ENReplay.Coefficients.BlockSource327Rows072Count008
+public import ENReplay.Coefficients.BlockSource327Rows000Count008
 public import EN.Certificate.ReplayResidualRows.BlockSource328
 
 @[expose] public section

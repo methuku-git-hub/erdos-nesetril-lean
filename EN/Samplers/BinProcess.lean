@@ -10,11 +10,9 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Algebra.Order.Floor
 public import Mathlib.Data.Nat.Choose.Bounds
 public import Mathlib.Tactic.FieldSimp
-public import EN.Rounding.EventBounds
-public import Mathlib.Algebra.BigOperators.Intervals
-public import EN.Rounding.ColourRound
-public import Mathlib.Order.WithBot
 public import EN.Rounding.Reindex
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Order.WithBot
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Data.Fintype.Powerset

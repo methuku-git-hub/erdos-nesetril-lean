@@ -860,7 +860,7 @@ set_option maxHeartbeats 80000000
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge07Part0006DataPage000.rows
 
-theorem checked : mergeCollected replayPatternDescending 1024
+theorem checked : ReplayPlan000_325.merge 1024 119846208990821060515287012719268315574531798596153771515620054105155117203667308755138984881605024014080075919914262238439193179209611081661898287092982749585178595616576990184201479734164062746302055301390003845892100454894975254315942073693884824775567007123057532159964830625653144203223570886416149424810
     (EN.Certificate.ReplayResidualRows.Merge06Part0012.rows.take 512) (EN.Certificate.ReplayResidualRows.Merge06Part0013.rows.take 512) = rows := by
   checked_eq
 
@@ -899,10 +899,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge07Part0006Slice001.rightWindowLength1 (by decide)
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 964
+theorem checked : ReplayPlan000_325.merge 964 1663200257945599843046977260864032138389542717029547951252122702031009909890803388154131637910529750907785372193806001025868164253550660510408294247208394646629769810977134885245203616155039600664661550368542012746032161065650518405613458685372919546063753639219673334601738768127798584978090
     ((EN.Certificate.ReplayResidualRows.Merge06Part0012.rows.drop 512).take 484) ((EN.Certificate.ReplayResidualRows.Merge06Part0013.rows.drop 512).take 480) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -917,23 +917,23 @@ set_option maxHeartbeats 80000000
 
 
 noncomputable def source : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge06Part0012.source ++ EN.Certificate.ReplayResidualRows.Merge06Part0013.source
-noncomputable def schedule : List (ℕ × ℕ) := [(512, 512), (484, 480)]
+noncomputable def schedule : List (ℕ × ℕ × ℕ) := [(512, 512, 119846208990821060515287012719268315574531798596153771515620054105155117203667308755138984881605024014080075919914262238439193179209611081661898287092982749585178595616576990184201479734164062746302055301390003845892100454894975254315942073693884824775567007123057532159964830625653144203223570886416149424810), (484, 480, 1663200257945599843046977260864032138389542717029547951252122702031009909890803388154131637910529750907785372193806001025868164253550660510408294247208394646629769810977134885245203616155039600664661550368542012746032161065650518405613458685372919546063753639219673334601738768127798584978090)]
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge07Part0006Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge07Part0006Slice001.rows
 
-theorem rowsMatch : mergeCollectedSlices replayPatternDescending schedule EN.Certificate.ReplayResidualRows.Merge06Part0012.rows EN.Certificate.ReplayResidualRows.Merge06Part0013.rows = rows := by
+theorem rowsMatch : ReplayPlan000_325.slices schedule EN.Certificate.ReplayResidualRows.Merge06Part0012.rows EN.Certificate.ReplayResidualRows.Merge06Part0013.rows = rows := by
   have leftEnd : EN.Certificate.ReplayResidualRows.Merge06Part0012.rows.drop 996 = [] := List.drop_eq_nil_of_le (by decide +kernel)
   have rightEnd : EN.Certificate.ReplayResidualRows.Merge06Part0013.rows.drop 992 = [] := List.drop_eq_nil_of_le (by decide +kernel)
-  simp only [schedule, mergeCollectedSlices, List.drop_drop, List.drop_zero, List.take_zero, Nat.reduceAdd,
+  simp only [schedule, ReplayPlan000_325.slices, List.drop_drop, List.drop_zero, List.take_zero, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Merge07Part0006Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge07Part0006Slice001.checked, leftEnd, rightEnd, List.nil_append, List.append_nil, List.append_assoc, rows]
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge06Part0012.checked.append EN.Certificate.ReplayResidualRows.Merge06Part0013.checked).trans
-    (replayCoefficientsEq_mergeSlices _ _ EN.Certificate.ReplayResidualRows.Merge06Part0012.rows EN.Certificate.ReplayResidualRows.Merge06Part0013.rows rows rowsMatch)
+    (ReplayPlan000_325.sliceCoefficients _ EN.Certificate.ReplayResidualRows.Merge06Part0012.rows EN.Certificate.ReplayResidualRows.Merge06Part0013.rows rows rowsMatch)
 
 theorem keysMatch : ReplaySameKeys source rows :=
   (EN.Certificate.ReplayResidualRows.Merge06Part0012.keysMatch.append EN.Certificate.ReplayResidualRows.Merge06Part0013.keysMatch).trans
-    (replaySameKeys_mergeSlices _ _ EN.Certificate.ReplayResidualRows.Merge06Part0012.rows EN.Certificate.ReplayResidualRows.Merge06Part0013.rows rows rowsMatch)
+    (ReplayPlan000_325.sliceKeys _ EN.Certificate.ReplayResidualRows.Merge06Part0012.rows EN.Certificate.ReplayResidualRows.Merge06Part0013.rows rows rowsMatch)
 
 
 

@@ -3,12 +3,6 @@ public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataTable
 public import EN.Certificate.ReplayResidualRows.Merge09Part0001DataTable
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice086
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice087
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice088
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice089
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice090
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice091
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice092
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice093
 
 @[expose] public section
 

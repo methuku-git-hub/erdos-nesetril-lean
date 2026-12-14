@@ -1,9 +1,7 @@
 module
 
-public import EN.Rounding.ColourRound
 public import EN.Rounding.Reindex
-public import EN.Rounding.EventBounds
-public import EN.Extension.Pairing
+public import EN.Extension.PairCapacity
 public import Mathlib.Logic.Equiv.Fin.Basic
 
 @[expose] public section

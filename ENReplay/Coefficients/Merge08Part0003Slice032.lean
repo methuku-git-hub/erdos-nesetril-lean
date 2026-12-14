@@ -3,11 +3,9 @@ meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import EN.Certificate.ReplayDataCore
 public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage024
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage036
 public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage048
-public import EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024
+public import EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012
 public import EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036
-public import EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048
 
 @[expose] public section
 

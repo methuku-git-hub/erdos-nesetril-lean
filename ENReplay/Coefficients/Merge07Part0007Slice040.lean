@@ -2,12 +2,11 @@ module
 meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import EN.Certificate.ReplayDataCore
-public import EN.Certificate.ReplayResidualRows.Merge06Part0014DataPage012
-public import EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage036
+public import EN.Certificate.ReplayResidualRows.Merge06Part0014DataPage000
+public import EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage024
 public import EN.Certificate.ReplayResidualRows.Merge06Part0014DataPage024
 public import EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage048
-public import EN.Certificate.ReplayResidualRows.Merge06Part0014DataPage036
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage036
+public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage024
 public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage048
 
 @[expose] public section

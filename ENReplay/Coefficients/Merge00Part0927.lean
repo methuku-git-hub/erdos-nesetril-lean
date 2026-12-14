@@ -3,7 +3,6 @@ public import ENReplay.ReplayPlan000_325
 meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import ENReplay.Coefficients.BlockSource310Rows000Count008
-public import ENReplay.Coefficients.BlockSource310Rows080Count008
 public import ENReplay.Coefficients.BlockSource311Rows000Count008
 public import ENReplay.Coefficients.BlockSource314Rows000Count008
 public import EN.Certificate.ReplayResidualRows.BlockSource318

@@ -234,7 +234,7 @@ noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge0
 
 theorem rowsMatch : ReplayPlan000_325.slices schedule EN.Certificate.ReplayResidualRows.Merge01Part0350.rows EN.Certificate.ReplayResidualRows.Merge01Part0351.rows = rows := by
   have leftEnd : EN.Certificate.ReplayResidualRows.Merge01Part0350.rows.drop 278 = [] := List.drop_eq_nil_of_le (by decide +kernel)
-  have rightEnd : EN.Certificate.ReplayResidualRows.Merge01Part0351.rows.drop 3227 = [] := List.drop_eq_nil_of_le (by decide +kernel)
+  have rightEnd : EN.Certificate.ReplayResidualRows.Merge01Part0351.rows.drop 3227 = [] := List.drop_eq_nil_of_le (le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge01Part0351Slice000.prefixPageLength EN.Certificate.ReplayResidualRows.Merge01Part0351Slice001.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge01Part0351Slice002.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge01Part0351Slice003.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge01Part0351Slice004.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge01Part0351Slice005.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge01Part0351Slice006.prefixPageLength))
   simp only [schedule, ReplayPlan000_325.slices, List.drop_drop, List.drop_zero, List.take_zero, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Merge02Part0175Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge02Part0175Slice001.checked,

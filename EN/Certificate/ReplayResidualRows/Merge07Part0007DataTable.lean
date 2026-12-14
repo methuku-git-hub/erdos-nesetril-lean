@@ -1,12 +1,8 @@
 module
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage000
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage012
+public import EN.Certificate.ReplayResidualRows.Merge07Part0006DataPage000
 public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage024
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage036
 public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage048
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage060
 public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage072
-public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage084
 
 @[expose] public section
 

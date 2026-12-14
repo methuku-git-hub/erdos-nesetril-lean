@@ -1,12 +1,8 @@
 module
 public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage000
-public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage012
 public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage024
-public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage036
 public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage048
-public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage060
 public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage072
-public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage084
 
 @[expose] public section
 

@@ -1,15 +1,17 @@
 module
+
 meta import ENReplay.KernelRfl
 public import ENReplay.ReplayPlan000_325
 meta import ENReplay.ReplayLiteral
 public import ENReplay.Coefficients.Merge07Part0000
 public import ENReplay.Coefficients.Merge08Part0000Slice051
 public import EN.Certificate.ReplayMergePageWindow
-
 public import ENReplay.PrefixCheckMain
 
 @[expose] public section
 
+/- EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057 -/
+section
 section
 namespace EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057
 
@@ -21,87 +23,48 @@ noncomputable def rows : ReplayTerms := patternRows% "-545727 8388608 6 7101 11 
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem leftWindowLength0 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice000.prefixPageLength
-private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice001.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice001.prefixPageLength
-private theorem leftWindowLength2 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice002.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice002.prefixPageLength
-private theorem leftWindowLength3 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice003.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice003.prefixPageLength
-private theorem leftWindowLength4 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice004.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice004.prefixPageLength
-private theorem leftWindowLength5 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice005.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice005.prefixPageLength
-private theorem leftWindowLength6 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice006.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice006.prefixPageLength
-private theorem leftWindowLength7 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice007.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice007.prefixPageLength
-private theorem leftWindowLength8 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice008.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice008.prefixPageLength
-private theorem leftWindowLength9 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice009.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice009.prefixPageLength
-private theorem leftWindowLength10 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice010.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice010.prefixPageLength
-private theorem leftWindowLength11 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice011.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice011.prefixPageLength
-private theorem leftWindowLength12 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice012.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice012.prefixPageLength
-private theorem leftWindowLength13 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice013.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice013.prefixPageLength
-private theorem leftWindowLength14 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice014.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice014.prefixPageLength
-private theorem leftWindowLength15 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice015.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice015.prefixPageLength
-private theorem leftWindowLength16 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice016.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice016.prefixPageLength
-private theorem leftWindowLength17 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice017.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice017.prefixPageLength
-private theorem leftWindowLength18 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice018.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice018.prefixPageLength
-private theorem leftWindowLength19 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice019.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice019.prefixPageLength
-private theorem leftWindowLength20 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice020.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice020.prefixPageLength
-private theorem leftWindowLength21 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice021.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice021.prefixPageLength
-private theorem leftWindowLength22 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice022.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice022.prefixPageLength
-private theorem leftWindowLength23 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice023.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice023.prefixPageLength
-private theorem leftWindowLength24 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice024.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice024.prefixPageLength
-private theorem leftWindowLength25 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice025.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice025.prefixPageLength
-private theorem leftWindowLength26 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice026.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice026.prefixPageLength
-private theorem leftWindowLength27 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice027.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice027.prefixPageLength
-private theorem leftWindowLength28 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice028.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice028.prefixPageLength
-private theorem leftWindowLength29 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice029.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice029.prefixPageLength
-private theorem leftWindowLength30 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice030.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice030.prefixPageLength
-private theorem leftWindowLength31 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice031.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice031.prefixPageLength
-private theorem leftWindowLength32 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice032.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice032.prefixPageLength
-private theorem leftWindowLength33 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice033.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice033.prefixPageLength
-private theorem leftWindowLength34 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice034.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice034.prefixPageLength
-private theorem leftWindowLength35 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice035.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice035.prefixPageLength
-private theorem leftWindowLength36 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice036.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice036.prefixPageLength
-private theorem leftWindowLength37 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice037.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice037.prefixPageLength
-private theorem leftWindowLength38 : EN.Certificate.ReplayResidualRows.Merge07Part0002Slice038.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0002Slice038.prefixPageLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge07Part0002.rows.drop 19435).take 397) =
       ((EN.Certificate.ReplayResidualRows.Merge07Part0002Slice037.rows ++ EN.Certificate.ReplayResidualRows.Merge07Part0002Slice038.rows).drop 491).take 397 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 491 397 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength1)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength2)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength3)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength4)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength5)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength6)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength7)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength8)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength9)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength10)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength11)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength12)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength13)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength14)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength15)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength16)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength17)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength18)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength19)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength20)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength21)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength22)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength23)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength24)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength25)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength26)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength27)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength28)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength29)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength30)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength31)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength32)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength33)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength34)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength35)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength36)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength37 EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.leftWindowLength38 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 491 397 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge07Part0002Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice018.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice019.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice020.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice021.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice022.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice023.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice024.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice025.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice026.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice027.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice028.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice029.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice030.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice031.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice032.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice033.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice034.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice035.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice036.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice037.prefixPageLength EN.Certificate.ReplayResidualRows.Merge07Part0002Slice038.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge07Part0002Slice039.rows)
     EN.Certificate.ReplayResidualRows.Merge07Part0002Slice040.rows)
     EN.Certificate.ReplayResidualRows.Merge07Part0002Slice041.rows)
@@ -117,94 +80,52 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge07Part0002Slice051.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice000.prefixPageLength
-private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice001.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice001.prefixPageLength
-private theorem rightWindowLength2 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice002.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice002.prefixPageLength
-private theorem rightWindowLength3 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice003.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice003.prefixPageLength
-private theorem rightWindowLength4 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice004.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice004.prefixPageLength
-private theorem rightWindowLength5 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice005.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice005.prefixPageLength
-private theorem rightWindowLength6 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice006.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice006.prefixPageLength
-private theorem rightWindowLength7 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice007.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice007.prefixPageLength
-private theorem rightWindowLength8 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice008.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice008.prefixPageLength
-private theorem rightWindowLength9 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice009.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice009.prefixPageLength
-private theorem rightWindowLength10 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice010.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice010.prefixPageLength
-private theorem rightWindowLength11 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice011.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice011.prefixPageLength
-private theorem rightWindowLength12 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice012.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice012.prefixPageLength
-private theorem rightWindowLength13 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice013.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice013.prefixPageLength
-private theorem rightWindowLength14 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice014.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice014.prefixPageLength
-private theorem rightWindowLength15 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice015.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice015.prefixPageLength
-private theorem rightWindowLength16 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice016.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice016.prefixPageLength
-private theorem rightWindowLength17 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice017.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice017.prefixPageLength
-private theorem rightWindowLength18 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice018.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice018.prefixPageLength
-private theorem rightWindowLength19 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice019.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice019.prefixPageLength
-private theorem rightWindowLength20 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice020.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice020.prefixPageLength
-private theorem rightWindowLength21 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice021.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice021.prefixPageLength
-private theorem rightWindowLength22 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice022.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice022.prefixPageLength
-private theorem rightWindowLength23 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice023.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice023.prefixPageLength
-private theorem rightWindowLength24 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice024.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice024.prefixPageLength
-private theorem rightWindowLength25 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice025.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice025.prefixPageLength
-private theorem rightWindowLength26 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice026.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice026.prefixPageLength
-private theorem rightWindowLength27 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice027.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice027.prefixPageLength
-private theorem rightWindowLength28 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice028.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice028.prefixPageLength
-private theorem rightWindowLength29 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice029.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice029.prefixPageLength
-private theorem rightWindowLength30 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice030.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice030.prefixPageLength
-private theorem rightWindowLength31 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice031.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice031.prefixPageLength
-private theorem rightWindowLength32 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice032.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice032.prefixPageLength
-private theorem rightWindowLength33 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice033.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice033.prefixPageLength
-private theorem rightWindowLength34 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice034.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice034.prefixPageLength
-private theorem rightWindowLength35 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice035.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice035.prefixPageLength
-private theorem rightWindowLength36 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice036.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice036.prefixPageLength
-private theorem rightWindowLength37 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice037.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice037.prefixPageLength
-private theorem rightWindowLength38 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice038.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice038.prefixPageLength
-private theorem rightWindowLength39 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice039.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice039.prefixPageLength
-private theorem rightWindowLength40 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice040.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice040.prefixPageLength
-private theorem rightWindowLength41 : EN.Certificate.ReplayResidualRows.Merge07Part0003Slice041.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge07Part0003Slice041.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge07Part0003.rows.drop 21154).take 210) =
       ((EN.Certificate.ReplayResidualRows.Merge07Part0003Slice041.rows).drop 162).take 210 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 162 210 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength4)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength5)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength6)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength7)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength8)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength9)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength10)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength11)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength12)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength13)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength14)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength15)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength16)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength17)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength18)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength19)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength20)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength21)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength22)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength23)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength24)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength25)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength26)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength27)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength28)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength29)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength30)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength31)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength32)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength33)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength34)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength35)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength36)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength37)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength38)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength39)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength40)
-    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057.rightWindowLength41 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 162 210 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge07Part0003Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice018.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice019.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice020.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice021.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice022.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice023.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice024.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice025.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice026.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice027.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice028.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice029.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice030.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice031.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice032.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice033.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice034.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice035.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice036.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice037.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice038.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice039.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice040.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice041.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge07Part0003Slice042.rows)
     EN.Certificate.ReplayResidualRows.Merge07Part0003Slice043.rows)
     EN.Certificate.ReplayResidualRows.Merge07Part0003Slice044.rows)
@@ -224,4 +145,555 @@ theorem checked : ReplayPlan000_325.merge 607 2697691858649324006880408154085089
 
 
 end EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice057
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice058 -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice058
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+
+noncomputable def rows : ReplayTerms := patternRows% "-2327415 67108864 6 6015 0 9 0 0 0 0 0 1;5936301 67108864 6 6015 0 9 0 0 0 0 0 0;-9085 1048576 6 6015 0 8 1 0 0 0 0 0;-1213217 67108864 6 6015 0 8 0 1 0 0 0 0;-6128951 67108864 6 6015 0 8 0 0 0 1 0 0;-7664711 67108864 6 6015 0 8 0 0 0 0 1 0;-5453047 67108864 6 6015 0 8 0 0 0 0 0 1;2289857 33554432 6 6015 0 8 0 0 0 0 0 0;-2913237 67108864 6 6015 0 5 1 0 0 0 0 0;-1005041 16777216 6 6015 0 5 0 1 0 0 0 0;-4760593 67108864 6 6015 0 5 0 0 1 0 0 0;-4195045 67108864 6 6015 0 5 0 0 0 1 0 0;-7876011 67108864 6 6015 0 5 0 0 0 0 1 0;-714415 16777216 6 6015 0 5 0 0 0 0 0 1;3711509 33554432 6 6015 0 5 0 0 0 0 0 0;-552133 67108864 6 6015 0 4 1 0 0 0 0 0;-950245 67108864 6 6015 0 4 0 1 0 0 0 0;-8069515 67108864 6 6015 0 4 0 0 0 1 0 0;-8388333 67108864 6 6015 0 4 0 0 0 0 1 0;-14733 262144 6 6015 0 4 0 0 0 0 0 1;5758369 67108864 6 6015 0 4 0 0 0 0 0 0;-2333353 33554432 6 6015 0 3 1 0 0 0 0 0;-1464341 33554432 6 6015 0 3 0 1 0 0 0 0;-1166845 16777216 6 6015 0 3 0 0 0 1 0 0;-384093 4194304 6 6015 0 3 0 0 0 0 1 0;-285441 4194304 6 6015 0 3 0 0 0 0 0 1;3231315 33554432 6 6015 0 3 0 0 0 0 0 0;-3894553 67108864 6 6015 0 1 1 0 0 0 0 0;-2398737 67108864 6 6015 0 1 0 1 0 0 0 0;-2616963 33554432 6 6015 0 1 0 0 1 0 0 0;-5894167 67108864 6 6015 0 1 0 0 0 1 0 0;-1868091 33554432 6 6015 0 1 0 0 0 0 1 0;-5153357 67108864 6 6015 0 1 0 0 0 0 0 1;3066493 33554432 6 6015 0 1 0 0 0 0 0 0;-251371 4194304 6 6015 0 0 1 0 0 0 0 0;-3662423 67108864 6 6015 0 0 0 1 0 0 0 0;-2539663 16777216 6 6015 0 0 0 0 0 1 0 0;-6022485 67108864 6 6015 0 0 0 0 0 0 1 0;-2851879 33554432 6 6015 0 0 0 0 0 0 0 1;7781529 67108864 6 6015 0 0 0 0 0 0 0 0;-3209109 67108864 6 6014 10 12 1 0 0 0 0 0;-4208473 67108864 6 6014 10 12 0 1 0 0 0 0;-31739 524288 6 6014 10 12 0 0 0 1 0 0;-1051523 33554432 6 6014 10 12 0 0 0 0 1 0;-4495807 16777216 6 6014 10 12 0 0 0 0 0 1;1546863 8388608 6 6014 10 12 0 0 0 0 0 0;-201087 16777216 6 6014 10 10 1 0 0 0 0 0;-1344973 67108864 6 6014 10 10 0 1 0 0 0 0;-465521 67108864 6 6014 10 10 0 0 1 0 0 0;2647 16777216 6 6014 10 10 0 0 0 1 0 0;-1047683 67108864 6 6014 10 10 0 0 0 0 1 0;-1987609 67108864 6 6014 10 10 0 0 0 0 0 1;-846541 67108864 6 6014 10 10 0 0 0 0 0 0;-1451281 67108864 6 6014 9 10 1 0 0 0 0 0;-1092135 33554432 6 6014 9 10 0 1 0 0 0 0;162441 33554432 6 6014 9 10 0 0 1 0 0 0;451383 67108864 6 6014 9 10 0 0 0 1 0 0;-499223 33554432 6 6014 9 10 0 0 0 0 1 0;-2655689 8388608 6 6014 9 10 0 0 0 0 0 1;-445243 67108864 6 6014 9 10 0 0 0 0 0 0;-894847 67108864 6 6014 9 9 1 0 0 0 0 0;-1257237 33554432 6 6014 9 9 0 1 0 0 0 0;-3903545 33554432 6 6014 9 9 0 0 0 1 0 0;-2954033 67108864 6 6014 9 9 0 0 0 0 1 0;-4381281 67108864 6 6014 9 9 0 0 0 0 0 1;4070571 67108864 6 6014 9 9 0 0 0 0 0 0;-11457 2097152 6 6014 8 10 1 0 0 0 0 0;-417711 67108864 6 6014 8 10 0 1 0 0 0 0;533859 33554432 6 6014 8 10 0 0 1 0 0 0;10281 1048576 6 6014 8 10 0 0 0 1 0 0;-15750023 67108864 6 6014 8 10 0 0 0 0 1 0;-5491045 16777216 6 6014 8 10 0 0 0 0 0 1;-97773 4194304 6 6014 8 10 0 0 0 0 0 0;33897 67108864 6 6014 8 9 1 0 0 0 0 0;100369 33554432 6 6014 8 9 0 1 0 0 0 0;-1278413 8388608 6 6014 8 9 0 0 0 1 0 0;4269 33554432 6 6014 8 9 0 0 0 0 1 0;-2786175 33554432 6 6014 8 9 0 0 0 0 0 1;-6357 67108864 6 6014 8 9 0 0 0 0 0 0;-380589 33554432 6 6014 8 8 1 0 0 0 0 0;-804323 67108864 6 6014 8 8 0 1 0 0 0 0;-1977549 16777216 6 6014 8 8 0 0 0 1 0 0;-260855 4194304 6 6014 8 8 0 0 0 0 1 0;-4774651 67108864 6 6014 8 8 0 0 0 0 0 1;-830377 67108864 6 6014 8 8 0 0 0 0 0 0;-8774377 67108864 6 6014 5 12 1 0 0 0 0 0;-8384715 67108864 6 6014 5 12 0 1 0 0 0 0;95451 8388608 6 6014 5 12 0 0 1 0 0 0;6953 2097152 6 6014 5 12 0 0 0 1 0 0;-910049 67108864 6 6014 5 12 0 0 0 0 1 0;-1212317 8388608 6 6014 5 12 0 0 0 0 0 1;2599521 67108864 6 6014 5 12 0 0 0 0 0 0;-381115 8388608 6 6014 5 10 1 0 0 0 0 0;-37279 1048576 6 6014 5 10 0 1 0 0 0 0;-98463 33554432 6 6014 5 10 0 0 1 0 0 0;-98855 33554432 6 6014 5 10 0 0 0 1 0 0;79915 4194304 6 6014 5 10 0 0 0 0 1 0;-271339 67108864 6 6014 5 10 0 0 0 0 0 1;134889 33554432 6 6014 5 10 0 0 0 0 0 0;-1106749 33554432 6 6014 5 9 1 0 0 0 0 0;-307111 8388608 6 6014 5 9 0 1 0 0 0 0;-1746851 33554432 6 6014 5 9 0 0 1 0 0 0;-240025 8388608 6 6014 5 9 0 0 0 1 0 0;-5261395 67108864 6 6014 5 9 0 0 0 0 1 0;-2293893 33554432 6 6014 5 9 0 0 0 0 0 1;6991933 67108864 6 6014 5 9 0 0 0 0 0 0;-861295 67108864 6 6014 5 8 1 0 0 0 0 0;-986893 67108864 6 6014 5 8 0 1 0 0 0 0;-6869555 67108864 6 6014 5 8 0 0 1 0 0 0;-6869327 67108864 6 6014 5 8 0 0 0 1 0 0;-1365025 16777216 6 6014 5 8 0 0 0 0 1 0;-5625791 33554432 6 6014 5 8 0 0 0 0 0 1;4254179 67108864 6 6014 5 8 0 0 0 0 0 0;-5573293 67108864 6 6014 5 6 1 0 0 0 0 0;-2657563 33554432 6 6014 5 6 0 1 0 0 0 0;-1027079 33554432 6 6014 5 6 0 0 0 1 0 0;-4037341 67108864 6 6014 5 6 0 0 0 0 1 0;-7649711 67108864 6 6014 5 6 0 0 0 0 0 1;13522847 67108864 6 6014 5 6 0 0 0 0 0 0;-1106917 33554432 6 6014 5 5 1 0 0 0 0 0;-1909459 67108864 6 6014 5 5 0 1 0 0 0 0;-4389011 67108864 6 6014 5 5 0 0 1 0 0 0;-4479887 67108864 6 6014 5 5 0 0 0 1 0 0;-592009 33554432 6 6014 5 5 0 0 0 0 1 0;-2381401 16777216 6 6014 5 5 0 0 0 0 0 1;1329001 16777216 6 6014 5 5 0 0 0 0 0 0;-386399 33554432 6 6014 4 10 1 0 0 0 0 0;-524445 67108864 6 6014 4 10 0 1 0 0 0 0;-55233 16777216 6 6014 4 10 0 0 1 0 0 0;-365199 67108864 6 6014 4 10 0 0 0 1 0 0;-3214867 33554432 6 6014 4 10 0 0 0 0 1 0;-10296729 67108864 6 6014 4 10 0 0 0 0 0 1;43067 1048576 6 6014 4 10 0 0 0 0 0 0;-828921 67108864 6 6014 4 9 1 0 0 0 0 0;-31919 2097152 6 6014 4 9 0 1 0 0 0 0;-9815863 67108864 6 6014 4 9 0 0 0 1 0 0;-328969 16777216 6 6014 4 9 0 0 0 0 1 0;-6812581 67108864 6 6014 4 9 0 0 0 0 0 1;3765451 67108864 6 6014 4 9 0 0 0 0 0 0;-2207229 67108864 6 6014 4 8 1 0 0 0 0 0;-249399 33554432 6 6014 4 8 0 1 0 0 0 0;-1763385 8388608 6 6014 4 8 0 0 0 1 0 0;-358873 67108864 6 6014 4 8 0 0 0 0 1 0;-690457 8388608 6 6014 4 8 0 0 0 0 0 1;3893219 67108864 6 6014 4 8 0 0 0 0 0 0;-676537 33554432 6 6014 4 5 1 0 0 0 0 0;-985715 67108864 6 6014 4 5 0 1 0 0 0 0;-5034085 33554432 6 6014 4 5 0 0 1 0 0 0;-9302859 67108864 6 6014 4 5 0 0 0 1 0 0;-1104877 4194304 6 6014 4 5 0 0 0 0 1 0;-2849861 16777216 6 6014 4 5 0 0 0 0 0 1;4890335 67108864 6 6014 4 5 0 0 0 0 0 0;-1727717 67108864 6 6014 4 4 1 0 0 0 0 0;-2098387 67108864 6 6014 4 4 0 1 0 0 0 0;-11709297 67108864 6 6014 4 4 0 0 0 1 0 0;-1272009 33554432 6 6014 4 4 0 0 0 0 1 0;-19905601 67108864 6 6014 4 4 0 0 0 0 0 1;5074315 33554432 6 6014 4 4 0 0 0 0 0 0;-921725 67108864 6 6014 3 10 1 0 0 0 0 0;-1097063 33554432 6 6014 3 10 0 1 0 0 0 0;-182021 16777216 6 6014 3 10 0 0 1 0 0 0;-4101839 67108864 6 6014 3 10 0 0 0 1 0 0;-3398341 16777216 6 6014 3 10 0 0 0 0 1 0;-2986359 67108864 6 6014 3 10 0 0 0 0 0 1;5139565 67108864 6 6014 3 10 0 0 0 0 0 0;-24465 16777216 6 6014 3 9 1 0 0 0 0 0;-2264703 67108864 6 6014 3 9 0 1 0 0 0 0;-102079 33554432 6 6014 3 9 0 0 0 1 0 0;-141857 4194304 6 6014 3 9 0 0 0 0 1 0;-526203 16777216 6 6014 3 9 0 0 0 0 0 1;489285 33554432 6 6014 3 9 0 0 0 0 0 0;-13015 2097152 6 6014 3 8 1 0 0 0 0 0;-628039 33554432 6 6014 3 8 0 1 0 0 0 0;-260071 16777216 6 6014 3 8 0 0 0 1 0 0;-4009323 33554432 6 6014 3 8 0 0 0 0 1 0;-825345 67108864 6 6014 3 8 0 0 0 0 0 1;1073709 16777216 6 6014 3 8 0 0 0 0 0 0;-5943595 67108864 6 6014 3 5 1 0 0 0 0 0;-3784135 33554432 6 6014 3 5 0 1 0 0 0 0;-302301 67108864 6 6014 3 5 0 0 1 0 0 0;-7437591 67108864 6 6014 3 5 0 0 0 1 0 0;-7612215 67108864 6 6014 3 5 0 0 0 0 1 0;-2144409 67108864 6 6014 3 5 0 0 0 0 0 1;1643571 16777216 6 6014 3 5 0 0 0 0 0 0;-53545 4194304 6 6014 3 4 1 0 0 0 0 0;-156211 33554432 6 6014 3 4 0 1 0 0 0 0;288679 8388608 6 6014 3 4 0 0 0 1 0 0;914365 67108864 6 6014 3 4 0 0 0 0 1 0;-3672921 67108864 6 6014 3 4 0 0 0 0 0 1;-40085 67108864 6 6014 3 4 0 0 0 0 0 0;-1072389 67108864 6 6014 3 3 1 0 0 0 0 0;-5280953 67108864 6 6014 3 3 0 1 0 0 0 0;-1072205 16777216 6 6014 3 3 0 0 0 1 0 0;390257 33554432 6 6014 3 3 0 0 0 0 1 0;-3557023 67108864 6 6014 3 3 0 0 0 0 0 1;4500363 67108864 6 6014 3 3 0 0 0 0 0 0;-2530403 33554432 6 6014 1 12 1 0 0 0 0 0;-9830941 67108864 6 6014 1 12 0 1 0 0 0 0;-283983 16777216 6 6014 1 12 0 0 1 0 0 0;-731471 67108864 6 6014 1 12 0 0 0 1 0 0;-2669489 67108864 6 6014 1 12 0 0 0 0 1 0;-4893745 67108864 6 6014 1 12 0 0 0 0 0 1;7205665 67108864 6 6014 1 12 0 0 0 0 0 0;-331789 16777216 6 6014 1 10 1 0 0 0 0 0;-2308227 67108864 6 6014 1 10 0 1 0 0 0 0;-365021 33554432 6 6014 1 10 0 0 1 0 0 0;-194497 16777216 6 6014 1 10 0 0 0 1 0 0;-23487 67108864 6 6014 1 10 0 0 0 0 1 0;-1264573 33554432 6 6014 1 10 0 0 0 0 0 1;5710159 67108864 6 6014 1 10 0 0 0 0 0 0;-1211031 67108864 6 6014 1 9 1 0 0 0 0 0;-230103 8388608 6 6014 1 9 0 1 0 0 0 0;-2320603 67108864 6 6014 1 9 0 0 1 0 0 0;-941309 67108864 6 6014 1 9 0 0 0 1 0 0;-843729 67108864 6 6014 1 9 0 0 0 0 1 0;-2410769 33554432 6 6014 1 9 0 0 0 0 0 1;1813763 67108864 6 6014 1 9 0 0 0 0 0 0;-20263 16777216 6 6014 1 8 1 0 0 0 0 0;-81245 67108864 6 6014 1 8 0 1 0 0 0 0;-6968013 33554432 6 6014 1 8 0 0 1 0 0 0;-1118627 8388608 6 6014 1 8 0 0 0 1 0 0;-12528461 67108864 6 6014 1 8 0 0 0 0 1 0;-2037243 16777216 6 6014 1 8 0 0 0 0 0 1;1159365 67108864 6 6014 1 8 0 0 0 0 0 0;-4810903 67108864 6 6014 1 6 1 0 0 0 0 0;-6054213 67108864 6 6014 1 6 0 1 0 0 0 0;-2690243 16777216 6 6014 1 6 0 0 1 0 0 0;-2085655 16777216 6 6014 1 6 0 0 0 1 0 0;-3152193 67108864 6 6014 1 6 0 0 0 0 1 0;-1881621 8388608 6 6014 1 6 0 0 0 0 0 1;6353 131072 6 6014 1 6 0 0 0 0 0 0;-2562375 67108864 6 6014 1 5 1 0 0 0 0 0;-3795597 67108864 6 6014 1 5 0 1 0 0 0 0;-5709203 33554432 6 6014 1 5 0 0 1 0 0 0;-5875879 67108864 6 6014 1 5 0 0 0 1 0 0;-966661 16777216 6 6014 1 5 0 0 0 0 1 0;-7937067 33554432 6 6014 1 5 0 0 0 0 0 1;5758763 33554432 6 6014 1 5 0 0 0 0 0 0;-208639 67108864 6 6014 1 4 1 0 0 0 0 0;118953 33554432 6 6014 1 4 0 1 0 0 0 0;-7848783 67108864 6 6014 1 4 0 0 1 0 0 0;-4811409 67108864 6 6014 1 4 0 0 0 1 0 0;-1015465 67108864 6 6014 1 4 0 0 0 0 1 0;-13727907 67108864 6 6014 1 4 0 0 0 0 0 1;2138051 67108864 6 6014 1 4 0 0 0 0 0 0;-692019 16777216 6 6014 1 3 1 0 0 0 0 0;-3621343 67108864 6 6014 1 3 0 1 0 0 0 0;-436869 67108864 6 6014 1 3 0 0 1 0 0 0;-1091615 16777216 6 6014 1 3 0 0 0 1 0 0;871781 67108864 6 6014 1 3 0 0 0 0 1 0;-2862849 33554432 6 6014 1 3 0 0 0 0 0 1;5736237 67108864 6 6014 1 3 0 0 0 0 0 0;-3674945 67108864 6 6014 1 2 1 0 0 0 0 0;-5180741 67108864 6 6014 1 2 0 1 0 0 0 0;-553721 67108864 6 6014 1 2 0 0 0 1 0 0;-1275071 67108864 6 6014 1 2 0 0 0 0 1 0;-6098097 67108864 6 6014 1 2 0 0 0 0 0 1;9525065 67108864 6 6014 1 2 0 0 0 0 0 0;-509519 16777216 6 6014 1 1 1 0 0 0 0 0;-1798609 33554432 6 6014 1 1 0 1 0 0 0 0;-1314325 16777216 6 6014 1 1 0 0 1 0 0 0;-2797243 67108864 6 6014 1 1 0 0 0 1 0 0;-2551427 33554432 6 6014 1 1 0 0 0 0 1 0;-703899 4194304 6 6014 1 1 0 0 0 0 0 1;1818689 16777216 6 6014 1 1 0 0 0 0 0 0;-3658575 67108864 6 6011 12 12 0 1 0 0 0 0;-62531 16777216 6 6011 12 12 0 0 1 0 0 0;-141751 2097152 6 6011 12 12 0 0 0 0 1 0;-916023 16777216 6 6011 12 12 0 0 0 0 0 1;2339001 33554432 6 6011 12 12 0 0 0 0 0 0;-4777011 67108864 6 6011 9 12 1 0 0 0 0 0;-2778687 33554432 6 6011 9 12 0 1 0 0 0 0;-3633477 67108864 6 6011 9 12 0 0 1 0 0 0;-1542985 33554432 6 6011 9 12 0 0 0 1 0 0;-283951 16777216 6 6011 9 12 0 0 0 0 1 0;-22514711 67108864 6 6011 9 12 0 0 0 0 0 1;506899 4194304 6 6011 9 12 0 0 0 0 0 0;-5364795 67108864 6 6011 9 10 0 1 0 0 0 0;-3442229 67108864 6 6011 9 10 0 0 1 0 0 0;-1770121 33554432 6 6011 9 10 0 0 0 0 1 0;-3317047 16777216 6 6011 9 10 0 0 0 0 0 1;10362731 67108864 6 6011 9 10 0 0 0 0 0 0;-3743569 33554432 6 6011 9 9 1 0 0 0 0 0;-606903 16777216 6 6011 9 9 0 1 0 0 0 0;-3437983 67108864 6 6011 9 9 0 0 1 0 0 0;-6405925 67108864 6 6011 9 9 0 0 0 1 0 0;-2032387 67108864 6 6011 9 9 0 0 0 0 1 0;-9169029 67108864 6 6011 9 9 0 0 0 0 0 1;2231657 33554432 6 6011 9 9 0 0 0 0 0 0;-1060869 67108864 6 6011 4 12 1 0 0 0 0 0;-119453 4194304 6 6011 4 12 0 1 0 0 0 0;-814869 67108864 6 6011 4 12 0 0 1 0 0 0;-2542961 67108864 6 6011 4 12 0 0 0 1 0 0;-273423 16777216 6 6011 4 12 0 0 0 0 1 0;-16670321 33554432 6 6011 4 12 0 0 0 0 0 1;9529011 67108864 6 6011 4 12 0 0 0 0 0 0;-879857 67108864 6 6011 4 10 1 0 0 0 0 0;-277607 16777216 6 6011 4 10 0 1 0 0 0 0;-245081 16777216 6 6011 4 10 0 0 1 0 0 0;-957857 67108864 6 6011 4 10 0 0 0 1 0 0;-13232835 67108864 6 6011 4 10 0 0 0 0 1 0;-3305239 16777216 6 6011 4 10 0 0 0 0 0 1;875279 8388608 6 6011 4 10 0 0 0 0 0 0;-785853 67108864 6 6011 4 9 1 0 0 0 0 0;-1334225 67108864 6 6011 4 9 0 1 0 0 0 0;-530367 67108864 6 6011 4 9 0 0 1 0 0 0;-12229555 33554432 6 6011 4 9 0 0 0 1 0 0;-1077071 67108864 6 6011 4 9 0 0 0 0 1 0;-9013221 16777216 6 6011 4 9 0 0 0 0 0 1;5602551 67108864 6 6011 4 9 0 0 0 0 0 0;-465819 16777216 6 6011 4 8 0 1 0 0 0 0;-527267 33554432 6 6011 4 8 0 0 1 0 0 0;-5899179 67108864 6 6011 4 8 0 0 0 0 1 0;-5755759 33554432 6 6011 4 8 0 0 0 0 0 1;686445 8388608 6 6011 4 8 0 0 0 0 0 0;-1254465 67108864 6 6011 4 4 1 0 0 0 0 0;-199029 16777216 6 6011 4 4 0 1 0 0 0 0;-636865 33554432 6 6011 4 4 0 0 1 0 0 0;-809131 8388608 6 6011 4 4 0 0 0 1 0 0;-2017351 67108864 6 6011 4 4 0 0 0 0 1 0;-3749177 33554432 6 6011 4 4 0 0 0 0 0 1;8759321 67108864 6 6011 4 4 0 0 0 0 0 0;-635719 16777216 6 6011 3 12 1 0 0 0 0 0;-316715 8388608 6 6011 3 12 0 1 0 0 0 0;-3676923 67108864 6 6011 3 12 0 0 1 0 0 0;-2421311 67108864 6 6011 3 12 0 0 0 1 0 0;-917671 8388608 6 6011 3 12 0 0 0 0 1 0;-221881 2097152 6 6011 3 12 0 0 0 0 0 1;3090997 33554432 6 6011 3 12 0 0 0 0 0 0;-1339701 67108864 6 6011 3 10 1 0 0 0 0 0;-829867 33554432 6 6011 3 10 0 1 0 0 0 0;-1391389 33554432 6 6011 3 10 0 0 1 0 0 0;-2477807 67108864 6 6011 3 10 0 0 0 1 0 0;-1629105 33554432 6 6011 3 10 0 0 0 0 1 0;-5551613 67108864 6 6011 3 10 0 0 0 0 0 1;2529459 33554432 6 6011 3 10 0 0 0 0 0 0;-1813717 33554432 6 6011 3 9 1 0 0 0 0 0;-2767555 33554432 6 6011 3 9 0 1 0 0 0 0;-5222069 67108864 6 6011 3 9 0 0 1 0 0 0;-356373 8388608 6 6011 3 9 0 0 0 1 0 0;-2146777 16777216 6 6011 3 9 0 0 0 0 1 0;-12137619 67108864 6 6011 3 9 0 0 0 0 0 1;7611217 67108864 6 6011 3 9 0 0 0 0 0 0;-1462555 67108864 6 6011 3 8 1 0 0 0 0 0;-157193 8388608 6 6011 3 8 0 1 0 0 0 0;-1439387 67108864 6 6011 3 8 0 0 1 0 0 0;-1283781 67108864 6 6011 3 8 0 0 0 1 0 0;-10042399 67108864 6 6011 3 8 0 0 0 0 1 0;-16359257 67108864 6 6011 3 8 0 0 0 0 0 1;7306035 67108864 6 6011 3 8 0 0 0 0 0 0;-3360829 33554432 6 6011 3 6 0 1 0 0 0 0;-82645 1048576 6 6011 3 6 0 0 1 0 0 0;-3200809 33554432 6 6011 3 6 0 0 0 0 1 0;-898973 16777216 6 6011 3 6 0 0 0 0 0 1;77677 1048576 6 6011 3 6 0 0 0 0 0 0;-719393 67108864 6 6011 3 4 1 0 0 0 0 0;-265549 67108864 6 6011 3 4 0 1 0 0 0 0;-121737 67108864 6 6011 3 4 0 0 1 0 0 0;-1048843 67108864 6 6011 3 4 0 0 0 1 0 0;-3512795 67108864 6 6011 3 4 0 0 0 0 1 0;-871471 16777216 6 6011 3 4 0 0 0 0 0 1;95025 2097152 6 6011 3 4 0 0 0 0 0 0;-2210525 33554432 6 6011 3 3 1 0 0 0 0 0;-1401441 33554432 6 6011 3 3 0 1 0 0 0 0;-119861 8388608 6 6011 3 3 0 0 1 0 0 0;-577509 16777216 6 6011 3 3 0 0 0 1 0 0;-4355131 67108864 6 6011 3 3 0 0 0 0 1 0;-435685 8388608 6 6011 3 3 0 0 0 0 0 1;6148637 67108864 6 6011 3 3 0 0 0 0 0 0;-117457 2097152 6 6011 1 12 1 0 0 0 0 0;-1681791 33554432 6 6011 1 12 0 1 0 0 0 0;-4277367 33554432 6 6011 1 12 0 0 1 0 0 0;482963 67108864 6 6011 1 12 0 0 0 1 0 0;-1102569 67108864 6 6011 1 12 0 0 0 0 1 0;-1808985 16777216 6 6011 1 12 0 0 0 0 0 1;-968893 33554432 6 6011 1 12 0 0 0 0 0 0;-783075 16777216 6 6011 1 10 1 0 0 0 0 0;-2636055 67108864 6 6011 1 10 0 1 0 0 0 0;-2109615 33554432 6 6011 1 10 0 0 1 0 0 0;-1914035 33554432 6 6011 1 10 0 0 0 1 0 0;-2055049 33554432 6 6011 1 10 0 0 0 0 1 0;-7229023 67108864 6 6011 1 10 0 0 0 0 0 1;333949 4194304 6 6011 1 10 0 0 0 0 0 0;-3031603 67108864 6 6011 1 9 1 0 0 0 0 0;-531829 8388608 6 6011 1 9 0 1 0 0 0 0;-2365777 67108864 6 6011 1 9 0 0 1 0 0 0;-3526859 33554432 6 6011 1 9 0 0 0 1 0 0;-2800935 33554432 6 6011 1 9 0 0 0 0 1 0;-756667 8388608 6 6011 1 9 0 0 0 0 0 1;4541975 67108864 6 6011 1 9 0 0 0 0 0 0;-391097 33554432 6 6011 1 8 1 0 0 0 0 0;-625637 67108864 6 6011 1 8 0 1 0 0 0 0;-591467 67108864 6 6011 1 8 0 0 1 0 0 0;-392531 2097152 6 6011 1 8 0 0 0 1 0 0;-641079 8388608 6 6011 1 8 0 0 0 0 1 0;-10757467 67108864 6 6011 1 8 0 0 0 0 0 1;5054915 67108864 6 6011 1 8 0 0 0 0 0 0;-1244925 16777216 6 6011 1 6 1 0 0 0 0 0;-2139735 33554432 6 6011 1 6 0 1 0 0 0 0;-1854255 16777216 6 6011 1 6 0 0 1 0 0 0;-8055819 67108864 6 6011 1 6 0 0 0 1 0 0;-808491 33554432 6 6011 1 6 0 0 0 0 1 0;-8785717 67108864 6 6011 1 6 0 0 0 0 0 1;4289369 67108864 6 6011 1 6 0 0 0 0 0 0;-2957509 67108864 6 6011 1 5 0 1 0 0 0 0;-2228015 67108864 6 6011 1 5 0 0 1 0 0 0;-516667 33554432 6 6011 1 5 0 0 0 0 1 0;-2525111 33554432 6 6011 1 5 0 0 0 0 0 1;2802225 67108864 6 6011 1 5 0 0 0 0 0 0;-41771 4194304 6 6011 1 4 1 0 0 0 0 0;-1390029 67108864 6 6011 1 4 0 1 0 0 0 0;-88773 16777216 6 6011 1 4 0 0 1 0 0 0;-3036269 33554432 6 6011 1 4 0 0 0 1 0 0;-733983 16777216 6 6011 1 4 0 0 0 0 1 0;-1188301 8388608 6 6011 1 4 0 0 0 0 0 1;200859 4194304 6 6011 1 4 0 0 0 0 0 0;-6034869 67108864 6 6011 1 3 1 0 0 0 0 0;-4054135 67108864 6 6011 1 3 0 1 0 0 0 0;-871967 16777216 6 6011 1 3 0 0 1 0 0 0;-2741619 33554432 6 6011 1 3 0 0 0 1 0 0;-41555 1048576 6 6011 1 3 0 0 0 0 1 0;-8289589 67108864 6 6011 1 3 0 0 0 0 0 1;11007005 67108864 6 6011 1 3 0 0 0 0 0 0;-392415 8388608 6 6011 1 1 1 0 0 0 0 0;-2049885 67108864 6 6011 1 1 0 1 0 0 0 0;-1273019 33554432 6 6011 1 1 0 0 1 0 0 0;-3595847 33554432 6 6011 1 1 0 0 0 1 0 0;-616445 16777216 6 6011 1 1 0 0 0 0 1 0;-3187333 33554432 6 6011 1 1 0 0 0 0 0 1;8751 131072 6 6011 1 1 0 0 0 0 0 0;-11385063 67108864 6 6011 0 12 0 1 0 0 0 0;-4635591 67108864 6 6011 0 12 0 0 1 0 0 0;-2877409 67108864 6 6011 0 12 0 0 0 0 1 0;-6528303 67108864 6 6011 0 12 0 0 0 0 0 1;2357479 33554432 6 6011 0 12 0 0 0 0 0 0;-8362423 67108864 6 6011 0 9 1 0 0 0 0 0;-5101795 33554432 6 6011 0 9 0 1 0 0 0 0;-3327445 67108864 6 6011 0 9 0 0 1 0 0 0;-3134079 33554432 6 6011 0 9 0 0 0 1 0 0;-3671081 67108864 6 6011 0 9 0 0 0 0 1 0;-2977711 33554432 6 6011 0 9 0 0 0 0 0 1;1567809 16777216 6 6011 0 9 0 0 0 0 0 0;-326031 33554432 6 6011 0 4 1 0 0 0 0 0;-194267 33554432 6 6011 0 4 0 1 0 0 0 0;-1268659 67108864 6 6011 0 4 0 0 1 0 0 0;-53387 524288 6 6011 0 4 0 0 0 1 0 0;-3941705 33554432 6 6011 0 4 0 0 0 0 1 0;-1565531 33554432 6 6011 0 4 0 0 0 0 0 1;2213927 33554432 6 6011 0 4 0 0 0 0 0 0;-6617733 67108864 6 6011 0 3 1 0 0 0 0 0;-3443855 67108864 6 6011 0 3 0 1 0 0 0 0;-2987957 67108864 6 6011 0 3 0 0 1 0 0 0;-4174747 67108864 6 6011 0 3 0 0 0 1 0 0;-2383935 33554432 6 6011 0 3 0 0 0 0 1 0;-2953449 67108864 6 6011 0 3 0 0 0 0 0 1;7628861 67108864 6 6011 0 3 0 0 0 0 0 0;-714597 16777216 6 6011 0 1 1 0 0 0 0 0;-241913 16777216 6 6011 0 1 0 1 0 0 0 0;-2410105 67108864 6 6011 0 1 0 0 1 0 0 0;-350615 4194304 6 6011 0 1 0 0 0 1 0 0;-2428421 67108864 6 6011 0 1 0 0 0 0 1 0;-157011 4194304 6 6011 0 1 0 0 0 0 0 1;6827783 67108864 6 6011 0 1 0 0 0 0 0 0;-5007901 67108864 6 6011 0 0 0 1 0 0 0 0;-510667 33554432 6 6011 0 0 0 0 1 0 0 0;-2534875 33554432 6 6011 0 0 0 0 0 0 1 0;-4241127 67108864 6 6011 0 0 0 0 0 0 0 1;5789541 67108864 6 6011 0 0 0 0 0 0 0 0;-308639 4194304 6 6010 12 12 0 1 0 0 0 0;-1969871 67108864 6 6010 12 12 0 0 1 0 0 0;-159023 4194304 6 6010 12 12 0 0 0 0 1 0;-54795 2097152 6 6010 12 12 0 0 0 0 0 1;4592663 33554432 6 6010 12 12 0 0 0 0 0 0;-1641377 67108864 6 6010 9 12 1 0 0 0 0 0;-774405 33554432 6 6010 9 12 0 1 0 0 0 0;-30509 8388608 6 6010 9 12 0 0 1 0 0 0;-492259 33554432 6 6010 9 12 0 0 0 1 0 0;-1330413 67108864 6 6010 9 12 0 0 0 0 1 0;-5319939 16777216 6 6010 9 12 0 0 0 0 0 1;4835493 67108864 6 6010 9 12 0 0 0 0 0 0;-54915 16777216 6 6010 9 10 0 1 0 0 0 0;-1042387 33554432 6 6010 9 10 0 0 1 0 0 0;453577 16777216 6 6010 9 10 0 0 0 0 1 0;-11896721 67108864 6 6010 9 10 0 0 0 0 0 1;2580277 33554432 6 6010 9 10 0 0 0 0 0 0;-221629 16777216 6 6010 9 9 1 0 0 0 0 0;-1215479 33554432 6 6010 9 9 0 1 0 0 0 0;-18325 2097152 6 6010 9 9 0 0 1 0 0 0;-307457 33554432 6 6010 9 9 0 0 0 1 0 0;-212575 33554432 6 6010 9 9 0 0 0 0 1 0;-879763 16777216 6 6010 9 9 0 0 0 0 0 1;2460519 67108864 6 6010 9 9 0 0 0 0 0 0;-1336127 33554432 6 6010 4 12 1 0 0 0 0 0;-1339339 33554432 6 6010 4 12 0 1 0 0 0 0;-1900939 16777216 6 6010 4 12 0 0 1 0 0 0;-128573 2097152 6 6010 4 12 0 0 0 1 0 0;-2228617 67108864 6 6010 4 12 0 0 0 0 1 0;-3999243 16777216 6 6010 4 12 0 0 0 0 0 1;9183477 33554432 6 6010 4 12 0 0 0 0 0 0;-967221 33554432 6 6010 4 10 1 0 0 0 0 0;-93491 4194304 6 6010 4 10 0 1 0 0 0 0;-1374569 67108864 6 6010 4 10 0 0 1 0 0 0;-307279 16777216 6 6010 4 10 0 0 0 1 0 0;-2902635 33554432 6 6010 4 10 0 0 0 0 1 0;-7446113 67108864 6 6010 4 10 0 0 0 0 0 1;1872731 16777216 6 6010 4 10 0 0 0 0 0 0;-1488485 67108864 6 6010 4 9 1 0 0 0 0 0;-32477 2097152 6 6010 4 9 0 1 0 0 0 0;-914137 67108864 6 6010 4 9 0 0 1 0 0 0;-3401965 16777216 6 6010 4 9 0 0 0 1 0 0;-1973249 67108864 6 6010 4 9 0 0 0 0 1 0;-15852799 67108864 6 6010 4 9 0 0 0 0 0 1"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+-- Residual merge page-window format v1
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0002.rows.drop 19832).take 286) =
+      ((EN.Certificate.ReplayResidualRows.Merge07Part0002Slice038.rows ++ EN.Certificate.ReplayResidualRows.Merge07Part0002Slice039.rows).drop 376).take 286 := by
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 376 286 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge07Part0002Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice018.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice019.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice020.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice021.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice022.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice023.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice024.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice025.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice026.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice027.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice028.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice029.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice030.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice031.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice032.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice033.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice034.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice035.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice036.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice037.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice038.prefixPageLength EN.Certificate.ReplayResidualRows.Merge07Part0002Slice039.prefixPageLength (by decide))
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice040.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice041.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice042.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice043.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice044.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice045.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice046.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice047.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice048.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice049.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice050.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice051.rows
+  exact PrefixCheckMain.finish h
+
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0003.rows.drop 21364).take 512) =
+      ((EN.Certificate.ReplayResidualRows.Merge07Part0003Slice041.rows ++ EN.Certificate.ReplayResidualRows.Merge07Part0003Slice042.rows).drop 372).take 512 := by
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 372 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge07Part0003Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice018.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice019.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice020.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice021.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice022.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice023.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice024.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice025.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice026.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice027.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice028.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice029.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice030.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice031.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice032.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice033.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice034.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice035.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice036.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice037.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice038.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice039.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice040.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice041.prefixPageLength EN.Certificate.ReplayResidualRows.Merge07Part0003Slice042.prefixPageLength (by decide))
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice043.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice044.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice045.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice046.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice047.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice048.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice049.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice050.rows
+  exact PrefixCheckMain.finish h
+
+theorem checked : ReplayPlan000_325.merge 798 107677757385167920386333591297168499505985513910968651919216493441618103318097937571017619431340528645943222049334236905409420906018666445414422057988832186708713143945735619165224694890881574610730840210942155473793819410983307777368087180874152470305814907797304598038657259176541174906224647709918788741717
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0002.rows.drop 19832).take 286) ((EN.Certificate.ReplayResidualRows.Merge07Part0003.rows.drop 21364).take 512) = rows := by
+  rw [leftWindow, rightWindow]
+  checked_eq
+
+
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice058
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice059 -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice059
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+
+noncomputable def rows : ReplayTerms := patternRows% "3960959 33554432 6 6010 4 9 0 0 0 0 0 0;314863 33554432 6 6010 4 8 0 1 0 0 0 0;-6489601 67108864 6 6010 4 8 0 0 1 0 0 0;408417 16777216 6 6010 4 8 0 0 0 0 1 0;17793 4194304 6 6010 4 8 0 0 0 0 0 1;4415643 67108864 6 6010 4 8 0 0 0 0 0 0;-107851 16777216 6 6010 4 4 1 0 0 0 0 0;-344205 67108864 6 6010 4 4 0 1 0 0 0 0;-265843 4194304 6 6010 4 4 0 0 1 0 0 0;-3150467 33554432 6 6010 4 4 0 0 0 1 0 0;-2096607 33554432 6 6010 4 4 0 0 0 0 1 0;-529777 33554432 6 6010 4 4 0 0 0 0 0 1;12777255 67108864 6 6010 4 4 0 0 0 0 0 0;-624699 8388608 6 6010 3 12 1 0 0 0 0 0;-6303593 67108864 6 6010 3 12 0 1 0 0 0 0;-2321289 33554432 6 6010 3 12 0 0 1 0 0 0;-795407 33554432 6 6010 3 12 0 0 0 1 0 0;-5903789 67108864 6 6010 3 12 0 0 0 0 1 0;-986069 16777216 6 6010 3 12 0 0 0 0 0 1;20540327 67108864 6 6010 3 12 0 0 0 0 0 0;-2089171 33554432 6 6010 3 10 1 0 0 0 0 0;-2071133 33554432 6 6010 3 10 0 1 0 0 0 0;-305927 16777216 6 6010 3 10 0 0 1 0 0 0;-541623 33554432 6 6010 3 10 0 0 0 1 0 0;-12372273 67108864 6 6010 3 10 0 0 0 0 1 0;-1239871 67108864 6 6010 3 10 0 0 0 0 0 1;9704171 67108864 6 6010 3 10 0 0 0 0 0 0;-2147615 33554432 6 6010 3 9 1 0 0 0 0 0;-2093851 16777216 6 6010 3 9 0 1 0 0 0 0;-185867 16777216 6 6010 3 9 0 0 1 0 0 0;-390755 33554432 6 6010 3 9 0 0 0 1 0 0;569463 67108864 6 6010 3 9 0 0 0 0 1 0;-8660761 67108864 6 6010 3 9 0 0 0 0 0 1;730661 8388608 6 6010 3 9 0 0 0 0 0 0;-923335 16777216 6 6010 3 8 1 0 0 0 0 0;-3657977 67108864 6 6010 3 8 0 1 0 0 0 0;-136319 2097152 6 6010 3 8 0 0 1 0 0 0;-1666271 67108864 6 6010 3 8 0 0 0 1 0 0;-92729 1048576 6 6010 3 8 0 0 0 0 1 0;217105 16777216 6 6010 3 8 0 0 0 0 0 1;912963 4194304 6 6010 3 8 0 0 0 0 0 0;-6212085 33554432 6 6010 3 6 0 1 0 0 0 0;-696555 33554432 6 6010 3 6 0 0 1 0 0 0;-2294465 33554432 6 6010 3 6 0 0 0 0 1 0;-1037035 33554432 6 6010 3 6 0 0 0 0 0 1;5587635 33554432 6 6010 3 6 0 0 0 0 0 0;-3294419 67108864 6 6010 3 4 1 0 0 0 0 0;-81953 2097152 6 6010 3 4 0 1 0 0 0 0;-2758021 33554432 6 6010 3 4 0 0 1 0 0 0;-1642817 33554432 6 6010 3 4 0 0 0 1 0 0;-579025 33554432 6 6010 3 4 0 0 0 0 1 0;471675 67108864 6 6010 3 4 0 0 0 0 0 1;15512649 67108864 6 6010 3 4 0 0 0 0 0 0;-2879993 67108864 6 6010 3 3 1 0 0 0 0 0;-1005391 67108864 6 6010 3 3 0 1 0 0 0 0;-279175 67108864 6 6010 3 3 0 0 1 0 0 0;-294381 33554432 6 6010 3 3 0 0 0 1 0 0;-41871 4194304 6 6010 3 3 0 0 0 0 1 0;-2349523 67108864 6 6010 3 3 0 0 0 0 0 1;1809225 33554432 6 6010 3 3 0 0 0 0 0 0;-4065697 33554432 6 6010 1 12 1 0 0 0 0 0;-7407143 33554432 6 6010 1 12 0 1 0 0 0 0;-916373 8388608 6 6010 1 12 0 0 1 0 0 0;-2466307 67108864 6 6010 1 12 0 0 0 1 0 0;-459987 8388608 6 6010 1 12 0 0 0 0 1 0;-7104007 67108864 6 6010 1 12 0 0 0 0 0 1;17992851 67108864 6 6010 1 12 0 0 0 0 0 0;-1195737 33554432 6 6010 1 10 1 0 0 0 0 0;-1035869 67108864 6 6010 1 10 0 1 0 0 0 0;483215 67108864 6 6010 1 10 0 0 1 0 0 0;573775 67108864 6 6010 1 10 0 0 0 1 0 0;96863 33554432 6 6010 1 10 0 0 0 0 1 0;751955 33554432 6 6010 1 10 0 0 0 0 0 1;-2152471 67108864 6 6010 1 10 0 0 0 0 0 0;-43673 1048576 6 6010 1 9 1 0 0 0 0 0;-1660681 33554432 6 6010 1 9 0 1 0 0 0 0;1816207 67108864 6 6010 1 9 0 0 1 0 0 0;1189567 33554432 6 6010 1 9 0 0 0 1 0 0;-615281 67108864 6 6010 1 9 0 0 0 0 1 0;47857 16777216 6 6010 1 9 0 0 0 0 0 1;568659 67108864 6 6010 1 9 0 0 0 0 0 0;-329977 67108864 6 6010 1 8 1 0 0 0 0 0;-262883 33554432 6 6010 1 8 0 1 0 0 0 0;-1498159 33554432 6 6010 1 8 0 0 1 0 0 0;-16139695 67108864 6 6010 1 8 0 0 0 1 0 0;-11395907 67108864 6 6010 1 8 0 0 0 0 1 0;552019 67108864 6 6010 1 8 0 0 0 0 0 1;2840599 33554432 6 6010 1 8 0 0 0 0 0 0;-6595657 67108864 6 6010 1 6 1 0 0 0 0 0;-5796457 67108864 6 6010 1 6 0 1 0 0 0 0;-2198963 67108864 6 6010 1 6 0 0 1 0 0 0;-46203 67108864 6 6010 1 6 0 0 0 1 0 0;-1121237 67108864 6 6010 1 6 0 0 0 0 1 0;48303 8388608 6 6010 1 6 0 0 0 0 0 1;1150337 16777216 6 6010 1 6 0 0 0 0 0 0;-912765 33554432 6 6010 1 5 0 1 0 0 0 0;-30785 2097152 6 6010 1 5 0 0 1 0 0 0;-256239 33554432 6 6010 1 5 0 0 0 0 1 0;-338401 16777216 6 6010 1 5 0 0 0 0 0 1;679983 16777216 6 6010 1 5 0 0 0 0 0 0;88303 16777216 6 6010 1 4 1 0 0 0 0 0;-1251879 67108864 6 6010 1 4 0 1 0 0 0 0;-1083993 16777216 6 6010 1 4 0 0 1 0 0 0;-3020617 33554432 6 6010 1 4 0 0 0 1 0 0;-1016631 67108864 6 6010 1 4 0 0 0 0 1 0;-259717 16777216 6 6010 1 4 0 0 0 0 0 1;3069947 33554432 6 6010 1 4 0 0 0 0 0 0;-2744189 67108864 6 6010 1 3 1 0 0 0 0 0;-484785 4194304 6 6010 1 3 0 1 0 0 0 0;-2864849 33554432 6 6010 1 3 0 0 1 0 0 0;-2124633 67108864 6 6010 1 3 0 0 0 1 0 0;248599 33554432 6 6010 1 3 0 0 0 0 1 0;-246447 4194304 6 6010 1 3 0 0 0 0 0 1;804393 4194304 6 6010 1 3 0 0 0 0 0 0;-1847145 67108864 6 6010 1 1 1 0 0 0 0 0;-314533 67108864 6 6010 1 1 0 1 0 0 0 0;-1835283 67108864 6 6010 1 1 0 0 1 0 0 0;-1251615 67108864 6 6010 1 1 0 0 0 1 0 0;-831699 16777216 6 6010 1 1 0 0 0 0 1 0;-2027161 33554432 6 6010 1 1 0 0 0 0 0 1;428517 4194304 6 6010 1 1 0 0 0 0 0 0;-164965 8388608 6 6007 4 10 0 0 1 0 0 0;-815699 33554432 6 6007 4 10 0 0 0 1 0 0;-13437537 33554432 6 6007 4 10 0 0 0 0 0 1;2269111 33554432 6 6007 4 10 0 0 0 0 0 0;-847135 16777216 6 6007 4 8 0 1 0 0 0 0;-3319943 67108864 6 6007 4 8 0 0 0 1 0 0;-11650773 67108864 6 6007 4 8 0 0 0 0 1 0;-4451173 67108864 6 6007 4 8 0 0 0 0 0 1;8778073 67108864 6 6007 4 8 0 0 0 0 0 0;-410155 67108864 6 6007 4 4 1 0 0 0 0 0;-290361 16777216 6 6007 4 4 0 1 0 0 0 0;-10017 524288 6 6007 4 4 0 0 0 1 0 0;-1031469 16777216 6 6007 4 4 0 0 0 0 1 0;373009 16777216 6 6007 4 4 0 0 0 0 0 1;1931691 67108864 6 6007 4 4 0 0 0 0 0 0;-567337 67108864 6 6007 1 8 1 0 0 0 0 0;-1932935 67108864 6 6007 1 8 0 1 0 0 0 0;-977463 8388608 6 6007 1 8 0 0 1 0 0 0;-790287 8388608 6 6007 1 8 0 0 0 1 0 0;-9649321 67108864 6 6007 1 8 0 0 0 0 1 0;-7573183 67108864 6 6007 1 8 0 0 0 0 0 1;11027291 67108864 6 6007 1 8 0 0 0 0 0 0;-9906781 67108864 6 6007 1 6 0 0 0 1 0 0;-858553 16777216 6 6007 1 6 0 0 0 0 0 1;4216101 33554432 6 6007 1 6 0 0 0 0 0 0;-478767 67108864 6 6007 1 4 1 0 0 0 0 0;-578565 67108864 6 6007 1 4 0 1 0 0 0 0;-1388705 67108864 6 6007 1 4 0 0 1 0 0 0;-385263 8388608 6 6007 1 4 0 0 0 1 0 0;-634597 67108864 6 6007 1 4 0 0 0 0 1 0;-2737605 67108864 6 6007 1 4 0 0 0 0 0 1;1896967 33554432 6 6007 1 4 0 0 0 0 0 0;-1070005 33554432 6 6007 1 2 1 0 0 0 0 0;-1456345 33554432 6 6007 1 2 0 1 0 0 0 0;-1004669 67108864 6 6007 1 2 0 0 0 1 0 0;-1897995 33554432 6 6007 1 2 0 0 0 0 1 0;-2861321 67108864 6 6007 1 2 0 0 0 0 0 1;2290983 33554432 6 6007 1 2 0 0 0 0 0 0;-541533 16777216 6 6007 1 1 0 0 1 0 0 0;-1882805 67108864 6 6007 1 1 0 0 0 1 0 0;-1806533 33554432 6 6007 1 1 0 0 0 0 0 1;27559 524288 6 6007 1 1 0 0 0 0 0 0;-12242045 67108864 6 6007 0 10 0 1 0 0 0 0;-350211 67108864 6 6007 0 10 0 0 1 0 0 0;-436447 8388608 6 6007 0 10 0 0 0 1 0 0;-6821477 67108864 6 6007 0 10 0 0 0 0 1 0;-218551 33554432 6 6007 0 10 0 0 0 0 0 1;3531331 67108864 6 6007 0 10 0 0 0 0 0 0;-1351211 33554432 6 6007 0 9 0 0 0 1 0 0;-89285 33554432 6 6007 0 9 0 0 0 0 0 1;385973 16777216 6 6007 0 9 0 0 0 0 0 0;-105317 33554432 6 6007 0 4 1 0 0 0 0 0;-448535 67108864 6 6007 0 4 0 1 0 0 0 0;-6798239 67108864 6 6007 0 4 0 0 0 1 0 0;-255543 2097152 6 6007 0 4 0 0 0 0 1 0;-794415 67108864 6 6007 0 4 0 0 0 0 0 1;3242595 67108864 6 6007 0 4 0 0 0 0 0 0;-1434357 33554432 6 6007 0 1 1 0 0 0 0 0;-1318301 67108864 6 6007 0 1 0 1 0 0 0 0;-1398541 33554432 6 6007 0 1 0 0 1 0 0 0;-1340887 33554432 6 6007 0 1 0 0 0 1 0 0;-434673 8388608 6 6007 0 1 0 0 0 0 1 0;-153221 4194304 6 6007 0 1 0 0 0 0 0 1;3836243 33554432 6 6007 0 1 0 0 0 0 0 0;-2309209 67108864 6 6007 0 0 0 1 0 0 0 0;-3731695 67108864 6 6007 0 0 0 0 0 1 0 0;-2854891 67108864 6 6007 0 0 0 0 0 0 1 0;-324533 33554432 6 6007 0 0 0 0 0 0 0 1;1915867 67108864 6 6007 0 0 0 0 0 0 0 0;-2759645 67108864 6 5951 12 12 1 0 0 0 0 0;-1575507 16777216 6 5951 12 12 0 1 0 0 0 0;-407705 8388608 6 5951 12 12 0 0 1 0 0 0;-1285977 33554432 6 5951 12 12 0 0 0 0 1 0;-2761383 67108864 6 5951 12 12 0 0 0 0 0 1;1715389 16777216 6 5951 12 12 0 0 0 0 0 0;-3907465 67108864 6 5951 9 12 1 0 0 0 0 0;-1231251 16777216 6 5951 9 12 0 1 0 0 0 0;-1540943 67108864 6 5951 9 12 0 0 1 0 0 0;-2547441 67108864 6 5951 9 12 0 0 0 1 0 0;-2277729 67108864 6 5951 9 12 0 0 0 0 1 0;-9055603 33554432 6 5951 9 12 0 0 0 0 0 1;2129867 16777216 6 5951 9 12 0 0 0 0 0 0;-1485303 67108864 6 5951 9 10 1 0 0 0 0 0;-225275 4194304 6 5951 9 10 0 1 0 0 0 0;-1509053 67108864 6 5951 9 10 0 0 1 0 0 0;-2418505 67108864 6 5951 9 10 0 0 0 0 1 0;-11003107 67108864 6 5951 9 10 0 0 0 0 0 1;8447103 67108864 6 5951 9 10 0 0 0 0 0 0;-1113859 67108864 6 5951 9 9 1 0 0 0 0 0;-3772067 67108864 6 5951 9 9 0 1 0 0 0 0;-232905 16777216 6 5951 9 9 0 0 1 0 0 0;-35609 524288 6 5951 9 9 0 0 0 1 0 0;-1097959 33554432 6 5951 9 9 0 0 0 0 1 0;-7583643 67108864 6 5951 9 9 0 0 0 0 0 1;6767833 67108864 6 5951 9 9 0 0 0 0 0 0;-554573 67108864 6 5951 8 12 1 0 0 0 0 0;-542341 67108864 6 5951 8 12 0 1 0 0 0 0;-926939 67108864 6 5951 8 12 0 0 1 0 0 0;-492703 33554432 6 5951 8 12 0 0 0 0 1 0;-552331 67108864 6 5951 8 12 0 0 0 0 0 1;1780795 33554432 6 5951 8 12 0 0 0 0 0 0;-558627 16777216 6 5951 8 9 1 0 0 0 0 0;-206383 16777216 6 5951 8 9 0 1 0 0 0 0;-1264279 67108864 6 5951 8 9 0 0 1 0 0 0;-5774977 16777216 6 5951 8 9 0 0 0 1 0 0;-118483 8388608 6 5951 8 9 0 0 0 0 1 0;-5455863 33554432 6 5951 8 9 0 0 0 0 0 1;1879539 16777216 6 5951 8 9 0 0 0 0 0 0;-2111085 67108864 6 5951 8 8 1 0 0 0 0 0;-1974107 67108864 6 5951 8 8 0 1 0 0 0 0;-936247 33554432 6 5951 8 8 0 0 1 0 0 0;-8593957 67108864 6 5951 8 8 0 0 0 0 1 0;-5902091 67108864 6 5951 8 8 0 0 0 0 0 1;2702261 16777216 6 5951 8 8 0 0 0 0 0 0;-3500477 67108864 6 5951 5 12 1 0 0 0 0 0;-4452791 67108864 6 5951 5 12 0 1 0 0 0 0;-188561 33554432 6 5951 5 12 0 0 1 0 0 0;-2115169 67108864 6 5951 5 12 0 0 0 0 1 0;-538147 67108864 6 5951 5 12 0 0 0 0 0 1;3738437 67108864 6 5951 5 12 0 0 0 0 0 0;-505705 33554432 6 5951 5 9 1 0 0 0 0 0;-2659427 67108864 6 5951 5 9 0 1 0 0 0 0;-201331 33554432 6 5951 5 9 0 0 1 0 0 0;-4662989 67108864 6 5951 5 9 0 0 0 1 0 0;-4781329 67108864 6 5951 5 9 0 0 0 0 1 0;-7037171 67108864 6 5951 5 9 0 0 0 0 0 1;2556961 33554432 6 5951 5 9 0 0 0 0 0 0;-790903 67108864 6 5951 5 8 1 0 0 0 0 0;-347677 33554432 6 5951 5 8 0 1 0 0 0 0;-1591639 67108864 6 5951 5 8 0 0 1 0 0 0;-3659505 33554432 6 5951 5 8 0 0 0 0 1 0;-6618937 67108864 6 5951 5 8 0 0 0 0 0 1;5323867 67108864 6 5951 5 8 0 0 0 0 0 0;-807147 16777216 6 5951 5 5 1 0 0 0 0 0;-1810989 67108864 6 5951 5 5 0 1 0 0 0 0;-1299207 67108864 6 5951 5 5 0 0 1 0 0 0;-1964239 33554432 6 5951 5 5 0 0 0 0 1 0;-3469135 67108864 6 5951 5 5 0 0 0 0 0 1;1798489 16777216 6 5951 5 5 0 0 0 0 0 0;-41113 4194304 6 5951 4 12 1 0 0 0 0 0;-249675 33554432 6 5951 4 12 0 1 0 0 0 0;-347667 67108864 6 5951 4 12 0 0 1 0 0 0;-439365 33554432 6 5951 4 12 0 0 0 0 1 0;-100857 1048576 6 5951 4 12 0 0 0 0 0 1;2683955 67108864 6 5951 4 12 0 0 0 0 0 0;-738165 33554432 6 5951 4 9 1 0 0 0 0 0;-119215 8388608 6 5951 4 9 0 1 0 0 0 0;-1017363 67108864 6 5951 4 9 0 0 1 0 0 0;-4306639 33554432 6 5951 4 9 0 0 0 1 0 0;-746867 67108864 6 5951 4 9 0 0 0 0 1 0;-5400083 16777216 6 5951 4 9 0 0 0 0 0 1;44443 524288 6 5951 4 9 0 0 0 0 0 0;-132715 67108864 6 5951 4 8 1 0 0 0 0 0;-168403 33554432 6 5951 4 8 0 1 0 0 0 0;-312973 67108864 6 5951 4 8 0 0 1 0 0 0;-5518949 67108864 6 5951 4 8 0 0 0 0 1 0;-4568021 67108864 6 5951 4 8 0 0 0 0 0 1;1842063 67108864 6 5951 4 8 0 0 0 0 0 0;-626497 67108864 6 5951 4 5 1 0 0 0 0 0;-595203 67108864 6 5951 4 5 0 1 0 0 0 0;-132661 33554432 6 5951 4 5 0 0 1 0 0 0;-6934713 33554432 6 5951 4 5 0 0 0 0 1 0;-4616731 33554432 6 5951 4 5 0 0 0 0 0 1;6127919 67108864 6 5951 4 5 0 0 0 0 0 0;-2276231 67108864 6 5951 4 4 1 0 0 0 0 0;-138889 4194304 6 5951 4 4 0 1 0 0 0 0;-2082137 67108864 6 5951 4 4 0 0 1 0 0 0;-1871325 33554432 6 5951 4 4 0 0 0 0 1 0;-4279861 16777216 6 5951 4 4 0 0 0 0 0 1;12283095 67108864 6 5951 4 4 0 0 0 0 0 0;-47621 2097152 6 5951 2 12 1 0 0 0 0 0;-758843 16777216 6 5951 2 12 0 1 0 0 0 0;-2023847 33554432 6 5951 2 12 0 0 1 0 0 0;-3476363 67108864 6 5951 2 12 0 0 0 1 0 0;-125325 8388608 6 5951 2 12 0 0 0 0 1 0;-1224063 33554432 6 5951 2 12 0 0 0 0 0 1;7544029 67108864 6 5951 2 12 0 0 0 0 0 0;-58415 4194304 6 5951 2 10 1 0 0 0 0 0;-3990187 33554432 6 5951 2 10 0 1 0 0 0 0;-964407 67108864 6 5951 2 10 0 0 1 0 0 0;-3160307 33554432 6 5951 2 10 0 0 0 1 0 0;-3072331 67108864 6 5951 2 10 0 0 0 0 1 0;-2113731 16777216 6 5951 2 10 0 0 0 0 0 1;1900149 16777216 6 5951 2 10 0 0 0 0 0 0;-167209 8388608 6 5951 2 9 1 0 0 0 0 0;-3615163 33554432 6 5951 2 9 0 1 0 0 0 0;-166623 8388608 6 5951 2 9 0 0 1 0 0 0;-4019281 67108864 6 5951 2 9 0 0 0 1 0 0;-993985 67108864 6 5951 2 9 0 0 0 0 1 0;-9537429 67108864 6 5951 2 9 0 0 0 0 0 1;11037619 67108864 6 5951 2 9 0 0 0 0 0 0;-571297 33554432 6 5951 2 8 1 0 0 0 0 0;-920567 67108864 6 5951 2 8 0 1 0 0 0 0;-1108995 67108864 6 5951 2 8 0 0 1 0 0 0;-14050729 67108864 6 5951 2 8 0 0 0 1 0 0;-518261 67108864 6 5951 2 8 0 0 0 0 1 0;-7788991 67108864 6 5951 2 8 0 0 0 0 0 1;2964339 33554432 6 5951 2 8 0 0 0 0 0 0;-1835213 67108864 6 5951 2 5 1 0 0 0 0 0;-5110583 67108864 6 5951 2 5 0 1 0 0 0 0;-310021 33554432 6 5951 2 5 0 0 1 0 0 0;-13935489 67108864 6 5951 2 5 0 0 0 1 0 0;-1273003 33554432 6 5951 2 5 0 0 0 0 1 0;-1157447 8388608 6 5951 2 5 0 0 0 0 0 1;2936743 33554432 6 5951 2 5 0 0 0 0 0 0;-343823 67108864 6 5951 2 4 1 0 0 0 0 0;-418917 33554432 6 5951 2 4 0 1 0 0 0 0;-314587 67108864 6 5951 2 4 0 0 1 0 0 0;-2076535 33554432 6 5951 2 4 0 0 0 1 0 0;-235333 16777216 6 5951 2 4 0 0 0 0 1 0;-9658761 67108864 6 5951 2 4 0 0 0 0 0 1;2094419 33554432 6 5951 2 4 0 0 0 0 0 0;-2114267 67108864 6 5951 2 3 1 0 0 0 0 0;-2572435 67108864 6 5951 2 3 0 1 0 0 0 0;-452849 16777216 6 5951 2 3 0 0 1 0 0 0;-446659 8388608 6 5951 2 3 0 0 0 0 1 0;-3345907 67108864 6 5951 2 3 0 0 0 0 0 1;5444379 33554432 6 5951 2 3 0 0 0 0 0 0;-708503 33554432 6 5951 2 2 1 0 0 0 0 0;-1805745 33554432 6 5951 2 2 0 1 0 0 0 0;-650503 33554432 6 5951 2 2 0 0 1 0 0 0;-4561133 67108864 6 5951 2 2 0 0 0 1 0 0;-2697125 67108864 6 5951 2 2 0 0 0 0 1 0;-8496893 67108864 6 5951 2 2 0 0 0 0 0 1;8314099 67108864 6 5951 2 2 0 0 0 0 0 0;-1089175 67108864 6 5951 1 12 1 0 0 0 0 0;-3805709 67108864 6 5951 1 12 0 1 0 0 0 0;-692419 67108864 6 5951 1 12 0 0 1 0 0 0;-1234661 33554432 6 5951 1 12 0 0 0 0 1 0;-1849317 33554432 6 5951 1 12 0 0 0 0 0 1;1565359 16777216 6 5951 1 12 0 0 0 0 0 0;-795669 67108864 6 5951 1 9 1 0 0 0 0 0;-959737 33554432 6 5951 1 9 0 1 0 0 0 0;-318015 33554432 6 5951 1 9 0 0 1 0 0 0;-2880709 67108864 6 5951 1 9 0 0 0 1 0 0;-828389 33554432 6 5951 1 9 0 0 0 0 1 0;-4552871 67108864 6 5951 1 9 0 0 0 0 0 1;4764061 67108864 6 5951 1 9 0 0 0 0 0 0;-313407 33554432 6 5951 1 8 1 0 0 0 0 0;-786473 33554432 6 5951 1 8 0 1 0 0 0 0;-309127 33554432 6 5951 1 8 0 0 1 0 0 0;-1223001 16777216 6 5951 1 8 0 0 0 0 1 0;-698209 16777216 6 5951 1 8 0 0 0 0 0 1;3858737 67108864 6 5951 1 8 0 0 0 0 0 0;-421889 33554432 6 5951 1 5 1 0 0 0 0 0;-40831 2097152 6 5951 1 5 0 1 0 0 0 0;-444375 67108864 6 5951 1 5 0 0 1 0 0 0;-1562781 67108864 6 5951 1 5 0 0 0 0 1 0;-4513773 67108864 6 5951 1 5 0 0 0 0 0 1;119113 2097152 6 5951 1 5 0 0 0 0 0 0;-695363 67108864 6 5951 1 4 1 0 0 0 0 0;-2073121 67108864 6 5951 1 4 0 1 0 0 0 0;-363295 33554432 6 5951 1 4 0 0 1 0 0 0;-4300633 67108864 6 5951 1 4 0 0 0 0 1 0;-2846139 33554432 6 5951 1 4 0 0 0 0 0 1;4454057 67108864 6 5951 1 4 0 0 0 0 0 0;-308627 33554432 6 5951 1 2 1 0 0 0 0 0;-1757223 33554432 6 5951 1 2 0 1 0 0 0 0;-8893 524288 6 5951 1 2 0 0 1 0 0 0;-61613 1048576 6 5951 1 2 0 0 0 1 0 0;-542291 16777216 6 5951 1 2 0 0 0 0 1 0;-5777995 67108864 6 5951 1 2 0 0 0 0 0 1;6381635 67108864 6 5951 1 2 0 0 0 0 0 0;-850651 33554432 6 5951 1 1 1 0 0 0 0 0;-3561315 67108864 6 5951 1 1 0 1 0 0 0 0;-335917 16777216 6 5951 1 1 0 0 1 0 0 0;-2366005 33554432 6 5951 1 1 0 0 0 0 1 0;-5832793 67108864 6 5951 1 1 0 0 0 0 0 1;4460585 33554432 6 5951 1 1 0 0 0 0 0 0;-103629 16777216 6 5951 0 12 1 0 0 0 0 0;-377877 4194304 6 5951 0 12 0 1 0 0 0 0;-1111209 33554432 6 5951 0 12 0 0 1 0 0 0;-834935 67108864 6 5951 0 12 0 0 0 0 1 0;-180655 16777216 6 5951 0 12 0 0 0 0 0 1;318141 16777216 6 5951 0 12 0 0 0 0 0 0;-1785233 67108864 6 5951 0 9 1 0 0 0 0 0;-10270833 67108864 6 5951 0 9 0 1 0 0 0 0;-224215 8388608 6 5951 0 9 0 0 1 0 0 0;-8039743 67108864 6 5951 0 9 0 0 0 1 0 0;-2322365 33554432 6 5951 0 9 0 0 0 0 1 0;-459287 4194304 6 5951 0 9 0 0 0 0 0 1;4872015 33554432 6 5951 0 9 0 0 0 0 0 0;-15673 2097152 6 5951 0 8 1 0 0 0 0 0;-548605 67108864 6 5951 0 8 0 1 0 0 0 0;-216705 33554432 6 5951 0 8 0 0 1 0 0 0;-3530417 33554432 6 5951 0 8 0 0 0 0 1 0;-3385257 67108864 6 5951 0 8 0 0 0 0 0 1;2846381 67108864 6 5951 0 8 0 0 0 0 0 0;-551547 33554432 6 5951 0 5 1 0 0 0 0 0;-1779737 33554432 6 5951 0 5 0 1 0 0 0 0;-1288513 67108864 6 5951 0 5 0 0 1 0 0 0;-9299713 67108864 6 5951 0 5 0 0 0 0 1 0;-1150755 33554432 6 5951 0 5 0 0 0 0 0 1;7595025 67108864 6 5951 0 5 0 0 0 0 0 0;-1510983 67108864 6 5951 0 4 1 0 0 0 0 0;-1529333 67108864 6 5951 0 4 0 1 0 0 0 0;-1125757 67108864 6 5951 0 4 0 0 1 0 0 0;-8903095 67108864 6 5951 0 4 0 0 0 0 1 0;-2776833 67108864 6 5951 0 4 0 0 0 0 0 1;3395539 33554432 6 5951 0 4 0 0 0 0 0 0;-1064383 67108864 6 5951 0 2 1 0 0 0 0 0;-1348085 33554432 6 5951 0 2 0 1 0 0 0 0;-1055195 67108864 6 5951 0 2 0 0 1 0 0 0;-3942873 67108864 6 5951 0 2 0 0 0 1 0 0;-1584137 33554432 6 5951 0 2 0 0 0 0 1 0;-3368553 67108864 6 5951 0 2 0 0 0 0 0 1;6916003 67108864 6 5951 0 2 0 0 0 0 0 0;216193 67108864 6 5951 0 1 1 0 0 0 0 0;-1057515 67108864 6 5951 0 1 0 1 0 0 0 0;-23427 8388608 6 5951 0 1 0 0 1 0 0 0;-3016157 67108864 6 5951 0 1 0 0 0 0 1 0;-1797571 33554432 6 5951 0 1 0 0 0 0 0 1;2573529 67108864 6 5951 0 1 0 0 0 0 0 0;-1255941 67108864 6 5951 0 0 1 0 0 0 0 0;-2231195 67108864 6 5951 0 0 0 1 0 0 0 0;-2900935 67108864 6 5951 0 0 0 0 1 0 0 0;-3317749 67108864 6 5951 0 0 0 0 0 0 1 0;-3181289 67108864 6 5951 0 0 0 0 0 0 0 1;817213 8388608 6 5951 0 0 0 0 0 0 0 0;1369 33554432 6 5950 12 12 0 0 1 0 0 0;-54677 33554432 6 5950 12 12 0 0 0 0 1 0;-858453 33554432 6 5950 12 12 0 0 0 0 0 1;218539 16777216 6 5950 12 12 0 0 0 0 0 0;-226497 4194304 6 5950 8 12 0 0 1 0 0 0;-481713 16777216 6 5950 8 12 0 0 0 0 1 0;-520003 33554432 6 5950 8 12 0 0 0 0 0 1;3295405 33554432 6 5950 8 12 0 0 0 0 0 0;-639435 33554432 6 5950 8 8 0 0 1 0 0 0;-2641329 67108864 6 5950 8 8 0 0 0 0 1 0;-636647 33554432 6 5950 8 8 0 0 0 0 0 1;876231 16777216 6 5950 8 8 0 0 0 0 0 0;-526419 67108864 6 5950 4 12 1 0 0 0 0 0;266211 67108864 6 5950 4 12 0 1 0 0 0 0;-27051 33554432 6 5950 4 12 0 0 1 0 0 0;30525 8388608 6 5950 4 12 0 0 0 0 1 0;-928871 16777216 6 5950 4 12 0 0 0 0 0 1;-1002459 67108864 6 5950 4 12 0 0 0 0 0 0;-555579 33554432 6 5950 4 8 1 0 0 0 0 0;-1979407 67108864 6 5950 4 8 0 1 0 0 0 0;-372517 67108864 6 5950 4 8 0 0 1 0 0 0;-1528581 67108864 6 5950 4 8 0 0 0 0 1 0;-69939 8388608 6 5950 4 8 0 0 0 0 0 1;103749 1048576 6 5950 4 8 0 0 0 0 0 0;-142777 8388608 6 5950 4 5 0 0 1 0 0 0;-2035329 16777216 6 5950 4 5 0 0 0 0 1 0;796959 33554432 6 5950 4 5 0 0 0 0 0 1;-64687 8388608 6 5950 4 5 0 0 0 0 0 0;-1995199 67108864 6 5950 4 4 1 0 0 0 0 0;-360241 16777216 6 5950 4 4 0 1 0 0 0 0;-358693 8388608 6 5950 4 4 0 0 1 0 0 0;-103309 16777216 6 5950 4 4 0 0 0 0 1 0;-13624353 67108864 6 5950 4 4 0 0 0 0 0 1;8824909 67108864 6 5950 4 4 0 0 0 0 0 0;-611061 67108864 6 5950 2 12 1 0 0 0 0 0;-15627695 67108864 6 5950 2 12 0 1 0 0 0 0;-31413 8388608 6 5950 2 12 0 0 1 0 0 0;-44757 67108864 6 5950 2 12 0 0 0 1 0 0;-660669 67108864 6 5950 2 12 0 0 0 0 1 0;-2933431 67108864 6 5950 2 12 0 0 0 0 0 1;4148677 67108864 6 5950 2 12 0 0 0 0 0 0;-651833 16777216 6 5950 2 10 0 0 1 0 0 0;-913889 33554432 6 5950 2 10 0 0 0 0 1 0;-1805833 16777216 6 5950 2 10 0 0 0 0 0 1;3997733 33554432 6 5950 2 10 0 0 0 0 0 0;-39359 4194304 6 5950 2 9 0 0 1 0 0 0;-1940959 33554432 6 5950 2 9 0 0 0 1 0 0;-537465 67108864 6 5950 2 9 0 0 0 0 1 0;-2327275 67108864 6 5950 2 9 0 0 0 0 0 1;125209 4194304 6 5950 2 9 0 0 0 0 0 0;-391021 33554432 6 5950 2 8 1 0 0 0 0 0;-994751 67108864 6 5950 2 8 0 1 0 0 0 0;-413047 33554432 6 5950 2 8 0 0 1 0 0 0;-10968023 67108864 6 5950 2 8 0 0 0 1 0 0;-740827 33554432 6 5950 2 8 0 0 0 0 1 0;-208991 16777216 6 5950 2 8 0 0 0 0 0 1;713365 8388608 6 5950 2 8 0 0 0 0 0 0;1184839 67108864 6 5950 2 5 1 0 0 0 0 0;-8792005 67108864 6 5950 2 5 0 1 0 0 0 0;253555 67108864 6 5950 2 5 0 0 1 0 0 0;-285737 8388608 6 5950 2 5 0 0 0 1 0 0;-178667 33554432 6 5950 2 5 0 0 0 0 1 0;-951779 67108864 6 5950 2 5 0 0 0 0 0 1;120675 4194304 6 5950 2 5 0 0 0 0 0 0;441603 67108864 6 5950 2 4 1 0 0 0 0 0;124635 16777216 6 5950 2 4 0 1 0 0 0 0;-406945 16777216 6 5950 2 4 0 0 1 0 0 0;1150487 33554432 6 5950 2 4 0 0 0 1 0 0;-41339 16777216 6 5950 2 4 0 0 0 0 1 0;-1778097 33554432 6 5950 2 4 0 0 0 0 0 1;-85979 33554432 6 5950 2 4 0 0 0 0 0 0;-905997 33554432 6 5950 2 3 1 0 0 0 0 0"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+-- Residual merge page-window format v1
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0002.rows.drop 20118).take 181) =
+      ((EN.Certificate.ReplayResidualRows.Merge07Part0002Slice039.rows).drop 150).take 181 := by
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 150 181 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge07Part0002Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice018.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice019.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice020.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice021.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice022.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice023.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice024.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice025.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice026.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice027.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice028.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice029.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice030.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice031.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice032.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice033.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice034.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice035.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice036.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice037.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice038.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice039.prefixPageLength (by decide))
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice040.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice041.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice042.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice043.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice044.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice045.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice046.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice047.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice048.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice049.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice050.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice051.rows
+  exact PrefixCheckMain.finish h
+
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0003.rows.drop 21876).take 512) =
+      ((EN.Certificate.ReplayResidualRows.Merge07Part0003Slice042.rows ++ EN.Certificate.ReplayResidualRows.Merge07Part0003Slice043.rows).drop 372).take 512 := by
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 372 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge07Part0003Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice018.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice019.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice020.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice021.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice022.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice023.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice024.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice025.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice026.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice027.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice028.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice029.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice030.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice031.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice032.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice033.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice034.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice035.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice036.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice037.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice038.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice039.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice040.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice041.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice042.prefixPageLength EN.Certificate.ReplayResidualRows.Merge07Part0003Slice043.prefixPageLength (by decide))
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice044.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice045.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice046.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice047.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice048.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice049.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice050.rows
+  exact PrefixCheckMain.finish h
+
+theorem checked : ReplayPlan000_325.merge 693 409641312876704153790884257819791691644185346870557900420569751888112464717234105982376225359059130343939782564939303282571755312292923266917742182670282583105018149669233073395866997096208688980649866177735124155635155644327639135117213359192773308494389116373215429005502734611282146951556867425231787413
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0002.rows.drop 20118).take 181) ((EN.Certificate.ReplayResidualRows.Merge07Part0003.rows.drop 21876).take 512) = rows := by
+  rw [leftWindow, rightWindow]
+  checked_eq
+
+
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice059
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice060 -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice060
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+
+noncomputable def rows : ReplayTerms := patternRows% "-9982269 67108864 6 5950 2 3 0 1 0 0 0 0;-442685 16777216 6 5950 2 3 0 0 1 0 0 0;-1509865 33554432 6 5950 2 3 0 0 0 0 1 0;-3347263 67108864 6 5950 2 3 0 0 0 0 0 1;1231461 8388608 6 5950 2 3 0 0 0 0 0 0;-991125 67108864 6 5950 2 2 1 0 0 0 0 0;-1596219 67108864 6 5950 2 2 0 1 0 0 0 0;-469697 33554432 6 5950 2 2 0 0 1 0 0 0;58835 16777216 6 5950 2 2 0 0 0 1 0 0;-1016137 67108864 6 5950 2 2 0 0 0 0 1 0;-2788993 33554432 6 5950 2 2 0 0 0 0 0 1;6632015 67108864 6 5950 2 2 0 0 0 0 0 0;-29077 4194304 6 5950 1 12 0 0 1 0 0 0;-9671 1048576 6 5950 1 12 0 0 0 0 1 0;-1517017 33554432 6 5950 1 12 0 0 0 0 0 1;739025 16777216 6 5950 1 12 0 0 0 0 0 0;-114919 33554432 6 5950 1 8 0 0 1 0 0 0;-3720689 67108864 6 5950 1 8 0 0 0 0 1 0;-1182983 33554432 6 5950 1 8 0 0 0 0 0 1;1055 32768 6 5950 1 8 0 0 0 0 0 0;-478049 67108864 6 5950 1 4 1 0 0 0 0 0;226573 33554432 6 5950 1 4 0 1 0 0 0 0;-87881 33554432 6 5950 1 4 0 0 1 0 0 0;10211 8388608 6 5950 1 4 0 0 0 0 1 0;-1280267 33554432 6 5950 1 4 0 0 0 0 0 1;865343 67108864 6 5950 1 4 0 0 0 0 0 0;-1653375 67108864 6 5950 1 2 1 0 0 0 0 0;-3006465 67108864 6 5950 1 2 0 1 0 0 0 0;-441573 16777216 6 5950 1 2 0 0 1 0 0 0;-263583 67108864 6 5950 1 2 0 0 0 1 0 0;-333987 67108864 6 5950 1 2 0 0 0 0 1 0;-967257 8388608 6 5950 1 2 0 0 0 0 0 1;157569 1048576 6 5950 1 2 0 0 0 0 0 0;-1382263 33554432 6 5950 1 1 0 0 1 0 0 0;-1240021 67108864 6 5950 1 1 0 0 0 0 1 0;-1352709 16777216 6 5950 1 1 0 0 0 0 0 1;698119 8388608 6 5950 1 1 0 0 0 0 0 0;-542041 67108864 6 5949 12 12 1 0 0 0 0 0;-373311 8388608 6 5949 12 12 0 1 0 0 0 0;-180889 16777216 6 5949 12 12 0 0 1 0 0 0;-3347075 33554432 6 5949 12 12 0 0 0 0 1 0;-1363503 67108864 6 5949 12 12 0 0 0 0 0 1;5440569 67108864 6 5949 12 12 0 0 0 0 0 0;-1148287 67108864 6 5949 9 12 1 0 0 0 0 0;-1810199 16777216 6 5949 9 12 0 1 0 0 0 0;-575077 33554432 6 5949 9 12 0 0 1 0 0 0;-2696589 67108864 6 5949 9 12 0 0 0 1 0 0;-1738843 33554432 6 5949 9 12 0 0 0 0 1 0;-6837149 67108864 6 5949 9 12 0 0 0 0 0 1;2941371 33554432 6 5949 9 12 0 0 0 0 0 0;-2438883 67108864 6 5949 9 10 1 0 0 0 0 0;-453389 4194304 6 5949 9 10 0 1 0 0 0 0;-1955035 67108864 6 5949 9 10 0 0 1 0 0 0;-932983 16777216 6 5949 9 10 0 0 0 0 1 0;-7766889 67108864 6 5949 9 10 0 0 0 0 0 1;11848153 67108864 6 5949 9 10 0 0 0 0 0 0;-817087 67108864 6 5949 9 9 1 0 0 0 0 0;-4561843 67108864 6 5949 9 9 0 1 0 0 0 0;-786157 67108864 6 5949 9 9 0 0 1 0 0 0;-3754121 67108864 6 5949 9 9 0 0 0 1 0 0;-118897 2097152 6 5949 9 9 0 0 0 0 1 0;-4761333 67108864 6 5949 9 9 0 0 0 0 0 1;6595075 67108864 6 5949 9 9 0 0 0 0 0 0;-781233 33554432 6 5949 8 12 1 0 0 0 0 0;-308077 33554432 6 5949 8 12 0 1 0 0 0 0;-1201101 67108864 6 5949 8 12 0 0 1 0 0 0;-963263 33554432 6 5949 8 12 0 0 0 0 1 0;-271525 16777216 6 5949 8 12 0 0 0 0 0 1;6392347 67108864 6 5949 8 12 0 0 0 0 0 0;-82555 16777216 6 5949 8 9 1 0 0 0 0 0;-617587 67108864 6 5949 8 9 0 1 0 0 0 0;-351895 67108864 6 5949 8 9 0 0 1 0 0 0;-241667 33554432 6 5949 8 9 0 0 0 1 0 0;-432605 67108864 6 5949 8 9 0 0 0 0 1 0;-3066051 33554432 6 5949 8 9 0 0 0 0 0 1;2070403 67108864 6 5949 8 9 0 0 0 0 0 0;-953975 67108864 6 5949 8 8 1 0 0 0 0 0;-2603453 67108864 6 5949 8 8 0 1 0 0 0 0;-407789 33554432 6 5949 8 8 0 0 1 0 0 0;-1839369 33554432 6 5949 8 8 0 0 0 0 1 0;-2747789 67108864 6 5949 8 8 0 0 0 0 0 1;9043755 67108864 6 5949 8 8 0 0 0 0 0 0;-809695 67108864 6 5949 5 12 1 0 0 0 0 0;-3284059 67108864 6 5949 5 12 0 1 0 0 0 0;-655419 33554432 6 5949 5 12 0 0 1 0 0 0;-628199 16777216 6 5949 5 12 0 0 0 0 1 0;61313 16777216 6 5949 5 12 0 0 0 0 0 1;2491455 67108864 6 5949 5 12 0 0 0 0 0 0;-783257 67108864 6 5949 5 9 1 0 0 0 0 0;-858905 8388608 6 5949 5 9 0 1 0 0 0 0;-646141 67108864 6 5949 5 9 0 0 1 0 0 0;-33305 1048576 6 5949 5 9 0 0 0 1 0 0;-3216141 67108864 6 5949 5 9 0 0 0 0 1 0;-5272261 67108864 6 5949 5 9 0 0 0 0 0 1;4002379 67108864 6 5949 5 9 0 0 0 0 0 0;-1080421 67108864 6 5949 5 8 1 0 0 0 0 0;-106477 16777216 6 5949 5 8 0 1 0 0 0 0;-2586435 67108864 6 5949 5 8 0 0 1 0 0 0;-989737 33554432 6 5949 5 8 0 0 0 0 1 0;-630261 67108864 6 5949 5 8 0 0 0 0 0 1;392271 4194304 6 5949 5 8 0 0 0 0 0 0;-1638629 67108864 6 5949 5 5 1 0 0 0 0 0;-1933171 16777216 6 5949 5 5 0 1 0 0 0 0;-1120167 67108864 6 5949 5 5 0 0 1 0 0 0;-3325665 33554432 6 5949 5 5 0 0 0 0 1 0;-2746717 67108864 6 5949 5 5 0 0 0 0 0 1;1446439 16777216 6 5949 5 5 0 0 0 0 0 0;-565655 67108864 6 5949 4 12 1 0 0 0 0 0;-378867 67108864 6 5949 4 12 0 1 0 0 0 0;-806745 33554432 6 5949 4 12 0 0 1 0 0 0;297587 33554432 6 5949 4 12 0 0 0 0 1 0;-1645135 67108864 6 5949 4 12 0 0 0 0 0 1;1909145 67108864 6 5949 4 12 0 0 0 0 0 0;305697 8388608 6 5949 4 9 1 0 0 0 0 0;257969 33554432 6 5949 4 9 0 1 0 0 0 0;92189 16777216 6 5949 4 9 0 0 1 0 0 0;-17325 1048576 6 5949 4 9 0 0 0 1 0 0;44959 67108864 6 5949 4 9 0 0 0 0 1 0;-19822087 67108864 6 5949 4 9 0 0 0 0 0 1;-574071 16777216 6 5949 4 9 0 0 0 0 0 0;-221975 67108864 6 5949 4 8 1 0 0 0 0 0;78835 67108864 6 5949 4 8 0 1 0 0 0 0;-1867363 67108864 6 5949 4 8 0 0 1 0 0 0;274497 33554432 6 5949 4 8 0 0 0 0 1 0;-1275091 8388608 6 5949 4 8 0 0 0 0 0 1;2289405 67108864 6 5949 4 8 0 0 0 0 0 0;-16173 2097152 6 5949 4 5 1 0 0 0 0 0;-681625 67108864 6 5949 4 5 0 1 0 0 0 0;92405 8388608 6 5949 4 5 0 0 1 0 0 0;-366281 8388608 6 5949 4 5 0 0 0 0 1 0;-4821739 67108864 6 5949 4 5 0 0 0 0 0 1;896741 16777216 6 5949 4 5 0 0 0 0 0 0;554233 33554432 6 5949 4 4 1 0 0 0 0 0;-549795 33554432 6 5949 4 4 0 1 0 0 0 0;39675 33554432 6 5949 4 4 0 0 1 0 0 0;-590039 33554432 6 5949 4 4 0 0 0 0 1 0;266571 67108864 6 5949 4 4 0 0 0 0 0 1;919213 67108864 6 5949 4 4 0 0 0 0 0 0;-577265 67108864 6 5949 2 12 1 0 0 0 0 0;-1149859 16777216 6 5949 2 12 0 1 0 0 0 0;-849153 67108864 6 5949 2 12 0 0 1 0 0 0;-2406125 67108864 6 5949 2 12 0 0 0 1 0 0;-1423829 33554432 6 5949 2 12 0 0 0 0 1 0;280801 67108864 6 5949 2 12 0 0 0 0 0 1;1979213 33554432 6 5949 2 12 0 0 0 0 0 0;-1357819 67108864 6 5949 2 10 1 0 0 0 0 0;-12008969 67108864 6 5949 2 10 0 1 0 0 0 0;-1854657 67108864 6 5949 2 10 0 0 1 0 0 0;-4224009 33554432 6 5949 2 10 0 0 0 1 0 0;-5324247 67108864 6 5949 2 10 0 0 0 0 1 0;-11127327 67108864 6 5949 2 10 0 0 0 0 0 1;12303131 67108864 6 5949 2 10 0 0 0 0 0 0;-1406387 67108864 6 5949 2 9 1 0 0 0 0 0;-10037725 67108864 6 5949 2 9 0 1 0 0 0 0;-1244271 67108864 6 5949 2 9 0 0 1 0 0 0;-8044887 67108864 6 5949 2 9 0 0 0 1 0 0;-191617 4194304 6 5949 2 9 0 0 0 0 1 0;-7537311 67108864 6 5949 2 9 0 0 0 0 0 1;9297659 67108864 6 5949 2 9 0 0 0 0 0 0;-78335 67108864 6 5949 2 8 1 0 0 0 0 0;44369 33554432 6 5949 2 8 0 1 0 0 0 0;319151 33554432 6 5949 2 8 0 0 1 0 0 0;-31939 2097152 6 5949 2 8 0 0 0 1 0 0;-894999 67108864 6 5949 2 8 0 0 0 0 1 0;-2675775 33554432 6 5949 2 8 0 0 0 0 0 1;1311199 33554432 6 5949 2 8 0 0 0 0 0 0;-70285 4194304 6 5949 2 5 1 0 0 0 0 0;-6458077 67108864 6 5949 2 5 0 1 0 0 0 0;-1522339 67108864 6 5949 2 5 0 0 1 0 0 0;-880873 8388608 6 5949 2 5 0 0 0 1 0 0;-2293377 67108864 6 5949 2 5 0 0 0 0 1 0;-4793591 67108864 6 5949 2 5 0 0 0 0 0 1;7953791 67108864 6 5949 2 5 0 0 0 0 0 0;188989 67108864 6 5949 2 4 1 0 0 0 0 0;86161 67108864 6 5949 2 4 0 1 0 0 0 0;-694157 67108864 6 5949 2 4 0 0 1 0 0 0;1072217 67108864 6 5949 2 4 0 0 0 1 0 0;616651 33554432 6 5949 2 4 0 0 0 0 1 0;75371 2097152 6 5949 2 4 0 0 0 0 0 1;-1559181 33554432 6 5949 2 4 0 0 0 0 0 0;-2508841 67108864 6 5949 2 3 1 0 0 0 0 0;-4109109 33554432 6 5949 2 3 0 1 0 0 0 0;-357625 8388608 6 5949 2 3 0 0 1 0 0 0;-4144157 67108864 6 5949 2 3 0 0 0 0 1 0;-2756143 67108864 6 5949 2 3 0 0 0 0 0 1;15840503 67108864 6 5949 2 3 0 0 0 0 0 0;-1407981 67108864 6 5949 2 2 1 0 0 0 0 0;-3081109 33554432 6 5949 2 2 0 1 0 0 0 0;-812461 33554432 6 5949 2 2 0 0 1 0 0 0;-4181039 67108864 6 5949 2 2 0 0 0 1 0 0;-4018223 67108864 6 5949 2 2 0 0 0 0 1 0;-316945 8388608 6 5949 2 2 0 0 0 0 0 1;4851007 33554432 6 5949 2 2 0 0 0 0 0 0;-766571 67108864 6 5949 0 12 1 0 0 0 0 0;-4585515 67108864 6 5949 0 12 0 1 0 0 0 0;-24295 8388608 6 5949 0 12 0 0 1 0 0 0;-1011537 67108864 6 5949 0 12 0 0 0 0 1 0;331289 67108864 6 5949 0 12 0 0 0 0 0 1;724987 67108864 6 5949 0 12 0 0 0 0 0 0;-290463 67108864 6 5949 0 9 1 0 0 0 0 0;-2076327 16777216 6 5949 0 9 0 1 0 0 0 0;-364337 16777216 6 5949 0 9 0 0 1 0 0 0;-2174945 67108864 6 5949 0 9 0 0 0 1 0 0;-2467993 67108864 6 5949 0 9 0 0 0 0 1 0;-5947127 33554432 6 5949 0 9 0 0 0 0 0 1;1304507 16777216 6 5949 0 9 0 0 0 0 0 0;-1834233 67108864 6 5949 0 8 1 0 0 0 0 0;-349085 33554432 6 5949 0 8 0 1 0 0 0 0;-697235 67108864 6 5949 0 8 0 0 1 0 0 0;-148995 8388608 6 5949 0 8 0 0 0 0 1 0;861783 33554432 6 5949 0 8 0 0 0 0 0 1;2871177 33554432 6 5949 0 8 0 0 0 0 0 0;-353491 16777216 6 5949 0 5 1 0 0 0 0 0;-6844513 67108864 6 5949 0 5 0 1 0 0 0 0;-1785271 67108864 6 5949 0 5 0 0 1 0 0 0;-1738583 16777216 6 5949 0 5 0 0 0 0 1 0;-950715 33554432 6 5949 0 5 0 0 0 0 0 1;7099067 67108864 6 5949 0 5 0 0 0 0 0 0;-193623 16777216 6 5949 0 4 1 0 0 0 0 0;250261 67108864 6 5949 0 4 0 1 0 0 0 0;-211331 33554432 6 5949 0 4 0 0 1 0 0 0;133511 16777216 6 5949 0 4 0 0 0 0 1 0;253423 16777216 6 5949 0 4 0 0 0 0 0 1;416747 33554432 6 5949 0 4 0 0 0 0 0 0;-1045989 67108864 6 5949 0 2 1 0 0 0 0 0;-4965767 67108864 6 5949 0 2 0 1 0 0 0 0;-633471 67108864 6 5949 0 2 0 0 1 0 0 0;-1516293 33554432 6 5949 0 2 0 0 0 1 0 0;-823011 33554432 6 5949 0 2 0 0 0 0 1 0;-1707959 67108864 6 5949 0 2 0 0 0 0 0 1;2612111 33554432 6 5949 0 2 0 0 0 0 0 0;-697089 67108864 6 5949 0 0 1 0 0 0 0 0;-3071231 33554432 6 5949 0 0 0 1 0 0 0 0;-901615 33554432 6 5949 0 0 0 0 1 0 0 0;-8117907 67108864 6 5949 0 0 0 0 0 0 1 0;-1276311 33554432 6 5949 0 0 0 0 0 0 0 1;9990521 67108864 6 5949 0 0 0 0 0 0 0 0;-395933 16777216 6 5948 12 12 0 0 1 0 0 0;-430351 33554432 6 5948 12 12 0 0 0 0 1 0;-211325 33554432 6 5948 12 12 0 0 0 0 0 1;246653 8388608 6 5948 12 12 0 0 0 0 0 0;-579903 33554432 6 5948 8 12 0 0 1 0 0 0;-945911 16777216 6 5948 8 12 0 0 0 0 1 0;-464967 33554432 6 5948 8 12 0 0 0 0 0 1;734173 8388608 6 5948 8 12 0 0 0 0 0 0;-258413 8388608 6 5948 8 8 0 0 1 0 0 0;-15917 2097152 6 5948 8 8 0 0 0 0 1 0;-2370421 16777216 6 5948 8 8 0 0 0 0 0 1;3014583 16777216 6 5948 8 8 0 0 0 0 0 0;-135455 8388608 6 5948 4 12 1 0 0 0 0 0;-120627 33554432 6 5948 4 12 0 1 0 0 0 0;-1718767 67108864 6 5948 4 12 0 0 1 0 0 0;-1671905 33554432 6 5948 4 12 0 0 0 0 1 0;-797485 16777216 6 5948 4 12 0 0 0 0 0 1;7317399 67108864 6 5948 4 12 0 0 0 0 0 0;-4785 33554432 6 5948 4 8 1 0 0 0 0 0;-816839 16777216 6 5948 4 8 0 1 0 0 0 0;-694533 16777216 6 5948 4 8 0 0 1 0 0 0;-5562333 33554432 6 5948 4 8 0 0 0 0 1 0;-1759609 67108864 6 5948 4 8 0 0 0 0 0 1;18939333 67108864 6 5948 4 8 0 0 0 0 0 0;-1272001 16777216 6 5948 4 5 0 0 1 0 0 0;-4083709 33554432 6 5948 4 5 0 0 0 0 1 0;-17383 33554432 6 5948 4 5 0 0 0 0 0 1;3322547 16777216 6 5948 4 5 0 0 0 0 0 0;-352877 8388608 6 5948 4 4 1 0 0 0 0 0;-44383 524288 6 5948 4 4 0 1 0 0 0 0;-1109559 67108864 6 5948 4 4 0 0 1 0 0 0;-1438757 16777216 6 5948 4 4 0 0 0 0 1 0;-1487719 67108864 6 5948 4 4 0 0 0 0 0 1;4416957 16777216 6 5948 4 4 0 0 0 0 0 0;-416495 33554432 6 5948 2 12 1 0 0 0 0 0;-1289249 16777216 6 5948 2 12 0 1 0 0 0 0;-295897 16777216 6 5948 2 12 0 0 1 0 0 0;-1202183 67108864 6 5948 2 12 0 0 0 1 0 0;-1112331 67108864 6 5948 2 12 0 0 0 0 1 0;577671 67108864 6 5948 2 12 0 0 0 0 0 1;2919955 33554432 6 5948 2 12 0 0 0 0 0 0;-6328227 33554432 6 5948 2 10 0 0 1 0 0 0;-2004129 33554432 6 5948 2 10 0 0 0 0 1 0;-26381623 67108864 6 5948 2 10 0 0 0 0 0 1;4680691 8388608 6 5948 2 10 0 0 0 0 0 0;-65693 1048576 6 5948 2 9 0 0 1 0 0 0;-186527 4194304 6 5948 2 9 0 0 0 1 0 0;-2897327 67108864 6 5948 2 9 0 0 0 0 1 0;-5666781 67108864 6 5948 2 9 0 0 0 0 0 1;14881545 67108864 6 5948 2 9 0 0 0 0 0 0;-767369 67108864 6 5948 2 8 1 0 0 0 0 0;-5855209 67108864 6 5948 2 8 0 1 0 0 0 0;433245 33554432 6 5948 2 8 0 0 1 0 0 0;-7078279 67108864 6 5948 2 8 0 0 0 1 0 0;-9560411 67108864 6 5948 2 8 0 0 0 0 1 0;-7932611 67108864 6 5948 2 8 0 0 0 0 0 1;30327389 67108864 6 5948 2 8 0 0 0 0 0 0;-2726373 67108864 6 5948 2 5 1 0 0 0 0 0;-13886179 67108864 6 5948 2 5 0 1 0 0 0 0;-6140065 67108864 6 5948 2 5 0 0 1 0 0 0;-107399 1048576 6 5948 2 5 0 0 0 1 0 0;-6629043 67108864 6 5948 2 5 0 0 0 0 1 0;-5767347 67108864 6 5948 2 5 0 0 0 0 0 1;16479387 33554432 6 5948 2 5 0 0 0 0 0 0;-287491 16777216 6 5948 2 4 1 0 0 0 0 0;-5599861 67108864 6 5948 2 4 0 1 0 0 0 0;-4091881 67108864 6 5948 2 4 0 0 1 0 0 0;-3930569 67108864 6 5948 2 4 0 0 0 1 0 0;-4415399 67108864 6 5948 2 4 0 0 0 0 1 0;-2278543 67108864 6 5948 2 4 0 0 0 0 0 1;5500545 16777216 6 5948 2 4 0 0 0 0 0 0;-1769735 33554432 6 5948 2 3 1 0 0 0 0 0;-12267023 67108864 6 5948 2 3 0 1 0 0 0 0;-1396569 8388608 6 5948 2 3 0 0 1 0 0 0;-2225959 16777216 6 5948 2 3 0 0 0 0 1 0;-7150613 67108864 6 5948 2 3 0 0 0 0 0 1;36241317 67108864 6 5948 2 3 0 0 0 0 0 0;-80921 4194304 6 5948 2 2 1 0 0 0 0 0;-264851 33554432 6 5948 2 2 0 1 0 0 0 0;-1094953 67108864 6 5948 2 2 0 0 1 0 0 0;-1564809 67108864 6 5948 2 2 0 0 0 1 0 0;-710649 16777216 6 5948 2 2 0 0 0 0 1 0;-4289803 67108864 6 5948 2 2 0 0 0 0 0 1;5215911 33554432 6 5948 2 2 0 0 0 0 0 0;-767169 16777216 6 5943 8 12 0 0 1 0 0 0;-1382809 33554432 6 5943 8 12 0 0 0 1 0 0;-624227 16777216 6 5943 8 12 0 0 0 0 0 1;4165601 33554432 6 5943 8 12 0 0 0 0 0 0;-703167 67108864 6 5943 8 8 1 0 0 0 0 0;-621985 33554432 6 5943 8 8 0 1 0 0 0 0;-681747 67108864 6 5943 8 8 0 0 1 0 0 0;-134247 2097152 6 5943 8 8 0 0 0 1 0 0;-4368809 67108864 6 5943 8 8 0 0 0 0 1 0;-3066207 67108864 6 5943 8 8 0 0 0 0 0 1;4858333 67108864 6 5943 8 8 0 0 0 0 0 0;-963479 67108864 6 5943 4 12 1 0 0 0 0 0;-1147533 67108864 6 5943 4 12 0 1 0 0 0 0;-771733 67108864 6 5943 4 12 0 0 1 0 0 0;-510409 33554432 6 5943 4 12 0 0 0 1 0 0;-493487 33554432 6 5943 4 12 0 0 0 0 1 0;-5165107 16777216 6 5943 4 12 0 0 0 0 0 1;5813419 67108864 6 5943 4 12 0 0 0 0 0 0;-344503 16777216 6 5943 4 10 0 0 1 0 0 0;374035 33554432 6 5943 4 10 0 0 0 1 0 0;-8901225 33554432 6 5943 4 10 0 0 0 0 0 1;126039 8388608 6 5943 4 10 0 0 0 0 0 0;-956933 16777216 6 5943 4 8 1 0 0 0 0 0;-1151727 16777216 6 5943 4 8 0 1 0 0 0 0;-1119341 33554432 6 5943 4 8 0 0 1 0 0 0;-6047001 67108864 6 5943 4 8 0 0 0 1 0 0;-1108495 4194304 6 5943 4 8 0 0 0 0 1 0;-7615483 67108864 6 5943 4 8 0 0 0 0 0 1;4961967 16777216 6 5943 4 8 0 0 0 0 0 0;-1057135 33554432 6 5943 4 4 1 0 0 0 0 0;-890469 67108864 6 5943 4 4 0 1 0 0 0 0;-190589 16777216 6 5943 4 4 0 0 1 0 0 0;-260985 33554432 6 5943 4 4 0 0 0 1 0 0;-219207 4194304 6 5943 4 4 0 0 0 0 1 0;162703 16777216 6 5943 4 4 0 0 0 0 0 1;6892329 67108864 6 5943 4 4 0 0 0 0 0 0;-710163 67108864 6 5943 2 12 1 0 0 0 0 0;-1092917 16777216 6 5943 2 12 0 1 0 0 0 0;-1359427 67108864 6 5943 2 12 0 0 1 0 0 0;-615087 67108864 6 5943 2 12 0 0 0 1 0 0;-1385709 16777216 6 5943 2 12 0 0 0 0 1 0;-354521 16777216 6 5943 2 12 0 0 0 0 0 1;2950581 33554432 6 5943 2 12 0 0 0 0 0 0;-173463 4194304 6 5943 2 10 1 0 0 0 0 0;-11294307 67108864 6 5943 2 10 0 1 0 0 0 0;-1084715 67108864 6 5943 2 10 0 0 1 0 0 0;-126893 8388608 6 5943 2 10 0 0 0 1 0 0;-7372831 67108864 6 5943 2 10 0 0 0 0 1 0;-12375337 67108864 6 5943 2 10 0 0 0 0 0 1;13733771 67108864 6 5943 2 10 0 0 0 0 0 0;-1378355 67108864 6 5943 2 8 1 0 0 0 0 0;-398611 16777216 6 5943 2 8 0 1 0 0 0 0;-595061 16777216 6 5943 2 8 0 0 1 0 0 0;-8577081 67108864 6 5943 2 8 0 0 0 1 0 0;-1083939 67108864 6 5943 2 8 0 0 0 0 1 0;-9836491 67108864 6 5943 2 8 0 0 0 0 0 1;6012443 33554432 6 5943 2 8 0 0 0 0 0 0;-1974645 33554432 6 5943 2 5 0 0 1 0 0 0;-4208833 33554432 6 5943 2 5 0 0 0 1 0 0;-14381149 67108864 6 5943 2 5 0 0 0 0 0 1;8658147 33554432 6 5943 2 5 0 0 0 0 0 0;-1004635 67108864 6 5943 2 4 1 0 0 0 0 0;-396729 33554432 6 5943 2 4 0 1 0 0 0 0;-660121 33554432 6 5943 2 4 0 0 1 0 0 0;-2468611 67108864 6 5943 2 4 0 0 0 1 0 0;-358147 33554432 6 5943 2 4 0 0 0 0 1 0;-404737 67108864 6 5943 2 4 0 0 0 0 0 1;316365 4194304 6 5943 2 4 0 0 0 0 0 0;-17279 2097152 6 5943 2 2 1 0 0 0 0 0;-583905 33554432 6 5943 2 2 0 1 0 0 0 0;-731931 67108864 6 5943 2 2 0 0 1 0 0 0;-1417679 67108864 6 5943 2 2 0 0 0 1 0 0;-1036805 33554432 6 5943 2 2 0 0 0 0 1 0;-324043 33554432 6 5943 2 2 0 0 0 0 0 1;3320617 67108864 6 5943 2 2 0 0 0 0 0 0;-362961 33554432 6 5943 1 8 1 0 0 0 0 0;-802109 33554432 6 5943 1 8 0 1 0 0 0 0;-141213 8388608 6 5943 1 8 0 0 1 0 0 0;-4189369 67108864 6 5943 1 8 0 0 0 1 0 0;-7267021 67108864 6 5943 1 8 0 0 0 0 1 0;-86645 2097152 6 5943 1 8 0 0 0 0 0 1;6907275 67108864 6 5943 1 8 0 0 0 0 0 0;-865989 67108864 6 5943 1 4 1 0 0 0 0 0;-288595 33554432 6 5943 1 4 0 1 0 0 0 0;-75679 8388608 6 5943 1 4 0 0 1 0 0 0;-3167269 67108864 6 5943 1 4 0 0 0 1 0 0;-452871 67108864 6 5943 1 4 0 0 0 0 1 0;-22409 1048576 6 5943 1 4 0 0 0 0 0 1;1097091 16777216 6 5943 1 4 0 0 0 0 0 0;-1934855 67108864 6 5943 1 2 1 0 0 0 0 0;-1049783 33554432 6 5943 1 2 0 1 0 0 0 0;-1560703 67108864 6 5943 1 2 0 0 1 0 0 0;-3044585 67108864 6 5943 1 2 0 0 0 1 0 0;-4931525 67108864 6 5943 1 2 0 0 0 0 1 0;-5844177 67108864 6 5943 1 2 0 0 0 0 0 1;11770215 67108864 6 5943 1 2 0 0 0 0 0 0;-922835 33554432 6 5943 1 1 0 0 1 0 0 0;-3044847 67108864 6 5943 1 1 0 0 0 1 0 0;-3619983 67108864 6 5943 1 1 0 0 0 0 0 1;1340141 16777216 6 5943 1 1 0 0 0 0 0 0;-539819 67108864 6 5943 0 12 1 0 0 0 0 0;-4663281 16777216 6 5943 0 12 0 1 0 0 0 0;-830329 67108864 6 5943 0 12 0 0 1 0 0 0;-238789 16777216 6 5943 0 12 0 0 0 1 0 0;-6940901 67108864 6 5943 0 12 0 0 0 0 1 0;-525099 33554432 6 5943 0 12 0 0 0 0 0 1;72017 1048576 6 5943 0 12 0 0 0 0 0 0;-186889 16777216 6 5943 0 10 1 0 0 0 0 0;-9304863 67108864 6 5943 0 10 0 1 0 0 0 0;-1082883 67108864 6 5943 0 10 0 0 1 0 0 0;-1438575 67108864 6 5943 0 10 0 0 0 1 0 0;-13233561 67108864 6 5943 0 10 0 0 0 0 1 0;-2329967 67108864 6 5943 0 10 0 0 0 0 0 1;4716897 33554432 6 5943 0 10 0 0 0 0 0 0;-1362831 33554432 6 5943 0 9 0 0 1 0 0 0;-5245063 67108864 6 5943 0 9 0 0 0 1 0 0;-3206551 33554432 6 5943 0 9 0 0 0 0 0 1;784925 8388608 6 5943 0 9 0 0 0 0 0 0;-927265 67108864 6 5943 0 8 1 0 0 0 0 0;-202033 16777216 6 5943 0 8 0 1 0 0 0 0;-1810479 67108864 6 5943 0 8 0 0 1 0 0 0;-1755705 16777216 6 5943 0 8 0 0 0 1 0 0;-7894831 67108864 6 5943 0 8 0 0 0 0 1 0;-4668283 67108864 6 5943 0 8 0 0 0 0 0 1;3980919 33554432 6 5943 0 8 0 0 0 0 0 0;-247263 67108864 6 5943 0 5 1 0 0 0 0 0;-533297 33554432 6 5943 0 5 0 1 0 0 0 0;-334231 33554432 6 5943 0 5 0 0 1 0 0 0;-2702305 67108864 6 5943 0 5 0 0 0 1 0 0;-4543595 67108864 6 5943 0 5 0 0 0 0 1 0;-661065 67108864 6 5943 0 5 0 0 0 0 0 1;1780381 33554432 6 5943 0 5 0 0 0 0 0 0;-916053 33554432 6 5943 0 4 1 0 0 0 0 0;-728725 33554432 6 5943 0 4 0 1 0 0 0 0;-337371 16777216 6 5943 0 4 0 0 1 0 0 0;-8097379 67108864 6 5943 0 4 0 0 0 1 0 0;-12021953 67108864 6 5943 0 4 0 0 0 0 1 0;-3157355 67108864 6 5943 0 4 0 0 0 0 0 1;3184279 16777216 6 5943 0 4 0 0 0 0 0 0;-404741 67108864 6 5943 0 2 1 0 0 0 0 0;-1777505 67108864 6 5943 0 2 0 1 0 0 0 0;-460879 33554432 6 5943 0 2 0 0 1 0 0 0;-2118687 67108864 6 5943 0 2 0 0 0 1 0 0;-2171469 33554432 6 5943 0 2 0 0 0 0 1 0;-2311989 67108864 6 5943 0 2 0 0 0 0 0 1;1076411 16777216 6 5943 0 2 0 0 0 0 0 0;-116275 8388608 6 5943 0 1 1 0 0 0 0 0;-1926253 67108864 6 5943 0 1 0 1 0 0 0 0;-300569 33554432 6 5943 0 1 0 0 1 0 0 0;-1122507 33554432 6 5943 0 1 0 0 0 1 0 0;-842483 16777216 6 5943 0 1 0 0 0 0 1 0;-1877707 67108864 6 5943 0 1 0 0 0 0 0 1;2884603 33554432 6 5943 0 1 0 0 0 0 0 0;-782215 67108864 6 5943 0 0 1 0 0 0 0 0;-2352195 67108864 6 5943 0 0 0 1 0 0 0 0;-229953 16777216 6 5943 0 0 0 0 1 0 0 0;-1796969 67108864 6 5943 0 0 0 0 0 1 0 0;-1125249 16777216 6 5943 0 0 0 0 0 0 1 0;-2434131 67108864 6 5943 0 0 0 0 0 0 0 1;1201841 16777216 6 5943 0 0 0 0 0 0 0 0;-168795 33554432 6 5941 4 12 0 0 1 0 0 0;-1621851 33554432 6 5941 4 12 0 0 0 1 0 0;63889 8388608 6 5941 4 12 0 0 0 0 0 1;767545 16777216 6 5941 4 12 0 0 0 0 0 0;-1269389 33554432 6 5941 4 10 0 0 1 0 0 0;-2394405 33554432 6 5941 4 10 0 0 0 1 0 0;-327197 16777216 6 5941 4 10 0 0 0 0 0 1;1079547 8388608 6 5941 4 10 0 0 0 0 0 0;-1557185 33554432 6 5941 4 8 0 1 0 0 0 0;-2161867 33554432 6 5941 4 8 0 0 0 1 0 0;-6870125 67108864 6 5941 4 8 0 0 0 0 1 0;-2994857 33554432 6 5941 4 8 0 0 0 0 0 1;16115493 67108864 6 5941 4 8 0 0 0 0 0 0;-350603 16777216 6 5941 4 4 1 0 0 0 0 0;-235761 8388608 6 5941 4 4 0 1 0 0 0 0;-1672483 67108864 6 5941 4 4 0 0 1 0 0 0;-1030627 67108864 6 5941 4 4 0 0 0 1 0 0;-498129 33554432 6 5941 4 4 0 0 0 0 1 0;-1614701 33554432 6 5941 4 4 0 0 0 0 0 1;533523 4194304 6 5941 4 4 0 0 0 0 0 0;321487 67108864 6 5941 2 8 1 0 0 0 0 0;407643 67108864 6 5941 2 8 0 1 0 0 0 0;-1553933 33554432 6 5941 2 8 0 0 1 0 0 0;-2893457 67108864 6 5941 2 8 0 0 0 1 0 0;-2084483 67108864 6 5941 2 8 0 0 0 0 1 0;-2359529 33554432 6 5941 2 8 0 0 0 0 0 1;8251837 67108864 6 5941 2 8 0 0 0 0 0 0;-1026789 8388608 6 5941 2 5 0 0 0 1 0 0;-2410715 33554432 6 5941 2 5 0 0 0 0 0 1;1543851 8388608 6 5941 2 5 0 0 0 0 0 0;-376891 33554432 6 5941 2 4 1 0 0 0 0 0"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+-- Residual merge page-window format v1
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0002.rows.drop 20299).take 163) =
+      ((EN.Certificate.ReplayResidualRows.Merge07Part0002Slice039.rows).drop 331).take 163 := by
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 331 163 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge07Part0002Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice018.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice019.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice020.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice021.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice022.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice023.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice024.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice025.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice026.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice027.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice028.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice029.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice030.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice031.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice032.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice033.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice034.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice035.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice036.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice037.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice038.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice039.prefixPageLength (by decide))
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice040.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice041.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice042.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice043.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice044.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice045.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice046.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice047.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice048.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice049.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice050.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice051.rows
+  exact PrefixCheckMain.finish h
+
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0003.rows.drop 22388).take 512) =
+      ((EN.Certificate.ReplayResidualRows.Merge07Part0003Slice043.rows ++ EN.Certificate.ReplayResidualRows.Merge07Part0003Slice044.rows).drop 372).take 512 := by
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 372 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge07Part0003Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice018.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice019.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice020.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice021.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice022.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice023.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice024.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice025.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice026.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice027.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice028.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice029.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice030.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice031.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice032.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice033.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice034.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice035.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice036.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice037.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice038.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice039.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice040.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice041.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice042.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice043.prefixPageLength EN.Certificate.ReplayResidualRows.Merge07Part0003Slice044.prefixPageLength (by decide))
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice045.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice046.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice047.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice048.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice049.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice050.rows
+  exact PrefixCheckMain.finish h
+
+theorem checked : ReplayPlan000_325.merge 675 6597981225670893463428586448116567439562376015094192962696500513928948390580278185740310691467321964414800741837507727987211552096664109403129165990528686045502110844524814296271893434663038971172021082313366408063589425111819640026638785763984105850552597443740204747147007493358348726706443159784230638933
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0002.rows.drop 20299).take 163) ((EN.Certificate.ReplayResidualRows.Merge07Part0003.rows.drop 22388).take 512) = rows := by
+  rw [leftWindow, rightWindow]
+  checked_eq
+
+
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice060
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice061 -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice061
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+
+noncomputable def rows : ReplayTerms := patternRows% "-1110233 33554432 6 5941 2 4 0 1 0 0 0 0;-748287 33554432 6 5941 2 4 0 0 1 0 0 0;-1882379 67108864 6 5941 2 4 0 0 0 1 0 0;-1358699 67108864 6 5941 2 4 0 0 0 0 1 0;-1698467 67108864 6 5941 2 4 0 0 0 0 0 1;2211483 16777216 6 5941 2 4 0 0 0 0 0 0;-1094599 33554432 6 5941 2 2 0 0 1 0 0 0;-822425 33554432 6 5941 2 2 0 0 0 1 0 0;-4227027 67108864 6 5941 2 2 0 0 0 0 0 1;764725 8388608 6 5941 2 2 0 0 0 0 0 0;-324721 67108864 6 5941 0 10 1 0 0 0 0 0;-770903 67108864 6 5941 0 10 0 1 0 0 0 0;-982035 67108864 6 5941 0 10 0 0 1 0 0 0;85723 67108864 6 5941 0 10 0 0 0 1 0 0;-2601783 67108864 6 5941 0 10 0 0 0 0 1 0;-24745 2097152 6 5941 0 10 0 0 0 0 0 1;2627657 67108864 6 5941 0 10 0 0 0 0 0 0;-733799 16777216 6 5941 0 9 0 0 0 1 0 0;-1501357 33554432 6 5941 0 9 0 0 0 0 0 1;830533 33554432 6 5941 0 9 0 0 0 0 0 0;-1025405 33554432 6 5941 0 4 1 0 0 0 0 0;-10017 524288 6 5941 0 4 0 1 0 0 0 0;-1520289 33554432 6 5941 0 4 0 0 1 0 0 0;-1156515 33554432 6 5941 0 4 0 0 0 1 0 0;-748709 33554432 6 5941 0 4 0 0 0 0 1 0;-540413 16777216 6 5941 0 4 0 0 0 0 0 1;13492211 67108864 6 5941 0 4 0 0 0 0 0 0;-441821 33554432 6 5941 0 2 1 0 0 0 0 0;-415011 16777216 6 5941 0 2 0 1 0 0 0 0;94705 8388608 6 5941 0 2 0 0 1 0 0 0;-30491 67108864 6 5941 0 2 0 0 0 1 0 0;-162013 2097152 6 5941 0 2 0 0 0 0 1 0;-451127 16777216 6 5941 0 2 0 0 0 0 0 1;1107587 33554432 6 5941 0 2 0 0 0 0 0 0;-373685 16777216 6 5941 0 0 0 1 0 0 0 0;-404213 16777216 6 5941 0 0 0 0 0 1 0 0;-1468627 67108864 6 5941 0 0 0 0 0 0 1 0;-626753 67108864 6 5941 0 0 0 0 0 0 0 1;605749 8388608 6 5941 0 0 0 0 0 0 0 0;-259495 33554432 6 5919 9 10 1 0 0 0 0 0;-700403 67108864 6 5919 9 10 0 0 1 0 0 0;-386469 33554432 6 5919 9 10 0 0 0 0 1 0;-10656683 67108864 6 5919 9 10 0 0 0 0 0 1;3432017 67108864 6 5919 9 10 0 0 0 0 0 0;-972579 33554432 6 5919 9 9 1 0 0 0 0 0;-858571 16777216 6 5919 9 9 0 0 0 1 0 0;-2114065 67108864 6 5919 9 9 0 0 0 0 1 0;-259889 8388608 6 5919 9 9 0 0 0 0 0 1;8480043 67108864 6 5919 9 9 0 0 0 0 0 0;-238425 67108864 6 5919 8 9 1 0 0 0 0 0;-114319 4194304 6 5919 8 9 0 0 0 1 0 0;-23381 16777216 6 5919 8 9 0 0 0 0 1 0;-840345 33554432 6 5919 8 9 0 0 0 0 0 1;3841743 67108864 6 5919 8 9 0 0 0 0 0 0;-375895 67108864 6 5919 8 8 1 0 0 0 0 0;-1011477 67108864 6 5919 8 8 0 0 0 0 1 0;-82383 16777216 6 5919 8 8 0 0 0 0 0 1;214613 8388608 6 5919 8 8 0 0 0 0 0 0;-107735 16777216 6 5919 1 12 1 0 0 0 0 0;-325135 33554432 6 5919 1 12 0 0 1 0 0 0;-9307 8388608 6 5919 1 12 0 0 0 0 1 0;-1713171 33554432 6 5919 1 12 0 0 0 0 0 1;15067 524288 6 5919 1 12 0 0 0 0 0 0;-427271 67108864 6 5919 1 9 1 0 0 0 0 0;-72059 16777216 6 5919 1 9 0 0 1 0 0 0;-122387 67108864 6 5919 1 9 0 0 0 1 0 0;-479771 67108864 6 5919 1 9 0 0 0 0 1 0;-2287739 67108864 6 5919 1 9 0 0 0 0 0 1;2797467 67108864 6 5919 1 9 0 0 0 0 0 0;-278325 16777216 6 5919 1 8 1 0 0 0 0 0;-20695 33554432 6 5919 1 8 0 0 1 0 0 0;-100401 33554432 6 5919 1 8 0 0 0 0 1 0;-425447 33554432 6 5919 1 8 0 0 0 0 0 1;1103193 33554432 6 5919 1 8 0 0 0 0 0 0;58099 67108864 6 5919 1 2 1 0 0 0 0 0;38175 4194304 6 5919 1 2 0 0 0 1 0 0;44037 4194304 6 5919 1 2 0 0 0 0 1 0;-519049 33554432 6 5919 1 2 0 0 0 0 0 1;-2056705 67108864 6 5919 1 2 0 0 0 0 0 0;-981487 33554432 6 5919 1 1 1 0 0 0 0 0;-767253 67108864 6 5919 1 1 0 0 1 0 0 0;-1258067 33554432 6 5919 1 1 0 0 0 0 1 0;-1318769 16777216 6 5919 1 1 0 0 0 0 0 1;7395995 67108864 6 5919 1 1 0 0 0 0 0 0;-365381 33554432 6 5919 0 9 1 0 0 0 0 0;-1471965 16777216 6 5919 0 9 0 1 0 0 0 0;-360379 33554432 6 5919 0 9 0 0 0 1 0 0;-686331 67108864 6 5919 0 9 0 0 0 0 1 0;-391547 67108864 6 5919 0 9 0 0 0 0 0 1;3474945 67108864 6 5919 0 9 0 0 0 0 0 0;-399561 33554432 6 5919 0 8 1 0 0 0 0 0;-252891 33554432 6 5919 0 8 0 1 0 0 0 0;-170529 33554432 6 5919 0 8 0 0 0 0 1 0;-184749 16777216 6 5919 0 8 0 0 0 0 0 1;1192479 33554432 6 5919 0 8 0 0 0 0 0 0;-1217663 67108864 6 5919 0 4 1 0 0 0 0 0;212307 67108864 6 5919 0 4 0 0 0 0 1 0;-5101 524288 6 5919 0 4 0 0 0 0 0 1;414571 16777216 6 5919 0 4 0 0 0 0 0 0;-531791 33554432 6 5919 0 1 1 0 0 0 0 0;-2593525 67108864 6 5919 0 1 0 1 0 0 0 0;-296509 67108864 6 5919 0 1 0 0 1 0 0 0;-160555 33554432 6 5919 0 1 0 0 0 0 1 0;-157629 8388608 6 5919 0 1 0 0 0 0 0 1;4035597 67108864 6 5919 0 1 0 0 0 0 0 0;-1685731 67108864 6 5919 0 0 1 0 0 0 0 0;-242695 8388608 6 5919 0 0 0 1 0 0 0 0;-45537 8388608 6 5919 0 0 0 0 0 0 1 0;-432125 67108864 6 5919 0 0 0 0 0 0 0 1;611231 33554432 6 5919 0 0 0 0 0 0 0 0;-831883 67108864 6 5911 10 12 1 0 0 0 0 0;-1164895 33554432 6 5911 10 12 0 0 0 1 0 0;-408327 16777216 6 5911 10 12 0 0 0 0 1 0;-7199921 67108864 6 5911 10 12 0 0 0 0 0 1;6088321 67108864 6 5911 10 12 0 0 0 0 0 0;-185721 33554432 6 5911 10 10 1 0 0 0 0 0;-1543 131072 6 5911 10 10 0 0 1 0 0 0;-1484811 67108864 6 5911 10 10 0 0 0 1 0 0;-102511 16777216 6 5911 10 10 0 0 0 0 1 0;-6100205 67108864 6 5911 10 10 0 0 0 0 0 1;6467727 67108864 6 5911 10 10 0 0 0 0 0 0;-1547971 67108864 6 5911 9 10 1 0 0 0 0 0;-602047 67108864 6 5911 9 10 0 0 1 0 0 0;-788853 67108864 6 5911 9 10 0 0 0 1 0 0;-1124453 67108864 6 5911 9 10 0 0 0 0 1 0;-1840391 16777216 6 5911 9 10 0 0 0 0 0 1;2588025 33554432 6 5911 9 10 0 0 0 0 0 0;-406255 33554432 6 5911 9 9 1 0 0 0 0 0;-253297 8388608 6 5911 9 9 0 0 0 1 0 0;-1087459 67108864 6 5911 9 9 0 0 0 0 1 0;-884239 33554432 6 5911 9 9 0 0 0 0 0 1;5206905 67108864 6 5911 9 9 0 0 0 0 0 0;-276747 16777216 6 5911 8 10 1 0 0 0 0 0;155245 67108864 6 5911 8 10 0 0 1 0 0 0;38397 67108864 6 5911 8 10 0 0 0 1 0 0;14149 33554432 6 5911 8 10 0 0 0 0 1 0;-728235 33554432 6 5911 8 10 0 0 0 0 0 1;1170759 33554432 6 5911 8 10 0 0 0 0 0 0;-457893 16777216 6 5911 8 9 1 0 0 0 0 0;-868855 33554432 6 5911 8 9 0 0 0 1 0 0;-193899 16777216 6 5911 8 9 0 0 0 0 1 0;-930143 33554432 6 5911 8 9 0 0 0 0 0 1;1551291 16777216 6 5911 8 9 0 0 0 0 0 0;-742625 67108864 6 5911 8 8 1 0 0 0 0 0;-137693 4194304 6 5911 8 8 0 0 0 1 0 0;-120849 67108864 6 5911 8 8 0 0 0 0 1 0;-51293 8388608 6 5911 8 8 0 0 0 0 0 1;1738453 33554432 6 5911 8 8 0 0 0 0 0 0;-1527747 67108864 6 5911 1 12 1 0 0 0 0 0;-756277 33554432 6 5911 1 12 0 0 1 0 0 0;-49099 2097152 6 5911 1 12 0 0 0 1 0 0;-1364069 67108864 6 5911 1 12 0 0 0 0 1 0;-6716731 67108864 6 5911 1 12 0 0 0 0 0 1;895079 8388608 6 5911 1 12 0 0 0 0 0 0;-779309 67108864 6 5911 1 10 1 0 0 0 0 0;169611 67108864 6 5911 1 10 0 0 1 0 0 0;-403741 33554432 6 5911 1 10 0 0 0 1 0 0;-204083 33554432 6 5911 1 10 0 0 0 0 1 0;-375831 16777216 6 5911 1 10 0 0 0 0 0 1;812651 16777216 6 5911 1 10 0 0 0 0 0 0;7381 1048576 6 5911 1 9 1 0 0 0 0 0;2945 33554432 6 5911 1 9 0 0 1 0 0 0;-808199 67108864 6 5911 1 9 0 0 0 1 0 0;-338343 33554432 6 5911 1 9 0 0 0 0 1 0;-39891 33554432 6 5911 1 9 0 0 0 0 0 1;2022611 67108864 6 5911 1 9 0 0 0 0 0 0;-536605 67108864 6 5911 1 8 1 0 0 0 0 0;-54525 4194304 6 5911 1 8 0 0 1 0 0 0;-749243 33554432 6 5911 1 8 0 0 0 1 0 0;-13187 8388608 6 5911 1 8 0 0 0 0 1 0;-1200655 33554432 6 5911 1 8 0 0 0 0 0 1;5414297 67108864 6 5911 1 8 0 0 0 0 0 0;-2729995 67108864 6 5911 1 2 1 0 0 0 0 0;-377149 33554432 6 5911 1 2 0 0 0 1 0 0;-1685939 67108864 6 5911 1 2 0 0 0 0 1 0;-339221 33554432 6 5911 1 2 0 0 0 0 0 1;1221803 16777216 6 5911 1 2 0 0 0 0 0 0;-989925 67108864 6 5911 1 1 1 0 0 0 0 0;-1014823 67108864 6 5911 1 1 0 0 1 0 0 0;-894875 67108864 6 5911 1 1 0 0 0 1 0 0;-207913 8388608 6 5911 1 1 0 0 0 0 1 0;-1359601 67108864 6 5911 1 1 0 0 0 0 0 1;6697117 67108864 6 5911 1 1 0 0 0 0 0 0;-1467241 67108864 6 5911 0 10 1 0 0 0 0 0;-3355837 16777216 6 5911 0 10 0 1 0 0 0 0;-883523 67108864 6 5911 0 10 0 0 1 0 0 0;-844539 33554432 6 5911 0 10 0 0 0 1 0 0;-1150009 67108864 6 5911 0 10 0 0 0 0 1 0;-1036533 67108864 6 5911 0 10 0 0 0 0 0 1;1944019 16777216 6 5911 0 10 0 0 0 0 0 0;-109845 8388608 6 5911 0 9 1 0 0 0 0 0;-3434897 67108864 6 5911 0 9 0 1 0 0 0 0;-454297 33554432 6 5911 0 9 0 0 0 1 0 0;-199133 8388608 6 5911 0 9 0 0 0 0 1 0;-256573 67108864 6 5911 0 9 0 0 0 0 0 1;4334753 67108864 6 5911 0 9 0 0 0 0 0 0;-400761 33554432 6 5911 0 8 1 0 0 0 0 0;-232239 67108864 6 5911 0 8 0 1 0 0 0 0;-481497 33554432 6 5911 0 8 0 0 0 1 0 0;175493 33554432 6 5911 0 8 0 0 0 0 1 0;-232863 16777216 6 5911 0 8 0 0 0 0 0 1;2577221 67108864 6 5911 0 8 0 0 0 0 0 0;-1562741 67108864 6 5911 0 4 1 0 0 0 0 0;-1499549 33554432 6 5911 0 4 0 0 0 1 0 0;-2986825 33554432 6 5911 0 4 0 0 0 0 1 0;-184841 4194304 6 5911 0 4 0 0 0 0 0 1;13492945 67108864 6 5911 0 4 0 0 0 0 0 0;-518853 33554432 6 5911 0 1 1 0 0 0 0 0;333667 8388608 6 5911 0 1 0 1 0 0 0 0;-514241 33554432 6 5911 0 1 0 0 1 0 0 0;-106549 4194304 6 5911 0 1 0 0 0 1 0 0;-1057917 67108864 6 5911 0 1 0 0 0 0 1 0;-16215 67108864 6 5911 0 1 0 0 0 0 0 1;5363933 67108864 6 5911 0 1 0 0 0 0 0 0;-859777 33554432 6 5911 0 0 1 0 0 0 0 0;168641 16777216 6 5911 0 0 0 1 0 0 0 0;-2023635 33554432 6 5911 0 0 0 0 0 1 0 0;-567733 33554432 6 5911 0 0 0 0 0 0 1 0;-329543 16777216 6 5911 0 0 0 0 0 0 0 1;2394943 16777216 6 5911 0 0 0 0 0 0 0 0;-475889 16777216 6 5907 8 12 0 0 1 0 0 0;-164133 16777216 6 5907 8 12 0 0 0 0 0 1;320011 8388608 6 5907 8 12 0 0 0 0 0 0;-493393 33554432 6 5907 8 8 1 0 0 0 0 0;-529301 33554432 6 5907 8 8 0 0 1 0 0 0;58719 33554432 6 5907 8 8 0 0 0 0 1 0;-559985 33554432 6 5907 8 8 0 0 0 0 0 1;190495 4194304 6 5907 8 8 0 0 0 0 0 0;-250143 33554432 6 5907 1 8 1 0 0 0 0 0;602595 67108864 6 5907 1 8 0 0 1 0 0 0;-78139 4194304 6 5907 1 8 0 0 0 0 1 0;110289 33554432 6 5907 1 8 0 0 0 0 0 1;927337 67108864 6 5907 1 8 0 0 0 0 0 0;-55215 1048576 6 5907 1 1 0 0 1 0 0 0;-1365003 16777216 6 5907 1 1 0 0 0 0 0 1;2248443 16777216 6 5907 1 1 0 0 0 0 0 0;-213681 16777216 6 5907 0 12 1 0 0 0 0 0;115569 67108864 6 5907 0 12 0 1 0 0 0 0;168857 67108864 6 5907 0 12 0 0 1 0 0 0;-23591 1048576 6 5907 0 12 0 0 0 0 1 0;161733 16777216 6 5907 0 12 0 0 0 0 0 1;716595 33554432 6 5907 0 12 0 0 0 0 0 0;-2212915 33554432 6 5907 0 9 0 0 1 0 0 0;-653515 33554432 6 5907 0 9 0 0 0 1 0 0;-5849 262144 6 5907 0 9 0 0 0 0 0 1;1807551 16777216 6 5907 0 9 0 0 0 0 0 0;-1186821 67108864 6 5907 0 8 1 0 0 0 0 0;469423 33554432 6 5907 0 8 0 1 0 0 0 0;-674433 67108864 6 5907 0 8 0 0 1 0 0 0;248095 33554432 6 5907 0 8 0 0 0 0 1 0;-74939 8388608 6 5907 0 8 0 0 0 0 0 1;512865 33554432 6 5907 0 8 0 0 0 0 0 0;-490171 8388608 6 5907 0 4 1 0 0 0 0 0;-3620125 67108864 6 5907 0 4 0 0 1 0 0 0;31301 8388608 6 5907 0 4 0 0 0 0 1 0;56807 33554432 6 5907 0 4 0 0 0 0 0 1;7177471 67108864 6 5907 0 4 0 0 0 0 0 0;-270477 8388608 6 5907 0 1 1 0 0 0 0 0;530921 67108864 6 5907 0 1 0 1 0 0 0 0;-3191251 67108864 6 5907 0 1 0 0 1 0 0 0;-1454561 33554432 6 5907 0 1 0 0 0 0 1 0;-2198903 67108864 6 5907 0 1 0 0 0 0 0 1;9932171 67108864 6 5907 0 1 0 0 0 0 0 0;-15311 262144 6 5907 0 0 1 0 0 0 0 0;-833899 67108864 6 5907 0 0 0 1 0 0 0 0;-2151701 67108864 6 5907 0 0 0 0 1 0 0 0;-490447 8388608 6 5907 0 0 0 0 0 0 1 0;-293827 8388608 6 5907 0 0 0 0 0 0 0 1;823713 4194304 6 5907 0 0 0 0 0 0 0 0;-960575 67108864 6 5887 5 12 1 0 0 0 0 0;178069 67108864 6 5887 5 12 0 0 0 0 1 0;-515211 67108864 6 5887 5 12 0 0 0 0 0 1;324751 67108864 6 5887 5 12 0 0 0 0 0 0;-1093887 33554432 6 5887 5 6 1 0 0 0 0 0;-4054433 67108864 6 5887 5 6 0 1 0 0 0 0;-1826345 33554432 6 5887 5 6 0 0 0 1 0 0;-3059029 67108864 6 5887 5 6 0 0 0 0 1 0;-904389 33554432 6 5887 5 6 0 0 0 0 0 1;6537947 67108864 6 5887 5 6 0 0 0 0 0 0;-13528439 67108864 6 5887 5 5 1 0 0 0 0 0;-1268869 67108864 6 5887 5 5 0 0 1 0 0 0;-102969 8388608 6 5887 5 5 0 0 0 0 1 0;-271219 16777216 6 5887 5 5 0 0 0 0 0 1;1778589 33554432 6 5887 5 5 0 0 0 0 0 0;-484733 67108864 6 5887 4 5 1 0 0 0 0 0;-111717 16777216 6 5887 4 5 0 0 1 0 0 0;118377 16777216 6 5887 4 5 0 0 0 0 1 0;-1321375 33554432 6 5887 4 5 0 0 0 0 0 1;60633 67108864 6 5887 4 5 0 0 0 0 0 0;19295 1048576 6 5887 4 4 1 0 0 0 0 0;-378869 16777216 6 5887 4 4 0 0 0 0 1 0;-282659 4194304 6 5887 4 4 0 0 0 0 0 1;2404837 67108864 6 5887 4 4 0 0 0 0 0 0;-2771435 67108864 6 5887 0 9 1 0 0 0 0 0;-816033 16777216 6 5887 0 9 0 1 0 0 0 0;-547217 16777216 6 5887 0 9 0 0 0 1 0 0;-2094105 67108864 6 5887 0 9 0 0 0 0 1 0;-777057 33554432 6 5887 0 9 0 0 0 0 0 1;819713 67108864 6 5887 0 9 0 0 0 0 0 0;-1276911 67108864 6 5887 0 5 1 0 0 0 0 0;-88563 4194304 6 5887 0 5 0 1 0 0 0 0;-870999 67108864 6 5887 0 5 0 0 1 0 0 0;-1114441 33554432 6 5887 0 5 0 0 0 0 1 0;-1512397 67108864 6 5887 0 5 0 0 0 0 0 1;1266067 33554432 6 5887 0 5 0 0 0 0 0 0;-94273 16777216 6 5887 0 4 1 0 0 0 0 0;-403179 67108864 6 5887 0 4 0 1 0 0 0 0;-125649 67108864 6 5887 0 4 0 0 0 0 1 0;-5089665 67108864 6 5887 0 4 0 0 0 0 0 1;166279 4194304 6 5887 0 4 0 0 0 0 0 0;-561195 33554432 6 5887 0 1 1 0 0 0 0 0;-118211 67108864 6 5887 0 1 0 0 1 0 0 0;205607 16777216 6 5887 0 1 0 0 0 0 1 0;-1341989 33554432 6 5887 0 1 0 0 0 0 0 1;55919 67108864 6 5887 0 1 0 0 0 0 0 0;-3130197 33554432 6 5887 0 0 1 0 0 0 0 0;-14563 33554432 6 5887 0 0 0 1 0 0 0 0;-2486517 67108864 6 5887 0 0 0 0 0 0 1 0;-2929659 67108864 6 5887 0 0 0 0 0 0 0 1;4630689 67108864 6 5887 0 0 0 0 0 0 0 0;-1964643 67108864 6 5879 7 10 1 0 0 0 0 0;-760159 67108864 6 5879 7 10 0 0 1 0 0 0;-2496659 67108864 6 5879 7 10 0 0 0 1 0 0;-569517 67108864 6 5879 7 10 0 0 0 0 1 0;-1183021 16777216 6 5879 7 10 0 0 0 0 0 1;4244469 67108864 6 5879 7 10 0 0 0 0 0 0;-698311 8388608 6 5879 7 7 1 0 0 0 0 0;-1442881 67108864 6 5879 7 7 0 1 0 0 0 0;-581055 16777216 6 5879 7 7 0 0 0 1 0 0;-3901297 67108864 6 5879 7 7 0 0 0 0 1 0;-3060637 67108864 6 5879 7 7 0 0 0 0 0 1;4636739 33554432 6 5879 7 7 0 0 0 0 0 0;-1635623 67108864 6 5879 5 12 1 0 0 0 0 0;-189121 16777216 6 5879 5 12 0 0 1 0 0 0;-119963 16777216 6 5879 5 12 0 0 0 1 0 0;99923 67108864 6 5879 5 12 0 0 0 0 1 0;-589399 33554432 6 5879 5 12 0 0 0 0 0 1;-115619 16777216 6 5879 5 12 0 0 0 0 0 0;-1296465 67108864 6 5879 5 7 1 0 0 0 0 0;-12409 4194304 6 5879 5 7 0 1 0 0 0 0;-442577 67108864 6 5879 5 7 0 0 1 0 0 0;-3077447 67108864 6 5879 5 7 0 0 0 1 0 0;31815 33554432 6 5879 5 7 0 0 0 0 1 0;-1559989 33554432 6 5879 5 7 0 0 0 0 0 1;61193 33554432 6 5879 5 7 0 0 0 0 0 0;-1195157 67108864 6 5879 5 6 1 0 0 0 0 0;-254651 16777216 6 5879 5 6 0 1 0 0 0 0;2755 8388608 6 5879 5 6 0 0 0 1 0 0;-1992745 67108864 6 5879 5 6 0 0 0 0 1 0;325543 67108864 6 5879 5 6 0 0 0 0 0 1;300813 16777216 6 5879 5 6 0 0 0 0 0 0;-206375 16777216 6 5879 5 5 1 0 0 0 0 0;-494129 16777216 6 5879 5 5 0 0 1 0 0 0;-843445 33554432 6 5879 5 5 0 0 0 1 0 0;-765159 67108864 6 5879 5 5 0 0 0 0 1 0;-1264831 33554432 6 5879 5 5 0 0 0 0 0 1;488945 8388608 6 5879 5 5 0 0 0 0 0 0;-224675 33554432 6 5879 4 7 1 0 0 0 0 0;-1059649 67108864 6 5879 4 7 0 1 0 0 0 0;-446357 16777216 6 5879 4 7 0 0 0 1 0 0;-59551 16777216 6 5879 4 7 0 0 0 0 1 0;-9833485 33554432 6 5879 4 7 0 0 0 0 0 1;1690689 33554432 6 5879 4 7 0 0 0 0 0 0;-772431 67108864 6 5879 4 5 1 0 0 0 0 0;2221 16777216 6 5879 4 5 0 0 1 0 0 0;255747 67108864 6 5879 4 5 0 0 0 1 0 0;10805 4194304 6 5879 4 5 0 0 0 0 1 0;-2330761 67108864 6 5879 4 5 0 0 0 0 0 1;959105 67108864 6 5879 4 5 0 0 0 0 0 0;-1599487 67108864 6 5879 4 4 1 0 0 0 0 0;3507 8388608 6 5879 4 4 0 0 0 1 0 0;-1179151 67108864 6 5879 4 4 0 0 0 0 1 0;-807663 8388608 6 5879 4 4 0 0 0 0 0 1;2169583 33554432 6 5879 4 4 0 0 0 0 0 0;-5135785 67108864 6 5879 0 10 1 0 0 0 0 0;-5220497 33554432 6 5879 0 10 0 1 0 0 0 0;-637175 67108864 6 5879 0 10 0 0 1 0 0 0;-1071391 33554432 6 5879 0 10 0 0 0 1 0 0;-223595 33554432 6 5879 0 10 0 0 0 0 1 0;-3956261 33554432 6 5879 0 10 0 0 0 0 0 1;318061 8388608 6 5879 0 10 0 0 0 0 0 0;-1636925 67108864 6 5879 0 9 1 0 0 0 0 0;-997247 16777216 6 5879 0 9 0 1 0 0 0 0;273543 67108864 6 5879 0 9 0 0 0 1 0 0;-94059 16777216 6 5879 0 9 0 0 0 0 1 0;-707469 33554432 6 5879 0 9 0 0 0 0 0 1;4821 8388608 6 5879 0 9 0 0 0 0 0 0;-830933 67108864 6 5879 0 7 1 0 0 0 0 0;-376171 33554432 6 5879 0 7 0 1 0 0 0 0;-797021 33554432 6 5879 0 7 0 0 0 1 0 0;-508949 33554432 6 5879 0 7 0 0 0 0 1 0;-415485 67108864 6 5879 0 7 0 0 0 0 0 1;-947663 67108864 6 5879 0 7 0 0 0 0 0 0;-693705 67108864 6 5879 0 5 1 0 0 0 0 0;-224149 16777216 6 5879 0 5 0 1 0 0 0 0;-367477 16777216 6 5879 0 5 0 0 1 0 0 0;-66897 2097152 6 5879 0 5 0 0 0 1 0 0;-63167 67108864 6 5879 0 5 0 0 0 0 1 0;-738851 16777216 6 5879 0 5 0 0 0 0 0 1;2448321 67108864 6 5879 0 5 0 0 0 0 0 0;-89323 8388608 6 5879 0 4 1 0 0 0 0 0;397479 33554432 6 5879 0 4 0 1 0 0 0 0;863023 33554432 6 5879 0 4 0 0 0 1 0 0;72053 16777216 6 5879 0 4 0 0 0 0 1 0;-8661567 67108864 6 5879 0 4 0 0 0 0 0 1;-900355 67108864 6 5879 0 4 0 0 0 0 0 0;-334297 16777216 6 5879 0 1 1 0 0 0 0 0;-325357 67108864 6 5879 0 1 0 0 1 0 0 0;-272593 67108864 6 5879 0 1 0 0 0 1 0 0;-1411677 67108864 6 5879 0 1 0 0 0 0 1 0;-1030505 33554432 6 5879 0 1 0 0 0 0 0 1;2570207 67108864 6 5879 0 1 0 0 0 0 0 0;-305347 16777216 6 5879 0 0 1 0 0 0 0 0;456225 67108864 6 5879 0 0 0 1 0 0 0 0;856589 67108864 6 5879 0 0 0 0 0 1 0 0;-2940941 67108864 6 5879 0 0 0 0 0 0 1 0;-917461 16777216 6 5879 0 0 0 0 0 0 0 1;-146793 67108864 6 5879 0 0 0 0 0 0 0 0;-3046363 67108864 6 5875 12 12 1 0 0 0 0 0;-846377 67108864 6 5875 12 12 0 0 1 0 0 0;-294429 33554432 6 5875 12 12 0 0 0 0 1 0;-53375 67108864 6 5875 12 12 0 0 0 0 0 1;97127 4194304 6 5875 12 12 0 0 0 0 0 0;-1664149 67108864 6 5875 6 12 1 0 0 0 0 0;-643183 33554432 6 5875 6 12 0 1 0 0 0 0;-2448685 33554432 6 5875 6 12 0 0 1 0 0 0;-2062789 67108864 6 5875 6 12 0 0 0 1 0 0;-1237477 67108864 6 5875 6 12 0 0 0 0 1 0;-777935 33554432 6 5875 6 12 0 0 0 0 0 1;8000735 67108864 6 5875 6 12 0 0 0 0 0 0;-6049997 67108864 6 5875 6 10 1 0 0 0 0 0;-1354597 16777216 6 5875 6 10 0 0 1 0 0 0;-12318411 67108864 6 5875 6 10 0 0 0 0 1 0;-1082009 4194304 6 5875 6 10 0 0 0 0 0 1;36627231 67108864 6 5875 6 10 0 0 0 0 0 0;-437117 8388608 6 5875 6 9 1 0 0 0 0 0;-173301 16777216 6 5875 6 9 0 0 1 0 0 0;1100831 67108864 6 5875 6 9 0 0 0 1 0 0;981677 67108864 6 5875 6 9 0 0 0 0 1 0;-435275 8388608 6 5875 6 9 0 0 0 0 0 1;2134703 67108864 6 5875 6 9 0 0 0 0 0 0;-1109037 67108864 6 5875 6 7 1 0 0 0 0 0;218217 33554432 6 5875 6 7 0 1 0 0 0 0;-950697 67108864 6 5875 6 7 0 0 1 0 0 0;-726303 33554432 6 5875 6 7 0 0 0 0 1 0;-927389 16777216 6 5875 6 7 0 0 0 0 0 1;1462205 16777216 6 5875 6 7 0 0 0 0 0 0;-1718359 33554432 6 5875 6 6 1 0 0 0 0 0;-767167 67108864 6 5875 6 6 0 1 0 0 0 0;22289 67108864 6 5875 6 6 0 0 1 0 0 0;-1072491 67108864 6 5875 6 6 0 0 0 1 0 0;-1331065 67108864 6 5875 6 6 0 0 0 0 1 0;-533939 16777216 6 5875 6 6 0 0 0 0 0 1;6167575 67108864 6 5875 6 6 0 0 0 0 0 0;-1254125 67108864 6 5875 5 12 1 0 0 0 0 0;-145561 33554432 6 5875 5 12 0 0 1 0 0 0;-2277095 67108864 6 5875 5 12 0 0 0 0 1 0;-395463 67108864 6 5875 5 12 0 0 0 0 0 1;1527917 33554432 6 5875 5 12 0 0 0 0 0 0;-301095 8388608 6 5875 5 6 1 0 0 0 0 0;378311 67108864 6 5875 5 6 0 1 0 0 0 0;-6611 1048576 6 5875 5 6 0 0 1 0 0 0;-425835 67108864 6 5875 5 6 0 0 0 1 0 0;-970579 67108864 6 5875 5 6 0 0 0 0 1 0;-812225 16777216 6 5875 5 6 0 0 0 0 0 1;1014491 16777216 6 5875 5 6 0 0 0 0 0 0;-1047317 33554432 6 5875 5 5 1 0 0 0 0 0;-16089 16777216 6 5875 5 5 0 0 1 0 0 0;-39759 33554432 6 5875 5 5 0 0 0 0 1 0;-1307087 33554432 6 5875 5 5 0 0 0 0 0 1;1630815 33554432 6 5875 5 5 0 0 0 0 0 0;-738303 67108864 6 5875 4 12 1 0 0 0 0 0;-130603 8388608 6 5875 4 12 0 0 1 0 0 0;-480443 33554432 6 5875 4 12 0 0 0 0 1 0;-781871 67108864 6 5875 4 12 0 0 0 0 0 1;881471 16777216 6 5875 4 12 0 0 0 0 0 0;-334625 33554432 6 5875 4 6 1 0 0 0 0 0;-448087 16777216 6 5875 4 6 0 1 0 0 0 0;-401631 33554432 6 5875 4 6 0 0 1 0 0 0;-678969 67108864 6 5875 4 6 0 0 0 1 0 0;-3316177 67108864 6 5875 4 6 0 0 0 0 1 0;-24445347 67108864 6 5875 4 6 0 0 0 0 0 1;4123507 16777216 6 5875 4 6 0 0 0 0 0 0;-511985 67108864 6 5875 4 5 1 0 0 0 0 0;-192683 16777216 6 5875 4 5 0 0 1 0 0 0;-228637 16777216 6 5875 4 5 0 0 0 0 1 0;-898781 67108864 6 5875 4 5 0 0 0 0 0 1;2502101 67108864 6 5875 4 5 0 0 0 0 0 0;118183 16777216 6 5875 4 4 1 0 0 0 0 0;370931 33554432 6 5875 4 4 0 0 1 0 0 0;-471461 33554432 6 5875 4 4 0 0 0 0 1 0;-3573409 67108864 6 5875 4 4 0 0 0 0 0 1;1334195 67108864 6 5875 4 4 0 0 0 0 0 0;-736455 16777216 6 5875 0 12 1 0 0 0 0 0;-216533 16777216 6 5875 0 12 0 1 0 0 0 0;-2204715 67108864 6 5875 0 12 0 0 1 0 0 0;-1391425 67108864 6 5875 0 12 0 0 0 0 1 0;-1692017 67108864 6 5875 0 12 0 0 0 0 0 1;2506139 33554432 6 5875 0 12 0 0 0 0 0 0;-2275033 33554432 6 5875 0 9 1 0 0 0 0 0;-588357 8388608 6 5875 0 9 0 1 0 0 0 0;-1105329 16777216 6 5875 0 9 0 0 1 0 0 0;-207369 4194304 6 5875 0 9 0 0 0 1 0 0;-1279329 16777216 6 5875 0 9 0 0 0 0 1 0;-13669289 67108864 6 5875 0 9 0 0 0 0 0 1;23402873 67108864 6 5875 0 9 0 0 0 0 0 0;-1364563 33554432 6 5875 0 6 1 0 0 0 0 0;51731 67108864 6 5875 0 6 0 1 0 0 0 0;-164939 16777216 6 5875 0 6 0 0 1 0 0 0;-207645 67108864 6 5875 0 6 0 0 0 1 0 0;-1388929 33554432 6 5875 0 6 0 0 0 0 1 0;-423027 33554432 6 5875 0 6 0 0 0 0 0 1"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+-- Residual merge page-window format v1
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0002.rows.drop 20462).take 92) =
+      ((EN.Certificate.ReplayResidualRows.Merge07Part0002Slice039.rows ++ EN.Certificate.ReplayResidualRows.Merge07Part0002Slice040.rows).drop 494).take 92 := by
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 494 92 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge07Part0002Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice018.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice019.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice020.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice021.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice022.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice023.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice024.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice025.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice026.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice027.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice028.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice029.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice030.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice031.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice032.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice033.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice034.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice035.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice036.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice037.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice038.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice039.prefixPageLength EN.Certificate.ReplayResidualRows.Merge07Part0002Slice040.prefixPageLength (by decide))
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice041.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice042.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice043.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice044.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice045.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice046.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice047.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice048.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice049.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice050.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0002Slice051.rows
+  exact PrefixCheckMain.finish h
+
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0003.rows.drop 22900).take 512) =
+      ((EN.Certificate.ReplayResidualRows.Merge07Part0003Slice044.rows ++ EN.Certificate.ReplayResidualRows.Merge07Part0003Slice045.rows).drop 372).take 512 := by
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 372 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge07Part0003Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice018.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice019.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice020.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice021.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice022.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice023.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice024.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice025.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice026.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice027.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice028.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice029.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice030.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice031.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice032.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice033.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice034.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice035.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice036.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice037.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice038.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice039.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice040.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice041.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice042.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice043.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice044.prefixPageLength EN.Certificate.ReplayResidualRows.Merge07Part0003Slice045.prefixPageLength (by decide))
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice046.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice047.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice048.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice049.rows)
+    EN.Certificate.ReplayResidualRows.Merge07Part0003Slice050.rows
+  exact PrefixCheckMain.finish h
+
+theorem checked : ReplayPlan000_325.merge 604 118913510804361087813803399380295649097064285143541371693741834737729078750063447055829022087018737968766980199235944098779083523571170010135342804216210424790368696521906915213343576564914081552068140449350560596952090248967361538568401551111208582567984763347140181877651084930569489709513200628594111829589
+    ((EN.Certificate.ReplayResidualRows.Merge07Part0002.rows.drop 20462).take 92) ((EN.Certificate.ReplayResidualRows.Merge07Part0003.rows.drop 22900).take 512) = rows := by
+  rw [leftWindow, rightWindow]
+  checked_eq
+
+
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice061
+end
 end

@@ -28,30 +28,25 @@ noncomputable def rows : ReplayTerms := patternRows% "-106685761075 112589990684
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem leftWindowLength0 : EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
-private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength
 private theorem leftWindowLength2 : EN.Certificate.ReplayResidualRows.Merge03Part0084Slice002.rows.length = 512 := by decide +kernel
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 963).take 359) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0084Slice002.rows).drop 451).take 359 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 451 359 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 451 359 EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2 (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice003.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice004.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice005.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
-private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength
-private theorem rightWindowLength2 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 1176).take 173) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.rows).drop 152).take 173 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 152 173 (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 152 173 (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.rows)
@@ -91,21 +86,20 @@ private theorem leftWindowLength3 : EN.Certificate.ReplayResidualRows.Merge03Par
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 1322).take 292) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0084Slice003.rows).drop 298).take 292 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 298 292 (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1)
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 298 292 (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.leftWindowLength3 (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice004.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice005.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength3 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.rows.length = 512 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 1349).take 246) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.rows).drop 325).take 246 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 325 246 (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 325 246 (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.rows)
@@ -143,8 +137,8 @@ theorem prefixPageLength : rows.length = 512 := by decide +kernel
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 1614).take 249) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice003.rows).drop 78).take 249 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 78 249 (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1)
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 78 249 (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.leftWindowLength3 (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice004.rows)
@@ -155,10 +149,10 @@ private theorem leftWindow :
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 1595).take 307) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.rows).drop 59).take 307 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 59 307 (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 59 307 (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.rows)
@@ -197,22 +191,21 @@ private theorem leftWindowLength4 : EN.Certificate.ReplayResidualRows.Merge03Par
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 1863).take 217) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0084Slice004.rows).drop 327).take 217 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.two 327 217 (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1)
+  have h := PrefixCheckMain.more (PrefixCheckMain.two 327 217 (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.leftWindowLength3 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.leftWindowLength4 (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice005.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength4 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.rows.length = 512 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 1902).take 310) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.rows).drop 366).take 310 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 366 310 (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 366 310 (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.rows)
@@ -249,8 +242,8 @@ theorem prefixPageLength : rows.length = 512 := by decide +kernel
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 2080).take 278) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice004.rows).drop 32).take 278 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.one 32 278 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1)
+  have h := PrefixCheckMain.more (PrefixCheckMain.one 32 278 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.leftWindowLength3)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.leftWindowLength4 (by decide))
@@ -261,11 +254,11 @@ private theorem leftWindow :
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 2212).take 265) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.rows).drop 164).take 265 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 164 265 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.one 164 265 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.rows)
@@ -302,24 +295,23 @@ theorem prefixPageLength : rows.length = 512 := by decide +kernel
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 2358).take 136) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice004.rows).drop 310).take 136 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.one 310 136 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1)
+  have h := PrefixCheckMain.more (PrefixCheckMain.one 310 136 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.leftWindowLength3)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.leftWindowLength4 (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice005.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength5 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.rows.length = 512 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 2477).take 404) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.rows).drop 429).take 404 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 429 404 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice009.rightWindowLength5 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 429 404 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.rows)
@@ -351,17 +343,16 @@ noncomputable def rows : ReplayTerms := patternRows% "10149049873007 11258999068
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem rightWindowLength6 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.rows.length = 512 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 2881).take 512) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.rows).drop 321).take 512 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 321 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice009.rightWindowLength5 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice010.rightWindowLength6 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 321 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.rows)
@@ -392,18 +383,17 @@ noncomputable def rows : ReplayTerms := patternRows% "-18773391611957 2251799813
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem rightWindowLength7 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.rows.length = 512 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 3393).take 512) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.rows).drop 321).take 512 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 321 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice009.rightWindowLength5)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice010.rightWindowLength6 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice011.rightWindowLength7 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 321 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.rows)
@@ -437,27 +427,26 @@ theorem prefixPageLength : rows.length = 512 := by decide +kernel
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 2494).take 8) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice004.rows).drop 446).take 8 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.one 446 8 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1)
+  have h := PrefixCheckMain.more (PrefixCheckMain.one 446 8 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.leftWindowLength3)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.leftWindowLength4 (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice005.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength8 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.rows.length = 512 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 3905).take 512) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.rows).drop 321).take 512 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 321 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice009.rightWindowLength5)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice010.rightWindowLength6)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice011.rightWindowLength7 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice012.rightWindowLength8 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 321 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice011.rows)
@@ -490,28 +479,27 @@ theorem prefixPageLength : rows.length = 512 := by decide +kernel
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 2502).take 23) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice004.rows).drop 454).take 23 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.one 454 23 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1)
+  have h := PrefixCheckMain.more (PrefixCheckMain.one 454 23 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.leftWindowLength3)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.leftWindowLength4 (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice005.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength9 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.rows.length = 512 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 4417).take 512) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.rows).drop 321).take 512 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 321 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice009.rightWindowLength5)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice010.rightWindowLength6)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice011.rightWindowLength7)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice012.rightWindowLength8 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice013.rightWindowLength9 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 321 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice011.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice012.rows)
@@ -543,29 +531,28 @@ theorem prefixPageLength : rows.length = 512 := by decide +kernel
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 2525).take 16) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice004.rows).drop 477).take 16 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.one 477 16 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1)
+  have h := PrefixCheckMain.more (PrefixCheckMain.one 477 16 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.leftWindowLength3)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.leftWindowLength4 (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice005.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength10 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.rows.length = 512 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 4929).take 496) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.rows).drop 321).take 496 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 321 496 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice009.rightWindowLength5)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice010.rightWindowLength6)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice011.rightWindowLength7)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice012.rightWindowLength8)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice013.rightWindowLength9 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice014.rightWindowLength10 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 321 496 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice011.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice012.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice013.rows
@@ -597,29 +584,28 @@ private theorem leftWindowLength5 : EN.Certificate.ReplayResidualRows.Merge03Par
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 2541).take 94) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0084Slice005.rows).drop 493).take 94 := by
-  have h := PrefixCheckMain.two 493 94 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1)
+  have h := PrefixCheckMain.two 493 94 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.leftWindowLength3)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.leftWindowLength4 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice015.leftWindowLength5 (by decide)
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength11 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice011.rows.length = 512 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 5425).take 481) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice011.rows).drop 305).take 481 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 305 481 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice009.rightWindowLength5)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice010.rightWindowLength6)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice011.rightWindowLength7)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice012.rightWindowLength8)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice013.rightWindowLength9)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice014.rightWindowLength10 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice015.rightWindowLength11 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.more (PrefixCheckMain.two 305 481 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice011.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice012.rows)
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice013.rows
   exact PrefixCheckMain.finish h
@@ -645,23 +631,22 @@ noncomputable def rows : ReplayTerms := patternRows% "143549964505253 4503599627
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem rightWindowLength12 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice012.rows.length = 512 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 5906).take 512) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice011.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice012.rows).drop 274).take 512 := by
-  have h := PrefixCheckMain.more (PrefixCheckMain.two 274 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice009.rightWindowLength5)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice010.rightWindowLength6)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice011.rightWindowLength7)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice012.rightWindowLength8)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice013.rightWindowLength9)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice014.rightWindowLength10)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice015.rightWindowLength11 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice016.rightWindowLength12 (by decide))
+  have h := PrefixCheckMain.more (PrefixCheckMain.two 274 512 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice011.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice012.prefixPageLength (by decide))
     EN.Certificate.ReplayResidualRows.Merge03Part0085Slice013.rows
   exact PrefixCheckMain.finish h
 
@@ -690,32 +675,31 @@ theorem prefixPageLength : rows.length = 512 := by decide +kernel
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0084.rows.drop 2635).take 4) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0084Slice005.rows).drop 75).take 4 := by
-  have h := PrefixCheckMain.one 75 4 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength1)
+  have h := PrefixCheckMain.one 75 4 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.leftWindowLength2)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.leftWindowLength3)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.leftWindowLength4)
     EN.Certificate.ReplayResidualRows.Merge04Part0042Slice015.leftWindowLength5 (by decide)
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength13 : EN.Certificate.ReplayResidualRows.Merge03Part0085Slice013.rows.length = 388 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 6418).take 508) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice012.rows ++ EN.Certificate.ReplayResidualRows.Merge03Part0085Slice013.rows).drop 274).take 508 := by
-  have h := PrefixCheckMain.two 274 508 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice009.rightWindowLength5)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice010.rightWindowLength6)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice011.rightWindowLength7)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice012.rightWindowLength8)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice013.rightWindowLength9)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice014.rightWindowLength10)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice015.rightWindowLength11)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice016.rightWindowLength12 EN.Certificate.ReplayResidualRows.Merge04Part0042Slice017.rightWindowLength13 (by decide)
+  have h := PrefixCheckMain.two 274 508 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice012.prefixPageLength EN.Certificate.ReplayResidualRows.Merge03Part0085Slice013.prefixPageLength (by decide)
   exact PrefixCheckMain.finish h
 
 theorem checked : ReplayPlan000_325.merge 512 774452519919141782157153420068558552150030558884696640544458651605095821830406316492048452741424992454043942602685720231787904082991414975465161130169534945100266923893482253058086413756726539675135470188805548350439034602096066706205787749152552018803943959698452940387132391118165
@@ -743,20 +727,20 @@ theorem prefixPageLength : rows.length = 118 := by decide +kernel
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge03Part0085.rows.drop 6926).take 118) =
       ((EN.Certificate.ReplayResidualRows.Merge03Part0085Slice013.rows).drop 270).take 118 := by
-  have h := PrefixCheckMain.one 270 118 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength0
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength1)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice004.rightWindowLength2)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice005.rightWindowLength3)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice007.rightWindowLength4)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice009.rightWindowLength5)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice010.rightWindowLength6)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice011.rightWindowLength7)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice012.rightWindowLength8)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice013.rightWindowLength9)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice014.rightWindowLength10)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice015.rightWindowLength11)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice016.rightWindowLength12)
-    EN.Certificate.ReplayResidualRows.Merge04Part0042Slice017.rightWindowLength13 (by decide)
+  have h := PrefixCheckMain.one 270 118 (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge03Part0085Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Merge03Part0085Slice013.prefixPageLength (by decide)
   exact PrefixCheckMain.finish h
 
 theorem checked : ReplayPlan000_325.merge 118 0
@@ -828,7 +812,7 @@ noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge0
 
 theorem rowsMatch : ReplayPlan000_325.slices schedule EN.Certificate.ReplayResidualRows.Merge02Part0174.rows EN.Certificate.ReplayResidualRows.Merge02Part0175.rows = rows := by
   have leftEnd : EN.Certificate.ReplayResidualRows.Merge02Part0174.rows.drop 5024 = [] := List.drop_eq_nil_of_le (le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge02Part0174Slice000.prefixPageLength EN.Certificate.ReplayResidualRows.Merge02Part0174Slice001.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0174Slice002.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0174Slice003.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0174Slice004.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0174Slice005.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0174Slice006.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0174Slice007.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0174Slice008.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0174Slice009.prefixPageLength))
-  have rightEnd : EN.Certificate.ReplayResidualRows.Merge02Part0175.rows.drop 3505 = [] := List.drop_eq_nil_of_le (by decide +kernel)
+  have rightEnd : EN.Certificate.ReplayResidualRows.Merge02Part0175.rows.drop 3505 = [] := List.drop_eq_nil_of_le (le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge02Part0175Slice000.prefixPageLength EN.Certificate.ReplayResidualRows.Merge02Part0175Slice001.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0175Slice002.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0175Slice003.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0175Slice004.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0175Slice005.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0175Slice006.prefixPageLength))
   simp only [schedule, ReplayPlan000_325.slices, List.drop_drop, List.drop_zero, List.take_zero, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Merge03Part0087Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge03Part0087Slice001.checked,
@@ -920,7 +904,7 @@ noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge0
 
 theorem rowsMatch : ReplayPlan000_325.slices schedule EN.Certificate.ReplayResidualRows.Merge02Part0180.rows EN.Certificate.ReplayResidualRows.Merge02Part0181.rows = rows := by
   have leftEnd : EN.Certificate.ReplayResidualRows.Merge02Part0180.rows.drop 5626 = [] := List.drop_eq_nil_of_le (le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge02Part0180Slice000.prefixPageLength EN.Certificate.ReplayResidualRows.Merge02Part0180Slice001.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0180Slice002.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0180Slice003.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0180Slice004.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0180Slice005.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0180Slice006.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0180Slice007.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0180Slice008.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0180Slice009.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0180Slice010.prefixPageLength))
-  have rightEnd : EN.Certificate.ReplayResidualRows.Merge02Part0181.rows.drop 3505 = [] := List.drop_eq_nil_of_le (by decide +kernel)
+  have rightEnd : EN.Certificate.ReplayResidualRows.Merge02Part0181.rows.drop 3505 = [] := List.drop_eq_nil_of_le (le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge02Part0181Slice000.prefixPageLength EN.Certificate.ReplayResidualRows.Merge02Part0181Slice001.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0181Slice002.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0181Slice003.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0181Slice004.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0181Slice005.prefixPageLength) EN.Certificate.ReplayResidualRows.Merge02Part0181Slice006.prefixPageLength))
   simp only [schedule, ReplayPlan000_325.slices, List.drop_drop, List.drop_zero, List.take_zero, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Merge03Part0090Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge03Part0090Slice001.checked,

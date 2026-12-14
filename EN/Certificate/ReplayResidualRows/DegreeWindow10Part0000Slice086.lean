@@ -3,8 +3,7 @@ meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import EN.Certificate.ReplayDataCore
 public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage072
-public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage084
-public import EN.Certificate.ReplayResidualRows.Merge09Part0001DataPage084
+public import EN.Certificate.ReplayResidualRows.Merge09Part0001DataPage072
 
 @[expose] public section
 

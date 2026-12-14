@@ -6,7 +6,6 @@ public import Mathlib.Order.WithBot
 public import EN.Stability.ExtendPattern
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Order.Lattice
-public import EN.Rounding.ColourRound
 public import Mathlib.Data.Sym.Card
 public import Mathlib.Data.Nat.Choose.Bounds
 public import Mathlib.Data.List.Sort
