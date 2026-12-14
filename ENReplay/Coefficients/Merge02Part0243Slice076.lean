@@ -1,4 +1,5 @@
 module
+public import ENReplay.ReplayPlan000_325
 meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import ENReplay.Coefficients.Merge03Part0119Slice029
@@ -272,10 +273,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge01Part0487Slice064.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.Merge01Part0486.rows.drop 28027).take 331) ((EN.Certificate.ReplayResidualRows.Merge01Part0487.rows.drop 32212).take 181) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -363,10 +364,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge02Part0243Slice076.rightWindowLength63 EN.Certificate.ReplayResidualRows.Merge02Part0243Slice077.rightWindowLength64 (by decide)
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     [] ((EN.Certificate.ReplayResidualRows.Merge01Part0487.rows.drop 32393).take 512) = rows := by
   rw [rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -517,10 +518,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge02Part0243Slice077.rightWindowLength64 (by decide)
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 29037428643920082215541299834177554044245
     ((EN.Certificate.ReplayResidualRows.Merge01Part0486.rows.drop 28358).take 444) ((EN.Certificate.ReplayResidualRows.Merge01Part0487.rows.drop 32905).take 68) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -600,10 +601,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge02Part0243Slice078.leftWindowLength56 (by decide)
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 87
+theorem checked : ReplayPlan000_325.merge 87 0
     ((EN.Certificate.ReplayResidualRows.Merge01Part0486.rows.drop 28802).take 87) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 

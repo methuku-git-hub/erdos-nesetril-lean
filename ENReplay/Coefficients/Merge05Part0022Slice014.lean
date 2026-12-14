@@ -1,4 +1,6 @@
 module
+meta import ENReplay.KernelRfl
+public import ENReplay.ReplayPlan000_325
 meta import ENReplay.ReplayLiteral
 public import ENReplay.Coefficients.Merge05Part0019Slice014
 public import EN.Certificate.ReplayMergePageWindow
@@ -91,10 +93,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 712
+theorem checked : ReplayPlan000_325.merge 712 1783426041723665815730331933454815625912483482865686112543734374124263346216207840714185678771888447481607751452058643686307687727524958620056006703427921210791931055489466830093571368772265827256551161686143186824072225681736958507566725696278534692071770962465191574697146881454936049050374807508786782888
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 4932).take 433) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 4211).take 279) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -166,10 +168,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 699
+theorem checked : ReplayPlan000_325.merge 699 27036076493641092501698192398747484436039299025150802815570798990676319178593397589181820696990136440580452661525461509246214105357819537381413102781649880367754784520858042997789541258436994445987740344434812697029441417241861210298307614501841314445491724088953816012150619336486627447153515704660887508105
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 5365).take 354) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 4490).take 345) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -241,10 +243,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 673
+theorem checked : ReplayPlan000_325.merge 673 91751744507560937705866202509757126415889289748520295912689475951429595310271527168760347156511346270366383900995595066583437577259304810718623274782739277410480191888713098848988903321487431498663348576593320807862320657249520851820612169578220336073929996226038726864403146231185226849842983449925924858538
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 5719).take 388) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 4835).take 285) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -317,10 +319,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 767
+theorem checked : ReplayPlan000_325.merge 767 28568329605341332534164309449190697397909269014087121080614345132181179957226586898495320167992001842903973461820718954061495216066316807705492387800877119223947207848721307166574668060991505851437954944050108309036100836744403316273875998013154131001858058622144070589973404057706771703114223933590186
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 6107).take 412) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 5120).take 355) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -392,10 +394,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 704
+theorem checked : ReplayPlan000_325.merge 704 108434374402653332526417486458669595668584286979181082616246999408552517239954618499456799479941705610242054124081116380105748490722744749578025226002260350480602261450612833717091044374818660787395890521745598412745843882685062989571041887330868132021784803402587958939932001803634260674563826942505899786240
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 6519).take 424) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 5475).take 280) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -467,10 +469,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 799
+theorem checked : ReplayPlan000_325.merge 799 5125131488464008690326976974368688538825812940653253840005179765954145379962624215700242348496032228494200407334580140064979621729681793881765636517389596991020164476105455153495454453542025792665154703306041570706793102117662368854656785388887454267186637461
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 6943).take 348) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 5755).take 451) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -542,10 +544,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 665
+theorem checked : ReplayPlan000_325.merge 665 14847019746316807763497582987711592346901068525365999868413654319133088467524370030401523662457344313131197394370067037141907176740421071306608212780138768526143388562543841195174456571765120404873729743386031221358205093116709014656439505918021342797257526292507882619258059168674542632280142628081267725653
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 7291).take 199) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 6206).take 466) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -617,10 +619,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 676
+theorem checked : ReplayPlan000_325.merge 676 7264556012295725984881583481794951276419280767005878390062951514584132996058731835357628270195517824618927205879292514130286386086190928301758987350610394674452761470482855523015925430763844735378197816278191532280026043817594636189951001925248157906999989025996707343148844659503633206146651614970391119189
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 7490).take 226) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 6672).take 450) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -692,10 +694,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 658
+theorem checked : ReplayPlan000_325.merge 658 107860899646271423945169722893314239118654172255546534669313892377515686554177079839342330060771720097053947385394187126691824612861080079001401263115145243919985605222667497409344832722698152726151071753515793917109904194621980729394075875232657011985700230396123126591340173113450943986165571020540277532234
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 7716).take 214) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 7122).take 444) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -767,10 +769,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 695
+theorem checked : ReplayPlan000_325.merge 695 29201720545458968176237484063625518035236029454727718127267865845228924903049484648239335240186522444511783824795431884181705978009075145355268256091639043858669499091565513631345690946620214108658059826244018907673393823783578181387000752772531239507128359782413988145499064712382828812235456260649408419225
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 7930).take 217) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 7566).take 478) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -842,10 +844,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 771
+theorem checked : ReplayPlan000_325.merge 771 119099367491264593440651648333390925023652375869975014603971036209706922563198891292472072287388088905429908860688603821852895657664754672357215318512159143925986528125417312595512249041137074472233848704274689665658320645950630235449533564692189097615916740560646275289646825196499593531696402301341953825445
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 8147).take 337) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 8044).take 434) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -917,10 +919,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 765
+theorem checked : ReplayPlan000_325.merge 765 104912065089632945961687646133642290158378721021497944347674714800997056891031895568843806155398076695388516000704503625648014218878023809849167756976599358067883199461379108565609287826779780684748462956697643895067871501583792332929933659783683863845459974805169396443965704239986582876308966965072168756902
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 8484).take 350) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 8478).take 415) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -992,10 +994,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0045Slice021.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 727
+theorem checked : ReplayPlan000_325.merge 727 26447000500031885973393122930012130107353413190665856226023873944762521042767415107776625298038003503864769137953613668929456524790361061292170399978837086870656124952602911836247461243127636089320415284178168939588100202803418731892615447391380759238418154779737437919069309726629723811395487872630678705702
     ((EN.Certificate.ReplayResidualRows.Merge04Part0044.rows.drop 8834).take 252) ((EN.Certificate.ReplayResidualRows.Merge04Part0045.rows.drop 8893).take 475) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 

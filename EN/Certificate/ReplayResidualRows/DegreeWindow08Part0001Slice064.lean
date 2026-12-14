@@ -1,4 +1,6 @@
 module
+meta import ENReplay.KernelRfl
+public import ENReplay.ReplayPlan000_325
 meta import ENReplay.ReplayLiteral
 public import ENReplay.Coefficients.Merge07Part0000
 public import ENReplay.Coefficients.Merge08Part0000Slice051
@@ -224,10 +226,10 @@ private theorem rightWindow :
     EN.Certificate.ReplayResidualRows.Merge07Part0003Slice050.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 784
+theorem checked : ReplayPlan000_325.merge 784 105754242060874895063667902445409276852170114327068283308194823529937924040523990199876981447211904600893298820740678404738601331156030158080099254284630680324566393337620838604721615576092704614804304895582307157545350729749048754468416632229872123722507565399410393779185617773932227130093267395709564003690
     ((EN.Certificate.ReplayResidualRows.Merge07Part0002.rows.drop 21193).take 272) ((EN.Certificate.ReplayResidualRows.Merge07Part0003.rows.drop 24436).take 512) = rows := by
   rw [leftWindow, rightWindow]
-  decide +kernel
+  checked_eq
 
 
 

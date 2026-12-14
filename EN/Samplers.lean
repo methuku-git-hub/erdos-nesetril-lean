@@ -1,7 +1,7 @@
 module
 
 public import EN.Samplers.WindowAverage
-public import EN.Samplers.Equalization
+public import EN.Samplers.BinProcess
 
 /-! Section 4 for the full edge set, the version needed in Section 7.5. -/
 

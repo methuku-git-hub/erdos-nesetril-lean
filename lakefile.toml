@@ -9,37 +9,37 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 [[require]]
 name = "enReleaseBlocks000_325"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-000-325.git"
-rev = "4e67671e85daf4e92563685d7321da210e1640ce"
+rev = "243e854205e8ae2a04661407ae4ff955925b3290"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseBlocks326_337"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-326-337.git"
-rev = "fc400d50f68e49b8d12e95729ccd976d0c266b9b"
+rev = "5f81e31c3567e81e93d7360a6fd51bd5d72abc8d"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseBlocks338_345"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-338-345.git"
-rev = "c854b7c50a96ed7fdaeac1b8b997a8f72b108bdc"
+rev = "cc0d719dff8d2f3281fafc7ebbd75f23d94f45de"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseBlocks346_350"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-346-350.git"
-rev = "c4a32942d54f57b7ae4856d21e106960766e0397"
+rev = "db2737bf63a9737c7e15d92d56f115140e533d13"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseDegreeEvidence"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-degree-evidence.git"
-rev = "8a14fdc61fd0dc7bf6e0d1918c87b7b0a230d4f2"
+rev = "b0da4a88475a1d3db0e2c8ae086b3ed2c7890d11"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseFoundation"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-foundation.git"
-rev = "98a02f4309aef6d9be892f789d4b23e3b4cef1fb"
+rev = "abb40d66684b6236b223b31634486b1e2a267713"
 options = { enShared = "true" }
 
 [[lean_lib]]
@@ -604,139 +604,24 @@ globs = [
   "EN.Certificate.ReplayResidualRows.Merge09Part0001FoldSplitSteps086To093",
   "EN.Certificate.ReplayResidualRows.Residual",
   "EN.Extension.AdditionalPairs",
-  "EN.Extension.BoundaryAvailability",
-  "EN.Extension.BoundaryCount",
-  "EN.Extension.BoundaryPairs",
-  "EN.Extension.BoundaryRequests",
-  "EN.Extension.ChooseBoundaryPair",
-  "EN.Extension.ChooseMissingPair",
-  "EN.Extension.ClassShape",
-  "EN.Extension.ClassShapeBudget",
-  "EN.Extension.Classes",
-  "EN.Extension.ConflictGraph",
-  "EN.Extension.Core",
-  "EN.Extension.CoreEdgeCount",
-  "EN.Extension.Cover",
-  "EN.Extension.Deficits",
-  "EN.Extension.DegreeBudget",
-  "EN.Extension.Enlargement",
-  "EN.Extension.ExceptionalCount",
-  "EN.Extension.Exterior",
-  "EN.Extension.ExteriorLift",
-  "EN.Extension.Extra",
   "EN.Extension.FromInitial",
-  "EN.Extension.GeneralArithmetic",
-  "EN.Extension.GeneralClassBudget",
-  "EN.Extension.GeneralColouring",
-  "EN.Extension.GeneralPairing",
-  "EN.Extension.Greedy",
-  "EN.Extension.InternalBudget",
-  "EN.Extension.LongClasses",
-  "EN.Extension.Missing",
-  "EN.Extension.MissingAvailability",
-  "EN.Extension.MissingRequests",
-  "EN.Extension.NoMissing",
   "EN.Extension.OddOneColouring",
-  "EN.Extension.OddOnePairing",
-  "EN.Extension.OddThreeAdjacent",
-  "EN.Extension.OddThreeArithmetic",
-  "EN.Extension.OddThreeBoundary",
-  "EN.Extension.OddThreeClasses",
-  "EN.Extension.OddThreeColouring",
-  "EN.Extension.OddThreeCore",
-  "EN.Extension.OddThreeCoverCount",
-  "EN.Extension.OddThreeForbidden",
-  "EN.Extension.OddThreeHeavy",
-  "EN.Extension.OddThreePairing",
   "EN.Extension.OddThreePartition",
-  "EN.Extension.OddThreeReuse",
-  "EN.Extension.OddThreeSeparation",
-  "EN.Extension.OddThreeUncovered",
   "EN.Extension.PairCapacity",
   "EN.Extension.Pairing",
-  "EN.Extension.PrecolourBudget",
-  "EN.Extension.PrescribedFamily",
-  "EN.Extension.ProcessBoundary",
-  "EN.Extension.ProcessMissing",
   "EN.FinalArgument",
   "EN.FinalRegion",
   "EN.Main",
-  "EN.Rounding.ActivationTail",
-  "EN.Rounding.ActiveWalks",
-  "EN.Rounding.AllowedLocality",
-  "EN.Rounding.BallWeights",
-  "EN.Rounding.Balls",
-  "EN.Rounding.BoundedDifferences",
   "EN.Rounding.ColourRound",
-  "EN.Rounding.CoordinateLLL",
-  "EN.Rounding.DegreeTest",
-  "EN.Rounding.Dependencies",
   "EN.Rounding.EventBounds",
-  "EN.Rounding.FiniteLaw",
-  "EN.Rounding.IdealRetention",
-  "EN.Rounding.InfluenceBounds",
   "EN.Rounding.Iteration",
-  "EN.Rounding.IterationBudgets",
-  "EN.Rounding.IterationParameters",
-  "EN.Rounding.LargeParameters",
-  "EN.Rounding.LocalLemma",
-  "EN.Rounding.Locality",
-  "EN.Rounding.MapLaw",
-  "EN.Rounding.OneRound",
-  "EN.Rounding.OutputMarginals",
-  "EN.Rounding.Palette",
-  "EN.Rounding.ProductLaw",
-  "EN.Rounding.Products",
   "EN.Rounding.Reindex",
-  "EN.Rounding.RestrictionLaw",
-  "EN.Rounding.RoundFinish",
-  "EN.Rounding.Rule",
-  "EN.Rounding.SimultaneousTests",
-  "EN.Rounding.SmallSetEstimates",
-  "EN.Rounding.Survival",
-  "EN.Rounding.TestComparison",
-  "EN.Rounding.TestInfluence",
-  "EN.Rounding.TestMean",
-  "EN.Rounding.Thinning",
-  "EN.Rounding.TruncatedTests",
-  "EN.Rounding.UniformConcentration",
   "EN.Samplers",
-  "EN.Samplers.BinDrift",
-  "EN.Samplers.BinEstimates",
-  "EN.Samplers.BinGain",
-  "EN.Samplers.BinIncrements",
   "EN.Samplers.BinProcess",
-  "EN.Samplers.BinWindows",
-  "EN.Samplers.ClockContinuity",
-  "EN.Samplers.ClockLaw",
-  "EN.Samplers.ClockOrder",
-  "EN.Samplers.Deletion",
-  "EN.Samplers.DescendingTail",
-  "EN.Samplers.Equalization",
-  "EN.Samplers.Greedy",
   "EN.Samplers.Potential",
-  "EN.Samplers.SamplerParameters",
-  "EN.Samplers.ShiftBins",
-  "EN.Samplers.ShiftClocks",
-  "EN.Samplers.ShiftContinuity",
-  "EN.Samplers.ShiftEvents",
-  "EN.Samplers.ShiftRule",
-  "EN.Samplers.Slot",
-  "EN.Samplers.SlotLaw",
-  "EN.Samplers.SlotPotential",
-  "EN.Samplers.WeightBins",
-  "EN.Samplers.WeightedShifts",
   "EN.Samplers.WindowAverage",
   "EN.Stability",
-  "EN.Stability.CycleActive",
-  "EN.Stability.CycleDeficiency",
   "EN.Stability.CycleMissing",
-  "EN.Stability.CyclePatterns",
-  "EN.Stability.CycleRegion",
-  "EN.Stability.CycleWeight",
-  "EN.Stability.LossBound",
-  "EN.Stability.LossDensities",
-  "EN.Stability.SmallCycle",
   "ENPalomar.Challenge",
   "ENPalomar.Solution",
   "ENReplay.Coefficients.Merge00Part0160",

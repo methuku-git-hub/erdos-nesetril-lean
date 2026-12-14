@@ -1,4 +1,6 @@
 module
+meta import ENReplay.KernelRfl
+public import ENReplay.ReplayPlan000_325
 meta import ENReplay.ReplayLiteral
 public import EN.Certificate.ReplayResidualRows.BlockSource339
 public import EN.Certificate.ReplayResidualRows.BlockSource340
@@ -69,10 +71,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 1536).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -137,10 +139,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 2048).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -205,10 +207,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 2560).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -273,10 +275,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 3072).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -341,10 +343,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 3584).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -409,10 +411,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 4096).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -477,10 +479,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 4608).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -545,10 +547,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 5120).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -613,10 +615,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 5632).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -681,10 +683,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 6144).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -749,10 +751,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 6656).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -817,10 +819,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 7168).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -885,10 +887,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 7680).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -953,10 +955,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 8192).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
@@ -1021,10 +1023,10 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block339UpperMerge08Part0000Slice039.rows
   exact PrefixCheckMain.finish h
 
-theorem checked : mergeCollected replayPatternDescending 512
+theorem checked : ReplayPlan000_325.merge 512 0
     ((EN.Certificate.ReplayResidualRows.BlockSource339.rows.drop 8704).take 512) [] = rows := by
   rw [leftWindow]
-  decide +kernel
+  checked_eq
 
 
 
