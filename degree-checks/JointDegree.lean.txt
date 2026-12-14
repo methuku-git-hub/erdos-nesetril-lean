@@ -1,0 +1,165 @@
+import ENReplay.Batches.Support.B0000
+import ENReplay.Batches.Support.B0001
+import ENReplay.Batches.Support.B0002
+import ENReplay.Batches.Support.B0003
+import ENReplay.Batches.Support.B0004
+import ENReplay.Batches.Support.B0005
+import ENReplay.Batches.Support.B0006
+import ENReplay.Batches.Support.B0007
+import ENReplay.Batches.Support.B0008
+import ENReplay.Batches.Support.B0009
+import ENReplay.Batches.Support.B0010
+import ENReplay.Batches.Support.B0011
+import ENReplay.Batches.Support.B0012
+import ENReplay.Batches.Support.B0013
+import ENReplay.Batches.Support.B0014
+import ENReplay.Batches.Support.B0015
+import ENReplay.Batches.Support.B0016
+import ENReplay.Batches.Support.B0017
+import ENReplay.Batches.Support.B0018
+import ENReplay.Batches.Support.B0019
+import ENReplay.Batches.Support.B0020
+import ENReplay.Batches.Support.B0021
+import ENReplay.Batches.Support.B0022
+import ENReplay.Batches.Support.B0023
+import ENReplay.Batches.Support.B0024
+import ENReplay.Batches.Support.B0025
+import ENReplay.Batches.Support.B0026
+import ENReplay.Batches.Support.B0027
+import ENReplay.Batches.Support.B0028
+import ENReplay.Batches.Support.B0029
+import ENReplay.Batches.Support.B0030
+import ENReplay.Batches.Support.B0031
+import ENReplay.Batches.Support.B0032
+import ENReplay.Batches.Support.B0033
+import ENReplay.Batches.Support.B0034
+import ENReplay.Batches.Support.B0035
+import ENReplay.Batches.Support.B0036
+import ENReplay.Batches.Support.B0037
+import ENReplay.Batches.Support.B0038
+import ENReplay.Batches.Support.B0039
+import ENReplay.Batches.Support.B0040
+import ENReplay.Batches.Support.B0041
+import ENReplay.Batches.Support.B0042
+import ENReplay.Batches.Support.B0043
+import ENReplay.Batches.Support.B0044
+import ENReplay.Batches.Support.B0045
+import ENReplay.Batches.Support.B0046
+import ENReplay.Batches.Support.B0047
+import ENReplay.Batches.Support.B0048
+import ENReplay.Batches.Support.B0049
+import ENReplay.Batches.Support.B0050
+import ENReplay.Batches.Support.B0051
+import ENReplay.Batches.Support.B0052
+import ENReplay.Batches.Support.B0053
+import ENReplay.Batches.Support.B0054
+import ENReplay.Batches.Support.B0055
+import ENReplay.Batches.Support.B0056
+import ENReplay.Batches.Support.B0057
+import ENReplay.Batches.Support.B0058
+import ENReplay.Batches.Support.B0059
+import ENReplay.Batches.Support.B0060
+import ENReplay.Batches.Support.B0061
+import ENReplay.Batches.Support.B0062
+import ENReplay.Batches.Support.B0063
+import ENReplay.Batches.Support.B0064
+import ENReplay.Batches.Support.B0065
+import ENReplay.Batches.Support.B0066
+import ENReplay.Batches.Support.B0067
+import ENReplay.Batches.Support.B0068
+import ENReplay.Batches.Support.B0069
+import ENReplay.Batches.Support.B0070
+import ENReplay.Batches.Support.B0071
+import ENReplay.Coefficients.DegreeSource00000
+import ENReplay.Coefficients.DegreeSource00384
+import ENReplay.Coefficients.DegreeSource00768
+import ENReplay.Coefficients.DegreeSource01152
+import ENReplay.Coefficients.DegreeSource01536
+import ENReplay.Coefficients.DegreeSource01920
+import ENReplay.Coefficients.DegreeSource02304
+import ENReplay.Coefficients.DegreeSource02688
+import ENReplay.Coefficients.DegreeSource03072
+import ENReplay.Coefficients.DegreeSource03456
+import ENReplay.Coefficients.DegreeSource03840
+import ENReplay.Coefficients.DegreeSource04224
+import ENReplay.Coefficients.DegreeSource04608
+import ENReplay.Coefficients.DegreeSource04992
+import ENReplay.Coefficients.DegreeSource05376
+import ENReplay.Coefficients.DegreeSource05760
+import ENReplay.Coefficients.DegreeSource06144
+import ENReplay.Coefficients.DegreeSource06528
+import ENReplay.Coefficients.DegreeSource06912
+import ENReplay.Coefficients.DegreeSource07296
+import ENReplay.Coefficients.DegreeSource07680
+import ENReplay.Coefficients.DegreeSource08064
+import ENReplay.Coefficients.DegreeSource08448
+import ENReplay.Coefficients.DegreeSource08832
+import ENReplay.Coefficients.DegreeSource09216
+import ENReplay.Coefficients.DegreeSource09600
+import ENReplay.Coefficients.DegreeSource09984
+import ENReplay.Coefficients.DegreeSource10368
+import ENReplay.Coefficients.DegreeSource10752
+import ENReplay.Coefficients.DegreeSource11136
+import ENReplay.Coefficients.DegreeSource11520
+import ENReplay.Coefficients.DegreeSource11904
+import ENReplay.Coefficients.DegreeSource12288
+import ENReplay.Coefficients.DegreeSource12672
+import ENReplay.Coefficients.DegreeSource13056
+import ENReplay.Coefficients.DegreeSource13440
+import ENReplay.Coefficients.DegreeSource13824
+import ENReplay.Coefficients.DegreeSource14208
+import ENReplay.Coefficients.DegreeSource14592
+import ENReplay.Coefficients.DegreeSource14976
+import ENReplay.Coefficients.DegreeSource15360
+import ENReplay.Coefficients.DegreeSource15744
+import ENReplay.Coefficients.DegreeSource16128
+import ENReplay.Coefficients.DegreeSource16512
+import ENReplay.Coefficients.DegreeSource16896
+import ENReplay.Coefficients.DegreeSource17280
+import ENReplay.Coefficients.DegreeSource17664
+import ENReplay.Coefficients.DegreeSource18048
+import ENReplay.DegreeTransfer.P000
+import ENReplay.DegreeTransfer.P001
+import ENReplay.DegreeTransfer.P002
+import ENReplay.DegreeTransfer.P003
+import ENReplay.DegreeTransfer.P004
+import ENReplay.DegreeTransfer.P005
+import ENReplay.DegreeTransfer.P006
+import ENReplay.DegreeTransfer.Extensions
+import ENReplay.DegreeTransfer.More
+import ENReplay.DegreeTransfer.R000
+import ENReplay.DegreeTransfer.R001
+import ENReplay.DegreeTransfer.R002
+import ENReplay.DegreeTransfer.R003
+import ENReplay.DegreeTransfer.R004
+import ENReplay.DegreeTransfer.R005
+import ENReplay.DegreeTransfer.ReusableChecks
+import ENReplay.DegreeTransfer.VerifiedPattern
+
+#print axioms EN.Certificate.DegreeReuse.valid_of_verified
+#print axioms EN.Certificate.DegreeReuse.fromVerified_eq
+#print axioms EN.Certificate.DegreeReuse.select_eq
+#print axioms EN.Certificate.DegreeReuse.checkMasks_sound
+#print axioms EN.Certificate.DegreeReuse.ordered_sound
+#print axioms EN.Certificate.DegreeTransfer.P000.m0000
+#print axioms EN.Certificate.DegreeTransfer.R000.r0000
+#print axioms EN.Certificate.DegreeTransfer.Extensions.x4_31_0
+#print axioms EN.Certificate.DegreeTransfer.More.x4_510_0
+#print axioms EN.Certificate.ReplayDegreeRows.Rows00000.terms_zero
+#print axioms EN.Certificate.ReplayCertifiedSupport.DegreeRows00000.canonical
+#print axioms EN.Certificate.ReplayResidualRows.DegreeSource00000.checked
+#print axioms EN.Certificate.ReplayDegreeRows.Rows01088.terms_zero
+#print axioms EN.Certificate.ReplayCertifiedSupport.DegreeRows01088.canonical
+#print axioms EN.Certificate.ReplayResidualRows.DegreeSource01088.checked
+#print axioms EN.Certificate.ReplayDegreeRows.Rows03200.terms_zero
+#print axioms EN.Certificate.ReplayCertifiedSupport.DegreeRows03200.canonical
+#print axioms EN.Certificate.ReplayResidualRows.DegreeSource03200.checked
+#print axioms EN.Certificate.ReplayDegreeRows.Rows06080.terms_zero
+#print axioms EN.Certificate.ReplayCertifiedSupport.DegreeRows06080.canonical
+#print axioms EN.Certificate.ReplayResidualRows.DegreeSource06080.checked
+#print axioms EN.Certificate.ReplayDegreeRows.Rows11968.terms_zero
+#print axioms EN.Certificate.ReplayCertifiedSupport.DegreeRows11968.canonical
+#print axioms EN.Certificate.ReplayResidualRows.DegreeSource11968.checked
+#print axioms EN.Certificate.ReplayDegreeRows.Rows18224.terms_zero
+#print axioms EN.Certificate.ReplayCertifiedSupport.DegreeRows18224.canonical
+#print axioms EN.Certificate.ReplayResidualRows.DegreeSource18224.checked

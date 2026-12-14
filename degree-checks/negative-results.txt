@@ -1,0 +1,10 @@
+B0187 accepted
+B0187Coefficient rejected
+B0187Target rejected
+B0187Vertex rejected
+B0187Base rejected
+B0050 accepted
+B0050Coefficient rejected
+B0050Target rejected
+B0050Vertex rejected
+B0050Base rejected

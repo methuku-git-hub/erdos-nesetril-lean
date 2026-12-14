@@ -1,0 +1,27 @@
+{
+  "target entries": 5772,
+  "references": 14180,
+  "audited references": 14180,
+  "witness proofs": 976,
+  "sections": 61,
+  "support proofs": 976
+}
+{
+  "references": 52407,
+  "degree rows": 2943,
+  "support proofs": 2943,
+  "unique moves": 2178,
+  "extra masks": 70,
+  "new modules": 8
+}
+{
+  "target entries": 5772,
+  "references": 14180,
+  "audited references": 14180,
+  "witness proofs": 976,
+  "sections": 61,
+  "support proofs": 976
+}
+Source audit passed {'references': 52407, 'rows': 2943, 'batches': 50, 'support files': 14}
+Distinct pattern keys 3241
+Reconstruction passed {'Degree': 285, 'ordered_sound': 8268, 'checkMasks_sound': 8654, 'verified patterns': 16922, 'redirects': 29063, 'validated masks': 16922, 'restored checks': 448, 'Support': 16, 'support changes': 448} 422 modules

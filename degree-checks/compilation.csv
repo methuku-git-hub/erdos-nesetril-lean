@@ -1,0 +1,423 @@
+path,role,cpu_seconds,elapsed_seconds,peak_bytes,source_sha256
+ENReplay/Batches/Degree/B0000.lean,changed or added,9.4,10.854,1358348288,c0146d79854c9793a420ba350ea5152e805914995ba9328ac15b91df7f852628
+ENReplay/Batches/Degree/B0001.lean,changed or added,10.289,11.669,1392934912,b0b56be384afb3f87d463378b1c78281352816970615e3285f64c9695f0c7924
+ENReplay/Batches/Degree/B0002.lean,changed or added,11.038,12.659,1415757824,8701776646cf3768407a443392a6ec4ff7a3cae83ab916a799c46591c08427a8
+ENReplay/Batches/Degree/B0003.lean,changed or added,13.965,16.104,1441382400,76e97238a60c6052f6f182e9f2bfc62da5f9f30065f590d2576028d0100616bb
+ENReplay/Batches/Degree/B0004.lean,changed or added,13.291,14.458,1444282368,2364b9948e9ccac8d65981355a7d20755ae8c2d081848f769bc1fd356b5f4e42
+ENReplay/Batches/Degree/B0005.lean,changed or added,14.502,16.769,1438220288,2b510891239f39846916dbc4197aab8b659328a849c00cffb72d87a7ae324de5
+ENReplay/Batches/Degree/B0006.lean,changed or added,14.68,16.754,1447624704,44a36f13fe8610ec907cff254d44a907b9ed107298d0c623238ac1dca2ae08a6
+ENReplay/Batches/Degree/B0007.lean,changed or added,16.071,18.871,1458307072,93b71701ff13f4c10a7bf72506b310b28d518ea9b4524f93a1182e1079073d80
+ENReplay/Batches/Degree/B0008.lean,changed or added,16.625,19.448,1466122240,0491250b46d94b182bd483f2078687f7737b9b69752e931cda9b4d11b6114c58
+ENReplay/Batches/Degree/B0009.lean,changed or added,16.673,19.764,1461370880,3e9dd414444dcc2f2de55b9933996c4c2cf42db2ab96ff37e495fd60e5bf7bc9
+ENReplay/Batches/Degree/B0010.lean,changed or added,16.849,20.192,1464696832,4c095ac49505de29d57705c5a4d4dca4c30a11f2ed0271f8ee647bbe744768da
+ENReplay/Batches/Degree/B0011.lean,changed or added,17.013,20.264,1473609728,95988e815b8df9ec72c53508b9803ea5bcae2cc2ab2498a617dfbb00a065d0c5
+ENReplay/Batches/Degree/B0012.lean,changed or added,15.654,18.439,1461649408,b3ff172d13d6cb7f898eff432d63618c6edc6e53f3f34810dc22196d43cd40fd
+ENReplay/Batches/Degree/B0013.lean,changed or added,15.958,19.218,1466023936,686495c2c2d59df03503b060e20ad4a3035a1b94b417de7b7fe613d798572614
+ENReplay/Batches/Degree/B0014.lean,changed or added,17.021,20.406,1467416576,e5d65259029892c2459bf51a0b1a6b1b706e7e836a61e53c93ed62a688b71480
+ENReplay/Batches/Degree/B0015.lean,changed or added,17.161,20.507,1460731904,0f924dd89cb494ccca690d5219131493bd3b548daf78368e635697fd9b046b80
+ENReplay/Batches/Degree/B0016.lean,changed or added,16.947,19.99,1468170240,4a300614a0ca2db758fcb398876b117db9c7640a720226f5364db28b66fa810e
+ENReplay/Batches/Degree/B0017.lean,changed or added,13.736,14.799,1446756352,0316175e8aa68c519698c7cf28bca06857c246a6d94a93cf4296a248a2fc42b2
+ENReplay/Batches/Degree/B0018.lean,changed or added,16.296,19.428,1460076544,9a64fb4a38934ba562318b9f9c1193017a00a491515f40bb058bd615b398134c
+ENReplay/Batches/Degree/B0019.lean,changed or added,15.694,18.618,1443676160,f871b015310f53bbab09e42b5af016e892bceb3ee8b8ee4e9a1b72b5cc86d21d
+ENReplay/Batches/Degree/B0020.lean,changed or added,13.161,14.236,1450655744,793706ccc2567bc79402bb3065d81553557bc11ffa4984b7ab5cca0d1e4b7569
+ENReplay/Batches/Degree/B0021.lean,changed or added,14.534,16.044,1438138368,af5b7f7c699f8e05577ea0f39c55088516f04b62a0c7d362796029686e12442a
+ENReplay/Batches/Degree/B0022.lean,changed or added,17.846,22.168,1469988864,09d28f0a4629d84a40c2f20a4e660fe4483a96b1141758d060ad8dcd12eb3332
+ENReplay/Batches/Degree/B0023.lean,changed or added,19.769,23.569,1387855872,b1e0674e442c8b9a9b15e97007c78b366b609f104a4842ddacb0137cbd32c05a
+ENReplay/Batches/Degree/B0024.lean,changed or added,19.876,23.717,1372209152,e98d47da2be06296c955cc744f5bd47d5f2a8f61178fabfaea22000be29c8b1b
+ENReplay/Batches/Degree/B0025.lean,changed or added,21.843,25.964,1424195584,b3d191c1d284c260b6101b9ea88bf9ea38c55fa9c052cf7b7bc279a0de4ad9c8
+ENReplay/Batches/Degree/B0026.lean,changed or added,20.673,24.901,1411334144,0d9e50f9407cc8380041370b45788ab3a20d6d658b1fd207bcbf65063a69c259
+ENReplay/Batches/Degree/B0027.lean,changed or added,16.855,20.318,1412333568,d02845c6b48919c46bb9536c34704ab80225290b37ad34fd2a75baa88b8ed48c
+ENReplay/Batches/Degree/B0028.lean,changed or added,19.893,24.165,1425948672,419157edb7b2403f114b0725058979183bda7f5759fa2e511b4708ef2a1d4fc8
+ENReplay/Batches/Degree/B0029.lean,changed or added,19.333,22.43,1446592512,acb4a5b8307fe724a368ca2f0b2ee987af634675a48d7f4a767a13c611667a67
+ENReplay/Batches/Degree/B0030.lean,changed or added,21.296,24.627,1485996032,5acf01dbb92c77d1a5b0ceb807400c387a94085656b5358a9fdbf5ae982aeacb
+ENReplay/Batches/Degree/B0031.lean,changed or added,20.215,23.332,1490206720,7ccafdb238eb6371bddefc70ed329ebcc9e486c38190eb8d3f02377d99c800a9
+ENReplay/Batches/Degree/B0032.lean,changed or added,22.592,26.424,1488863232,313f0640449a3791df0488a5506395ddc388dfbdc5569360337d5571f40d08c6
+ENReplay/Batches/Degree/B0033.lean,changed or added,21.003,24.389,1475674112,c8445935bf6518f67132a23e55965cecfd1ef0dafd17e4e0c9ea83b962b8b5bf
+ENReplay/Batches/Degree/B0034.lean,changed or added,21.308,25.174,1468268544,3d735a05870e01d86afed3abd885ab7eb2402bf6ebb7b6476ae20d9f37fafe3d
+ENReplay/Batches/Degree/B0035.lean,changed or added,21.542,25.281,1468137472,a270ea499850b4dd68496def3f3bcb357f68c3c255510eb72bfdef7be3bd072c
+ENReplay/Batches/Degree/B0036.lean,changed or added,23.243,27.734,1471856640,bbd050cf36f2a0b60c5b29b6171b3c33e9228fc3b4ce2288fb72182c34cbcb9a
+ENReplay/Batches/Degree/B0037.lean,changed or added,27.605,36.723,1358741504,587122c898710d5f9a6650374f5775d9c1c4fbdb8175a5c647208604af2ab6d3
+ENReplay/Batches/Degree/B0038.lean,changed or added,25.198,32.879,1377763328,f3fb97293c115db77e523afe78e0115cafe3ab29a35942e2c6d640e1c0866a3b
+ENReplay/Batches/Degree/B0039.lean,changed or added,26.058,35.207,1377894400,f948970b4f080d83a4463215102ac30c7a42494f561eac724cecb8340a3f000b
+ENReplay/Batches/Degree/B0040.lean,changed or added,23.84,31.427,1377189888,b9e2a7d9f25ad22318663fc6d36e896482184d01d552211621bc30f6244488e9
+ENReplay/Batches/Degree/B0041.lean,changed or added,24.743,33.21,1360117760,3ad085793d772c2085da44e48f55a72b3f6ee5a1909f2f87b9ede618d9a4d904
+ENReplay/Batches/Degree/B0042.lean,changed or added,27.036,36.795,1346895872,93a27ff968f4d789acebfbeaf8ff275e37290b2558c829dc6e7112dcd94bbea6
+ENReplay/Batches/Degree/B0043.lean,changed or added,25.131,33.605,1362247680,69b02d4d4605fe1f81f000702fb118eaa0d7010e435f49f14d8b6459e4ca27a5
+ENReplay/Batches/Degree/B0044.lean,changed or added,26.863,34.823,1382694912,747b1a2530f3e85558b6e17c6cd3dd3ad233ffb912b5d5fb612af012af23d480
+ENReplay/Batches/Degree/B0045.lean,changed or added,23.38,30.901,1392279552,e29f3d3f2a56fca42f2ec232e3846f62ba3b11c58be667d8a4003d8aae2096f2
+ENReplay/Batches/Degree/B0046.lean,changed or added,25.112,32.602,1430470656,5c365b4ab1914e5a2a7688c404e99d71759e0c7307aceef12d4446bb782d6cf3
+ENReplay/Batches/Degree/B0047.lean,changed or added,25.778,34.041,1457799168,b9989272a082a76ba917703ad25fd9c0fa0e287a1f34cd6ddd4fa2edc34ffb8d
+ENReplay/Batches/Degree/B0048.lean,changed or added,26.048,35.404,1417117696,58acddbd41fa32e12fc5828838a81c7b13f9c202d89aaf333a3c03233be00965
+ENReplay/Batches/Degree/B0049.lean,changed or added,23.351,30.218,1442627584,18c649309e7d23d8771bf150e138aa736ca398e69a72dee523e66833c2323ff2
+ENReplay/Batches/Degree/B0050.lean,changed or added,21.51,23.015,1517649920,d2699c263f5f5bccaecc3bb961c7d848fade4e1d1696fa9e5775a550bfe99467
+ENReplay/Batches/Degree/B0051.lean,changed or added,19.158,22.142,1531756544,f8164f5d863440079c9bdde4309c610757ee846e99cee3431d5107f037f36417
+ENReplay/Batches/Degree/B0052.lean,changed or added,24.544,33.256,1470103552,3b483235a73038508982e689cc817e8f59988c090fa442ddee629053ef8ae223
+ENReplay/Batches/Degree/B0053.lean,changed or added,23.577,32.943,1386708992,e0b4836a03cbb67bb3ea67b2738a5ac7b5a901e4140afc6394150ec63b7417b2
+ENReplay/Batches/Degree/B0054.lean,changed or added,23.852,33.226,1380663296,5cc50b9d05ae9bfa21e9294692a335b860bc3b732659bb5dea7738afa71b8de9
+ENReplay/Batches/Degree/B0055.lean,changed or added,26.449,37.388,1376796672,1625dc8fe1eed591053b24e605046ad206d71f6990d2de4e75f7dc506c8ebc68
+ENReplay/Batches/Degree/B0056.lean,changed or added,26.113,36.628,1399554048,63f21e6a831ba50a7a183c0b83e9ba2fcebebbdfdf15dddc5cb0a730382c5faf
+ENReplay/Batches/Degree/B0057.lean,changed or added,23.048,31.877,1399668736,23dfa006852783b01b728f7ea9a3f19451e83a17408c212e5ad5c2f5efc202e1
+ENReplay/Batches/Degree/B0058.lean,changed or added,22.513,30.124,1394278400,82bef8cdaf188787544472c3f381a86647f304a6080536d080a2f00eca0bd76f
+ENReplay/Batches/Degree/B0059.lean,changed or added,20.806,27.468,1405124608,4aaf9937742e5374bf908f246647b20472984e5b9e56dfd86d19b0f56e454c54
+ENReplay/Batches/Degree/B0060.lean,changed or added,24.356,31.794,1442791424,4d54c788cb26a63104f9dec938d3eb8f69af1c72cba3bcd9c0f6426579684661
+ENReplay/Batches/Degree/B0061.lean,changed or added,26.047,34.407,1394606080,a6f46dbf743ede2b03da2564439c22f62abe6900d37d74821e7fe7843aa8fe80
+ENReplay/Batches/Degree/B0062.lean,changed or added,28.933,42.071,1397374976,f14433c9adbb3ce51a5afc75f21c2ca89934e71cb3cb65cfeb089f7172deaa00
+ENReplay/Batches/Degree/B0063.lean,changed or added,29.542,43.233,1348354048,b0cb6fb4ad5f13fdcd8370713f0a6f692d51d637445806b656070c74ce85f38b
+ENReplay/Batches/Degree/B0064.lean,changed or added,24.57,32.8,1350680576,504eaf922babdd71f1adaada10bfe8b89eea9c848bf07d5f8114e3278e7b6222
+ENReplay/Batches/Degree/B0065.lean,changed or added,28.386,40.517,1342668800,a84af5aa47a95105cfaa5845f6a3c9380667d100b103ddf7c1d64f6388ffa7c5
+ENReplay/Batches/Degree/B0066.lean,changed or added,26.458,37.407,1420230656,43a27d6dea7b4ee04ed9275559fb1d5dbb941ed5df80807ef716c7f48ea85484
+ENReplay/Batches/Degree/B0067.lean,changed or added,33.967,51.604,1238040576,c2c91777b10f94db8e53e63b8935df08f71b97ed56fe113bbf4f71845b0d9cb9
+ENReplay/Batches/Degree/B0068.lean,changed or added,30.15,46.443,1169522688,20f4730662bc48306dd43175b4aaa01d4b0577b8dacc28f9ca8ddf4ab39f0d51
+ENReplay/Batches/Degree/B0069.lean,changed or added,31.625,48.195,1272774656,4f8bafe2b824395a19b9ce3026aaad54a8a03396f424617e3d01810799096ed8
+ENReplay/Batches/Degree/B0070.lean,changed or added,30.896,43.302,1276035072,94844e19bb70a515c679354fe63accf7e2f91c5ff32d4c1bf39492c10d7b3860
+ENReplay/Batches/Degree/B0071.lean,changed or added,33.666,48.442,1257816064,d4328acce6751c632d280875d8030bde582369cc67d870b752e4b42a0d40fb57
+ENReplay/Batches/Degree/B0072.lean,changed or added,30.82,43.002,1259765760,af68444c5968cf16e68c98455ea1ec299af9c5d5c33a8c4faf4b0230dc855628
+ENReplay/Batches/Degree/B0073.lean,changed or added,36.621,52.217,1273921536,4dd3747e0a5405e5e892003ff45a3c98c809b5ee22039df97b0f6a8fc5e88d21
+ENReplay/Batches/Degree/B0074.lean,changed or added,38.605,57.433,1233649664,de1b9c1bbd9893be18a2b42bb60ec43fa013648ff82dd8e529c82e0b72b6fd13
+ENReplay/Batches/Degree/B0075.lean,changed or added,39.321,58.262,1247494144,16ad14a021e91970b7f65a455c69bd8ac26a1e894c9782c01dc77b2325396d1b
+ENReplay/Batches/Degree/B0076.lean,changed or added,35.42,49.807,1227571200,e1298a72dfb3fa8f4aa9120fb9a2f03802a917bc277bb594f066d21cde5866e1
+ENReplay/Batches/Degree/B0077.lean,changed or added,34.739,48.985,1202126848,eae3985041ba7317608e990b2a135f9982ea8cff307a46b8c42872c94cb8b256
+ENReplay/Batches/Degree/B0078.lean,changed or added,37.675,53.734,1202257920,a9d689555682173b39abb91de4fb6b9f19b705d8e9f120f716c1c44a695c7da4
+ENReplay/Batches/Degree/B0079.lean,changed or added,36.809,53.02,1239187456,3515b64bbc38e61aaa85eb7b54a1b79429d67bbe4d49355229f8457fc7ff3a14
+ENReplay/Batches/Degree/B0080.lean,changed or added,37.207,52.438,1285046272,964746b5cbd5ad3e56cc141ba2d406224e68ac800c3db291a7e41212b181d301
+ENReplay/Batches/Degree/B0081.lean,changed or added,32.045,46.276,1337098240,542c45bdfc1d5c5acd3b0674665ee8c7bd871851e40118509434f651819012d3
+ENReplay/Batches/Degree/B0082.lean,changed or added,23.814,25.421,1548255232,d13c022faa3a66f2d36cd59be804b23e75dc96d99d37e82c0cebc21ae01d33c9
+ENReplay/Batches/Degree/B0083.lean,changed or added,33.858,50.286,1346011136,2a8f03ffde6367c491724ff24714741860be2f7a23468606cf1a4851ccc33755
+ENReplay/Batches/Degree/B0084.lean,changed or added,33.381,49.178,1344864256,f6c94869f2f43e586df93d88c3e4b9d7b1348ada93a5fc0ccd3a457e29b1ceac
+ENReplay/Batches/Degree/B0085.lean,changed or added,33.791,50.193,1342046208,4e337d49db1faa482551f061410e4d03680769a485a1e8728bc94b3ad67ce6cf
+ENReplay/Batches/Degree/B0086.lean,changed or added,36.362,54.911,1351581696,6978ad453c27460936e9359740481952066ef51133309796b91aca2939c71e26
+ENReplay/Batches/Degree/B0087.lean,changed or added,34.796,50.894,1349746688,576b35e4e73fee6ff7fc5711375478674b920f29d0ff9daf3bc1516db62336d8
+ENReplay/Batches/Degree/B0088.lean,changed or added,37.506,56.567,1321140224,4d05f13318e1130df36b877a932d67094d74c662f3a501bea5a3c76f2c93545e
+ENReplay/Batches/Degree/B0089.lean,changed or added,40.193,71.304,1183121408,b65ace9c66c33fccbd66777b45b8c23f39ce334941d50eae945ea6dbbe5b4a36
+ENReplay/Batches/Degree/B0090.lean,changed or added,39.59,65.021,1225588736,3dd2a419be0089aa951616d86b50b801a197dc9dd3fcd519eca82d1a8bbf5ed1
+ENReplay/Batches/Degree/B0091.lean,changed or added,26.011,28.032,1563344896,eb8fc45665a0def1ab06e22eb4e05e7699c39b9a3e00702fee9aeacf07503fdf
+ENReplay/Batches/Degree/B0092.lean,changed or added,39.503,64.643,1185775616,4147bbe8b44c41c0bbb359c5188ebf08aeb018373cff246c67044c1235ba38fb
+ENReplay/Batches/Degree/B0093.lean,changed or added,40.294,65.986,1186906112,fe9f15c00a698d17954422260442111f4f3e41f27dc8c7d6884193b980b5d6ed
+ENReplay/Batches/Degree/B0094.lean,changed or added,29.295,34.044,1597882368,060b771b121763d7eb9178dcee8aac1c9a7ec0db3395e9af4cb3273a5cf0b271
+ENReplay/Batches/Degree/B0095.lean,changed or added,20.177,21.132,1558544384,cb4df49ddf52efc26450e34994d2611856177b2fd3f4e88849e455f8d330a9bc
+ENReplay/Batches/Degree/B0096.lean,changed or added,39.112,66.5,1185464320,76493998ff7ff03c0ecdba34c44df2d2a80e8b942065233c1651e6790e3b62a1
+ENReplay/Batches/Degree/B0097.lean,changed or added,39.564,68.772,1183121408,9c92496557adcbdd6480f086fd69267c63e984f764c94703ddac492defd437e0
+ENReplay/Batches/Degree/B0098.lean,changed or added,37.051,66.345,1200226304,dec15eb8dade432ef564e21d43ac6090f02941e57b9104078072bafe21d08f62
+ENReplay/Batches/Degree/B0099.lean,changed or added,37.847,72.231,1183465472,4f6684c69522aec2ebf52274f344cb50f46543611fce13bf708a64cf323dc3a3
+ENReplay/Batches/Degree/B0100.lean,changed or added,33.573,64.589,1186922496,ff425a10ac77af4a054e56b954f3f7c1160e93ef9dc2612a4c8b99bccaab4d26
+ENReplay/Batches/Degree/B0101.lean,changed or added,33.642,64.113,1177583616,b878f358b822bbdd986c083b8679ce3e29d1b3033a78ea261a4c9830a3422ff0
+ENReplay/Batches/Degree/B0102.lean,changed or added,37.701,68.084,1179172864,52e554972f5d3f1d87dc612780b886fcc719ffe7713269a21153b416fcb08c32
+ENReplay/Batches/Degree/B0103.lean,changed or added,35.377,63.365,1254817792,1e6f2ce9ec8e332b08d15b4ba03bffa8125e361fc261a7ad17fa8b9437ce0e67
+ENReplay/Batches/Degree/B0104.lean,changed or added,36.787,63.587,1214873600,7e625a15ba3df49371f5340a6c4ca646ec21e080af520d24a733c4acdb701b65
+ENReplay/Batches/Degree/B0105.lean,changed or added,31.931,54.685,1234124800,27fb44799af59727de25577b23d2b9973a6bb3889d8705747857432ae1932d6e
+ENReplay/Batches/Degree/B0106.lean,changed or added,24.792,35.862,1360478208,bd72ae60b53a2f7c071c9a59bc57a247620ef6de30bfc5f42f82c5fe732af4cd
+ENReplay/Batches/Degree/B0107.lean,changed or added,28.769,44.652,1388691456,35e609e289dc7049c602c1fe0fb04fe2c48f79678133c7a5f3c7125d287fcc38
+ENReplay/Batches/Degree/B0108.lean,changed or added,30.584,43.385,1368457216,e040d2d1453d4af15f80074fbcddc4666e4af6c21859b0b087d9271f41e9b228
+ENReplay/Batches/Degree/B0109.lean,changed or added,30.948,44.537,1389314048,f68884837319d67c619afefb5d6274826bae5fe0299ec3f2fb83c6d80543b82e
+ENReplay/Batches/Degree/B0110.lean,changed or added,34.499,50.353,1406943232,3a0fd13844f0658baae8511233d346efd7b134efb88954e795069b45905e8f21
+ENReplay/Batches/Degree/B0111.lean,changed or added,34.723,51.444,1410236416,09c2b67e7dae9479f98633afbc658f3bdf409b2ae60857f8a9036db3177f4edc
+ENReplay/Batches/Degree/B0112.lean,changed or added,36.634,55.541,1378910208,08b13ddf2257f8d0a16402d1a30c341a09f2dcc19afcb50d192e91904945070b
+ENReplay/Batches/Degree/B0113.lean,changed or added,45.556,83.037,1197015040,6f660243aff591cccc295b955796959addaf25ef0b5a342694066d18ab2e4339
+ENReplay/Batches/Degree/B0114.lean,changed or added,43.7,74.82,1259274240,c614a19973e9f8eaed80bc4085af583f0785fd8a4bb3037219932bb91d46dc95
+ENReplay/Batches/Degree/B0115.lean,changed or added,42.569,72.674,1270284288,317d8cca5dd8c9bfd59cb938ebf805a1a53e16b941fa9ff5427c13d25a1ac40f
+ENReplay/Batches/Degree/B0116.lean,changed or added,44.276,77.023,1240481792,5cbcf66ef2cac30045b26e44fb09a9fd5290a51d13534a24aa6bfd940a655c91
+ENReplay/Batches/Degree/B0117.lean,changed or added,44.588,83.186,1200128000,07fac5380689d5ab3d753bad9d61df414ceea30078bd9cf87c1c72b74594c9ef
+ENReplay/Batches/Degree/B0118.lean,changed or added,25.224,27.353,1528070144,ed3f016cd071f6e485f045856fb94d0c8e772f219c562d43d431cd4e8c3aa08d
+ENReplay/Batches/Degree/B0119.lean,changed or added,44.179,79.563,1199570944,8d7fc5298439dd7093dafa3fdc96270065d715086072785c899514ac7e888aef
+ENReplay/Batches/Degree/B0120.lean,changed or added,41.686,72.72,1142292480,be76b2b8bf4fdb71643f50964ac23173486a6dc4caae3b0e3ebeb720d2776422
+ENReplay/Batches/Degree/B0121.lean,changed or added,41.514,83.666,1114914816,8aa76298c125de213a31de625c0f812b94d370d6d11ebdc8024a900b4853c9cc
+ENReplay/Batches/Degree/B0122.lean,changed or added,43.358,86.066,1114865664,ffa48997fcd86b481b409bfc0059f81a9a91bf975029df2cfbd798d44c589ad1
+ENReplay/Batches/Degree/B0123.lean,changed or added,39.372,73.958,1113849856,a174c2f5955e1a6ed267e6a11fc0c8ab9860bc41cefac17e63fb72f645cfe847
+ENReplay/Batches/Degree/B0124.lean,changed or added,41.366,79.667,1199882240,8a220329a72cd14835bcc706a8077179af071f5c2f46590bb3eb4ca98d5cf3b6
+ENReplay/Batches/Degree/B0125.lean,changed or added,42.812,84.988,1130102784,280d166e42f2e2cfa2da12a57fffad4e45d7e221af8c6d4255a8900dd8fb0dd6
+ENReplay/Batches/Degree/B0126.lean,changed or added,40.542,79.563,1151680512,0e1785f5c044030f27c3e1bff3990a0f4b5ea6ef01bfb2aa1ce53e47a855abcf
+ENReplay/Batches/Degree/B0127.lean,changed or added,40.994,79.56,1124089856,24eb6b8aaf9c45d3bf458014a0a34ea812de4dc8d655c02fd41aeaed88c56cde
+ENReplay/Batches/Degree/B0128.lean,changed or added,30.827,51.659,1219051520,69d2ed269ecaf71d732a3be5173398614920575d26325c792cc523e8fef1bb39
+ENReplay/Batches/Degree/B0129.lean,changed or added,28.505,43.312,1209876480,1c2f519879df194b0a661f3dac771fd9d6f1b06342c83cb45401afada017d968
+ENReplay/Batches/Degree/B0130.lean,changed or added,27.222,39.177,1223049216,8e03f43fde268c97160fbcd7357b0a9355e71a9d3b940d91a7a2a38e78731428
+ENReplay/Batches/Degree/B0131.lean,changed or added,28.753,39.635,1185742848,156d66756450681479d466cf491802ab75cf15f9b38b1852be36d1fe0faf53ff
+ENReplay/Batches/Degree/B0132.lean,changed or added,23.934,32.424,1369145344,eedb83e0e35677dc712185e13802f1f998bce5d4937e6d251c961e8972aae592
+ENReplay/Batches/Degree/B0133.lean,changed or added,25.763,35.082,1415593984,3fe05b235096d76b37624b8cb5957964bb4961d3f7e25c76b04a0f75457b1be8
+ENReplay/Batches/Degree/B0134.lean,changed or added,24.816,32.513,1467187200,b0f1a0909f90a06ea645f83eff0fd0e6c1a2aee65e7f9d6b40945d023ce9b654
+ENReplay/Batches/Degree/B0135.lean,changed or added,21.901,27.512,1469710336,baa8abfa28f1750f696e2978c69e993a4affc6b44efde0dcd343fc0541654abf
+ENReplay/Batches/Degree/B0136.lean,changed or added,23.641,29.8,1440874496,cc28b94a85743b674f8bad8637c539dc41fe2ddecd1703d6218a68f2cba8011b
+ENReplay/Batches/Degree/B0137.lean,changed or added,24.308,31.325,1465696256,41fe1782e796d954a38af59d378ff2367fd4017298636b300ce9e22e6a0708e9
+ENReplay/Batches/Degree/B0138.lean,changed or added,23.104,29.05,1439793152,a32c2f623ea1776949282d1a303e51fc960f219ee9de651eaccfd5414f5ec1f8
+ENReplay/Batches/Degree/B0139.lean,changed or added,24.228,30.937,1396195328,3109185a35eb396f81116e4f2e204dce1ead4444afb9d15c065b110458cb47ad
+ENReplay/Batches/Degree/B0140.lean,changed or added,25.022,31.171,1485078528,82cfc3dd1133b6c222e71e4d636b1cd6894c6805075af5de179ad2d92bedf03d
+ENReplay/Batches/Degree/B0141.lean,changed or added,26.22,33.304,1498906624,847509e80978e4a94f491326afe7b5c05c4a920e631a9b63ba3ce746f4629e0a
+ENReplay/Batches/Degree/B0142.lean,changed or added,25.145,31.729,1427685376,0e2d40b858d448afcfccc46903a4683faab4408c6ad34a38c05146fd8f6f44f1
+ENReplay/Batches/Degree/B0143.lean,changed or added,26.731,35.716,1386266624,eb7074c9cbd3ae7adccd5596a48ac3d235e8b59036176708d59bdc9c0c2b679d
+ENReplay/Batches/Degree/B0144.lean,changed or added,28.482,39.495,1400619008,ff7609f5a353ee3c1086f5c4a409e24b614db636ed7bb553573d4afcd4d17eec
+ENReplay/Batches/Degree/B0145.lean,changed or added,26.983,37.507,1423065088,6d6b0a5f526d2cd0543e634b93883f2be0b0cf825e330014201f3260f26367f5
+ENReplay/Batches/Degree/B0146.lean,changed or added,27.209,38.511,1366327296,209fa78c3447efad2331db87f9dcee472dad77d23869f47b5efacdf10cea9c1f
+ENReplay/Batches/Degree/B0147.lean,changed or added,29.633,42.631,1326235648,fc23379a31ec49648fd30fe4a9ebeba1406f1537638cecd366923093f8c975d5
+ENReplay/Batches/Degree/B0148.lean,changed or added,27.834,40.98,1369227264,834f19cbbb0d5e830e023ebcd38b32ebb57ad0c9df16ef5c325c05fb1b85445f
+ENReplay/Batches/Degree/B0149.lean,changed or added,26.183,40.814,1292353536,b2ab773d6f142e15ad517cec754ba164ee603d399b4e75d54470d7baa6bdfe34
+ENReplay/Batches/Degree/B0150.lean,changed or added,25.7,37.998,1315405824,bee0091dca01f198181f3b18718cc2e946eae94a854e153edb436d6268cc1661
+ENReplay/Batches/Degree/B0151.lean,changed or added,27.495,39.01,1317437440,daa884d7e9c354f05771d0708f649f0ab009ebc83e46893021732d154b7cdc63
+ENReplay/Batches/Degree/B0152.lean,changed or added,29.893,42.493,1333116928,2377229e51f5a9089ad3afa5aa4776a981cc406558dd83b2ebb8b44c9d81e908
+ENReplay/Batches/Degree/B0153.lean,changed or added,29.545,40.891,1361231872,ef7a621dbad60bbb6d12f750a6b327eee7345dc47ee1549657af94fdfa32eb3e
+ENReplay/Batches/Degree/B0154.lean,changed or added,28.09,36.913,1359986688,c9eac6792e60f1a1b264ca1be69bbe865a70a6b326a9fdb797121a11e4822ce0
+ENReplay/Batches/Degree/B0155.lean,changed or added,27.766,36.676,1358118912,81e754510db0d035c3ba6a0cf7f10a0ceaf6f5dd802a3ead4c6e2272059ef561
+ENReplay/Batches/Degree/B0156.lean,changed or added,27.932,35.215,1402978304,54f03f96db62137f74cb22702850672ce1c6a6e0636d79c2d46c4bfbec50c1cd
+ENReplay/Batches/Degree/B0157.lean,changed or added,24.303,30.743,1438777344,4d111ce46e480ac89a28674ea104432f07317a446aa1d9a559354b3173849ab2
+ENReplay/Batches/Degree/B0158.lean,changed or added,25.313,31.437,1392885760,23eb97ee198820e67c7111176cb8f06f7ebc26d5ec31427ce552a016724ea2b0
+ENReplay/Batches/Degree/B0159.lean,changed or added,26.799,33.546,1398439936,e327445410a81f51a81f43de56ed4ab27ba887066831b0d7ea48d71506f23a0d
+ENReplay/Batches/Degree/B0160.lean,changed or added,23.792,28.787,1485127680,925257a5f438e049cb6e7592f6a065f76e0e0fd6ce5e49174450c4d145455ba8
+ENReplay/Batches/Degree/B0161.lean,changed or added,24.212,30.947,1488486400,2b0ceff32361e77c3d9e8fee26ea24011b77689e3fdee6429969af32dc29a360
+ENReplay/Batches/Degree/B0162.lean,changed or added,27.959,36.632,1473576960,67bd8821aa4f4011d6af36dc8bc48f584c409cd72c4c8b9322961cd929e4a1b0
+ENReplay/Batches/Degree/B0163.lean,changed or added,29.481,38.46,1414905856,c61dbfa764ce385263be308460b70f180ac6a096b537b942c2a75a5e09e7eae4
+ENReplay/Batches/Degree/B0164.lean,changed or added,30.316,40.361,1424293888,0a4129bc73088d4491da4e39037876b14c913d8fa50fbb6a71f61898cefb11b5
+ENReplay/Batches/Degree/B0165.lean,changed or added,29.768,39.676,1399554048,6e288603d3afbf44674fa4644718a417ec729e39a8a145b5fe7c1a7e94041602
+ENReplay/Batches/Degree/B0166.lean,changed or added,29.847,39.106,1509605376,391d49927dbb163a2960922abfdadadb61dda0ecc06ad2a0f90d1970b805c385
+ENReplay/Batches/Degree/B0167.lean,changed or added,29.798,39.471,1472413696,b37bd8e843a984985eaffb0f3a23c5ac9d060eeda7d0e42f6dad91248f0db900
+ENReplay/Batches/Degree/B0168.lean,changed or added,29.3,38.75,1491910656,678dfa4a7cca2f633aa484dae91e0d3d939de1b0c73e32c90f503daf5ed24034
+ENReplay/Batches/Degree/B0169.lean,changed or added,27.728,35.766,1494745088,a81749a83e7c005ed82c63a2bb57c0032e9f7285510d303fbe3b0f6dd6ef0e38
+ENReplay/Batches/Degree/B0170.lean,changed or added,28.258,35.534,1467318272,8ef90525aa0cdde2762b5c194d15a0d6180d1d984cd473503c3e9b7ef0c3f899
+ENReplay/Batches/Degree/B0171.lean,changed or added,28.09,36.084,1490223104,7b1da43fff759b5b177a21f60f4ad1d6f170fbaf65655629ce5b25d1e6ae1290
+ENReplay/Batches/Degree/B0172.lean,changed or added,26.079,34.122,1495023616,84e6d8551dc05b66e70c79795e20e37dce352c9391f50e31db4c54593c4aa6b4
+ENReplay/Batches/Degree/B0173.lean,changed or added,26.525,34.431,1555726336,611de505bf0f6ef2d34c885814873fd0b83191a8dbaaef39d945d239b1b13a32
+ENReplay/Batches/Degree/B0174.lean,changed or added,27.501,35.527,1508851712,86316072023e9044fe67ff3de4bb8fa0968eca55ea7b61c7dfc38b55a6fa48c1
+ENReplay/Batches/Degree/B0175.lean,changed or added,28.637,36.807,1439350784,d506adab40624918642b440c70f76d15b74253e8174569e06f2d394266b585d5
+ENReplay/Batches/Degree/B0176.lean,changed or added,28.448,36.567,1451868160,7e49d2a30a73ff1218f2c3a873a6170d11e4515a9140b371563bf11fc5efa96c
+ENReplay/Batches/Degree/B0177.lean,changed or added,28.614,37.535,1443954688,7d49ab8dadd10383a39b404ada2843d3e4a20341960eeaae9ad2d1f2da26d813
+ENReplay/Batches/Degree/B0178.lean,changed or added,25.079,31.865,1482014720,5682056b674386d2dff6728bee7197cf2834ed1ae8554301c14d5cf51652c467
+ENReplay/Batches/Degree/B0179.lean,changed or added,24.564,31.748,1483243520,61b0962c241d2feb6a922322712262f59069cdfd149fc639a8cb315ae0e9849e
+ENReplay/Batches/Degree/B0180.lean,changed or added,25.429,32.786,1518305280,eb13df06c3f081b0deee454351191ea3eb074b0e3525f5d5b4a255e1347979a7
+ENReplay/Batches/Degree/B0181.lean,changed or added,27.258,35.197,1480785920,2e77aa1256309a340f83f4f667cefff67c679e8a5b5229c5fa7b445e39abb348
+ENReplay/Batches/Degree/B0182.lean,changed or added,28.888,36.019,1472856064,6fd6be5c7597da1f648b6509a3ef4d1c72359759ca4c647ed8b87f1f98d91aca
+ENReplay/Batches/Degree/B0183.lean,changed or added,29.077,37.357,1481752576,542ab1f577b88bb25fc65db708aeb391e24d73f617181b9b39d8a0e7d571e6ac
+ENReplay/Batches/Degree/B0184.lean,changed or added,29.173,36.285,1505034240,8401de4281288baed1d4d0f69140c38aa03fb3a0c2b892b40268e55c7da371e3
+ENReplay/Batches/Degree/B0185.lean,changed or added,28.499,35.651,1452916736,1de70d68b70d863cfe6c7fbe3160e8fc023e1218ae920866edf886969a919904
+ENReplay/Batches/Degree/B0186.lean,changed or added,28.798,36.325,1503428608,7d93011597dbaec4b5f862aaeef99320216becb710e31cf4afb840f8b1ecc24b
+ENReplay/Batches/Degree/B0187.lean,changed or added,25.664,27.811,1543192576,67f543825baa2ea4dff7cffa2a410b3d5a639ef097b479d588be4ee9997ea118
+ENReplay/Batches/Degree/B0188.lean,changed or added,30.091,37.248,1539342336,404f666b5b7c39a49e4ff2aa84aeb2393a50a28a23f30cceb200a08eec1c0cb8
+ENReplay/Batches/Degree/B0189.lean,changed or added,30.133,37.773,1561657344,2f01ad097caec94c9cf7116798580fbb19c24d336947962652cf5c66d3ab997a
+ENReplay/Batches/Degree/B0190.lean,changed or added,28.315,35.614,1495285760,b9d78d9d59b765741480ed9cab669b7a52fa695db602eb779904d62bf0cf25f0
+ENReplay/Batches/Degree/B0191.lean,changed or added,28.607,34.966,1526726656,48fbac43928f4f4a500fcfb5e2fa9481c029c5d86c5ed2d4197f5244e7a802a7
+ENReplay/Batches/Degree/B0192.lean,changed or added,28.121,35.265,1560870912,87a4fdc70c94326a09ca282f6d9b1838c3ec29ed62668756bd024e3c253481ce
+ENReplay/Batches/Degree/B0193.lean,changed or added,28.134,34.579,1490632704,9d0421d2d91db0fa1f5d91bca19cf2f9c8b7e8f2fd691dfaecc51bbf198944c5
+ENReplay/Batches/Degree/B0194.lean,changed or added,29.398,36.888,1472987136,1a2f89340fccda246b40da9a0ae36009d75a016ce51134061cf4c368ba24e0b6
+ENReplay/Batches/Degree/B0195.lean,changed or added,29.218,37.612,1450704896,e7d97eb6251ee0d66c86b018e8cddf2d37c3a56de50b08ca95f21407600e063a
+ENReplay/Batches/Degree/B0196.lean,changed or added,29.823,37.782,1481506816,5462200215dc2ed206c6215fa0fc0b1d4d541ca63fc3a609231596a296a6944d
+ENReplay/Batches/Degree/B0197.lean,changed or added,29.648,37.629,1452736512,3a5a77f400b25ec48e2fdd559126b40af8e372338a739483997abbe0197943ed
+ENReplay/Batches/Degree/B0198.lean,changed or added,29.869,36.892,1416364032,ad0f38cd7dcf5ff711b2cdf371118164999b35fc8b712353ab0cb66b3e963c3f
+ENReplay/Batches/Degree/B0199.lean,changed or added,28.514,38.827,1431306240,d523fd1551165ad2cc2bbf5320018b33bb7561ca276202f39ea5034cac4e8d33
+ENReplay/Batches/Degree/B0200.lean,changed or added,28.857,40.054,1373798400,29e785b31db74967cb646b2a5aefc2c9a0dcddffdd80b575eab0f4b29ff40b91
+ENReplay/Batches/Degree/B0201.lean,changed or added,28.722,36.728,1490976768,168600a3fec7ea1d344ca90e8874a2393aef1ef1bb46ba013b1b18b82d8b071e
+ENReplay/Batches/Degree/B0202.lean,changed or added,26.071,32.166,1523548160,59d319a39c14026adb66ec3a2b1db145b6086a7da98e57cead1a5e4f1fe86bc8
+ENReplay/Batches/Degree/B0203.lean,changed or added,25.372,31.265,1477738496,2788f03501f158aa2c2e586ecade829e2726bb04ddee515ae0fe226c2e97f9e2
+ENReplay/Batches/Degree/B0204.lean,changed or added,25.395,32.473,1443217408,9611476379b033db2c3e860633191dc0b7fc7093817fd5055b9533e71c5e0ae9
+ENReplay/Batches/Degree/B0205.lean,changed or added,27.953,35.554,1515864064,6c84753507e7192e00f0f6349b30caae3cb5be49e7178d53747caa70b4708a38
+ENReplay/Batches/Degree/B0206.lean,changed or added,27.366,33.908,1500839936,fbb6e2dae1146c04902e49f23948168fbe619601f7efff56d73acf20f0c90e45
+ENReplay/Batches/Degree/B0207.lean,changed or added,25.86,31.282,1484898304,8b5225c263ad973e9b95ea12252a00c8973cc109886613bf6e15e5641e63d92b
+ENReplay/Batches/Degree/B0208.lean,changed or added,27.058,32.808,1489092608,e2545ae839f8899af83e7b1741a2728f1fca120cdea8b6c3b045668efa180521
+ENReplay/Batches/Degree/B0209.lean,changed or added,27.157,33.326,1508163584,4cfcb672bc82d35e05ec60998be3b270eba0a86d60c3ce22799c53a05b642a81
+ENReplay/Batches/Degree/B0210.lean,changed or added,25.777,31.589,1492353024,56c7cf552d06e6c31b8927e438b3528d199dbb1ee30df0ea4704d7dc840a1b37
+ENReplay/Batches/Degree/B0211.lean,changed or added,26.038,31.524,1505689600,222bc99c9f51502f6624448708be00e8315851073f2023e37877cfb4c852dcdb
+ENReplay/Batches/Degree/B0212.lean,changed or added,24.229,29.208,1475723264,1720c751b87732f8d8c0309716efa84780aa980f2e0e7733b8596e6228919cee
+ENReplay/Batches/Degree/B0213.lean,changed or added,26.434,31.875,1483210752,4d370ee52aa5521e9f72efda2b83480d774ae95e01b513b6d5f2ee2546cd3651
+ENReplay/Batches/Degree/B0214.lean,changed or added,22.617,26.749,1452048384,246fb372ff1b79c7474337a218a90180854d746bb46a25d27c69f4319204e7b1
+ENReplay/Batches/Degree/B0215.lean,changed or added,22.398,27.233,1444151296,ba79f0e840b6e8b3df4f423eb814917f137bbfd5bc0e3c5163c4f307bbf2828b
+ENReplay/Batches/Degree/B0216.lean,changed or added,22.914,27.82,1428635648,9b7010dc8b93fac7c4c4003f5b554f77f8185e23d028036ee93cc7b85142b8c0
+ENReplay/Batches/Degree/B0217.lean,changed or added,20.409,24.958,1453588480,1f3f50c835d3625cd7372845e423cc7009bdc3e87d8ba224b0fb88a147736fe6
+ENReplay/Batches/Degree/B0218.lean,changed or added,22.773,29.277,1463402496,f978663f756890dbb05314467e695d0f41295f81ea1fbab0e0249553b4d2cc18
+ENReplay/Batches/Degree/B0219.lean,changed or added,22.048,28.825,1477705728,02097e0be7cca56c1143f20e3cc7c6daf6e681c70776d0f60cea9ab57dcf73d1
+ENReplay/Batches/Degree/B0220.lean,changed or added,23.798,30.461,1471905792,e2dec1856bc5ebb600296155fd113b8cc27340c1184de269fceb522c0c1d48ec
+ENReplay/Batches/Degree/B0221.lean,changed or added,23.727,30.686,1448935424,9470919232442175b997991baff3f353974395fce49a290ec580ec5ca5a8ea17
+ENReplay/Batches/Degree/B0222.lean,changed or added,25.062,32.641,1465581568,ccf24bdb2da65c1cb9f8f0934e9c21e5390e3c56a4e9ac183d1d66c11f133b18
+ENReplay/Batches/Degree/B0223.lean,changed or added,24.411,30.878,1428897792,d277b6faa62429d0612131f77caf145beee6f6aa79a7fe8e6554b32ad5a6553e
+ENReplay/Batches/Degree/B0224.lean,changed or added,24.348,31.866,1422475264,e8f429ee4fdc16aea9afcbc0ef45eef57e18fce154cc8b15c8de3f763639abce
+ENReplay/Batches/Degree/B0225.lean,changed or added,23.09,29.673,1472675840,85df7d859fafe07d8d81e75aa3ef2dd18cdf3775bf560c0a9cfbb42482a053bc
+ENReplay/Batches/Degree/B0226.lean,changed or added,21.537,27.618,1480720384,57438e63252451abb459535ac84ba2f8b96531de5f069125b1d75b8de00c13ac
+ENReplay/Batches/Degree/B0227.lean,changed or added,23.543,30.881,1474953216,798bf2cef05859649508550468a95ab40886da6387bae03dff8b024285196d34
+ENReplay/Batches/Degree/B0228.lean,changed or added,25.622,33.097,1450754048,c2f7e67511ad79760afa13fd2cce4bd80958d63f355a450d07a23771be4c0912
+ENReplay/Batches/Degree/B0229.lean,changed or added,25.342,32.509,1430421504,3b143c36b1f91a614b72574de737274a126ef26d3bc5071460930fd7d312f7c8
+ENReplay/Batches/Degree/B0230.lean,changed or added,22.352,28.283,1413742592,9f5d4457c2b00d768f48fd12e30f8f202fee24f9ea939fa4f87d9c78422e0585
+ENReplay/Batches/Degree/B0231.lean,changed or added,26.768,35.891,1507590144,d6ed2c83fa66f07e79715d5a77105b41de13db5a15a2a7f15a9a2530a1683e3b
+ENReplay/Batches/Degree/B0232.lean,changed or added,28.452,38.772,1424801792,da86aef57308c9b2360403bcadb4dfbafcd023e33cf64fda13dfe80b38cecdc1
+ENReplay/Batches/Degree/B0233.lean,changed or added,29.496,40.292,1432748032,56c421fe8e5ccd9a1d6ab3a2c875566bb76cba58eafdc8df23307987e9dbb0bb
+ENReplay/Batches/Degree/B0234.lean,changed or added,28.794,38.939,1415266304,6ef56640d2f0c72d0d3b55a4512b9667f0ae3ecbd385fc9151b3faa38cdc8439
+ENReplay/Batches/Degree/B0235.lean,changed or added,26.243,34.633,1394655232,21fc1a9bc1fcbe8e98a672ba62f3da0fac42bb0f48db26b0124720f6ca8031e7
+ENReplay/Batches/Degree/B0236.lean,changed or added,26.276,35.326,1398046720,63fd789778c66bff362ec7460eb66dd344726b75e0dd35247d6c202810ee8263
+ENReplay/Batches/Degree/B0237.lean,changed or added,28.799,39.65,1376403456,45f69bf4e5c0167068bb4f342e70d5917e11bebf9b0337dd30669a0b944aee6f
+ENReplay/Batches/Degree/B0238.lean,changed or added,28.107,39.791,1386725376,574f5542fcab405fd7ccfc36baa7a09de54c348b7511c6c6d71b306286b88c36
+ENReplay/Batches/Degree/B0239.lean,changed or added,26.58,36.838,1386020864,ddcd40054451a3347c11a77d8d4e784dfc7efe49fba41b788740806e4afcdad1
+ENReplay/Batches/Degree/B0240.lean,changed or added,25.176,33.969,1397719040,7b6afb126be9d566654d6305100fae2a9e4083c85c3f826a380ae67042ab702b
+ENReplay/Batches/Degree/B0241.lean,changed or added,26.086,36.962,1396916224,f1c61f269f97141439d6c2efbdf0b4dbd0a6ddaf8e4a81c221d66e9dbf62992a
+ENReplay/Batches/Degree/B0242.lean,changed or added,28.1,39.691,1378959360,4f7e3c5060566f34015c3b4e00442448168daecd77f8c4595968881a5f191cba
+ENReplay/Batches/Degree/B0243.lean,changed or added,26.178,37.203,1386856448,bdd1ed099bb2776545a4b0ef4af09f71dbe3b9c93845364faacc93c17b1506a2
+ENReplay/Batches/Degree/B0244.lean,changed or added,25.216,34.93,1394507776,8c0424273800b7f5db3f156e26ee1f6f49648ec457594d197895332fe05b95b6
+ENReplay/Batches/Degree/B0245.lean,changed or added,25.605,35.032,1427062784,58a873d075b9010ed149b864270378feff7cf11736994f1f3eb1e3a3199c3839
+ENReplay/Batches/Degree/B0246.lean,changed or added,28.318,37.826,1446510592,9c530a6f9e727285aac7daf8c655d72a7673e90ecac3fd46fdbc27a44a8b85f0
+ENReplay/Batches/Degree/B0247.lean,changed or added,28.818,38.226,1444823040,c6977b3c236b5dad9571873c372f9a531e7543f20c986ca457c3fa0fa756a477
+ENReplay/Batches/Degree/B0248.lean,changed or added,28.666,38.83,1392214016,d99f4f59a5cf6fb9e254c2f8944db9b204fd3310978a8aa70a0068c882cb2b87
+ENReplay/Batches/Degree/B0249.lean,changed or added,28.981,39.575,1393131520,829214a83139ae1891d980819db5907513103a1dfa279096f4d925c4e9752314
+ENReplay/Batches/Degree/B0250.lean,changed or added,29.334,40.313,1404190720,2c3c289a4e7c4f0578bc69212735d710fa76a71a6ef874070c51c252ec3cedc7
+ENReplay/Batches/Degree/B0251.lean,changed or added,29.129,39.701,1410596864,66fe68befdec994077850ab6f47d3fb17de606dc62f8462c931c2df14f68abd5
+ENReplay/Batches/Degree/B0252.lean,changed or added,27.274,37.116,1402060800,4d2eb205dd4286076ff79f6458eff171dbfc1b51501126c07600aad4addb0527
+ENReplay/Batches/Degree/B0253.lean,changed or added,28.639,39.573,1449394176,241a85a760d72f01f44a87c73f496866a6b838a4427ac4cbfa29fe9479768b93
+ENReplay/Batches/Degree/B0254.lean,changed or added,26.858,36.508,1438711808,f790166e788cba6f47780be5b3a5d77a882709714fbe6261667b19b4210eae1a
+ENReplay/Batches/Degree/B0255.lean,changed or added,28.197,36.881,1422835712,95bd1f082b9ea2f997398ddf2f218623200417543130933abdda1c29dd4369bb
+ENReplay/Batches/Degree/B0256.lean,changed or added,27.209,36.561,1403944960,c9c4d058f7221ac0e526a245bad7e2da78b58e816e549d4c9517bb4123f1dfec
+ENReplay/Batches/Degree/B0257.lean,changed or added,28.327,38.334,1382481920,a5f646703d57e1bec88853dabd994a276fdec3c99dd6f8f02451e4b6a9fedcf9
+ENReplay/Batches/Degree/B0258.lean,changed or added,25.23,33.253,1424998400,bb66d4287c5bbaa12416e74c52d411b9d7610659c758a60835f89c7919b04ca6
+ENReplay/Batches/Degree/B0259.lean,changed or added,21.104,27.654,1433042944,822865ba55d4c8bf29d94e5e3c48b0a6775b5dae17ec8e5fa3500354f613536b
+ENReplay/Batches/Degree/B0260.lean,changed or added,23.12,31.205,1383956480,cef564f957960e633b821f2f8e7f5089dfe09df1ac6b9370405bf83d5c22296e
+ENReplay/Batches/Degree/B0261.lean,changed or added,22.745,30.171,1438154752,27a9dc2ef231efa3732be33fd1ae211450fbc771c716c5fcf23a409e3cb27e79
+ENReplay/Batches/Degree/B0262.lean,changed or added,22.645,30.017,1422376960,dc65d8fbfddb7dadd24be76f05a3983b32c5faed2614450a57b2e9669f312d16
+ENReplay/Batches/Degree/B0263.lean,changed or added,25.236,32.615,1473363968,eb071ccdcd633196345a5017385d7ceb9d21e70f21d3c7692fcedd9ec5cc277f
+ENReplay/Batches/Degree/B0264.lean,changed or added,25.924,34.67,1464532992,76d6cd5690915bd5716045dbbe80349299b081f43f0ccb66dac959aa5763147d
+ENReplay/Batches/Degree/B0265.lean,changed or added,27.958,37.445,1459093504,de4562dfd1eb02c380fd9383f3b77f3aef762f5035f7b5b79e587066f130b8ed
+ENReplay/Batches/Degree/B0266.lean,changed or added,28.123,36.618,1471381504,651a89c243f2e3dfbbc5028a188e992fb88fb4c98c6f94085f8496b09bb284fc
+ENReplay/Batches/Degree/B0267.lean,changed or added,27.526,34.887,1512620032,f049e189dfe274fa7dda39e1a2e92c687c7ff38aa3d664f3daf84008044709ec
+ENReplay/Batches/Degree/B0268.lean,changed or added,27.854,36.483,1530576896,93140dd3e1792e01f6bac6e7957d1cb53ad3c0d8f01c04dd81aa49e6263d3015
+ENReplay/Batches/Degree/B0269.lean,changed or added,27.785,34.904,1515585536,55732bca0940574f48847061e3667be3da350794bb390da88e456ed14fdd5219
+ENReplay/Batches/Degree/B0270.lean,changed or added,28.262,35.837,1474969600,28a38cc42b9e5961da86a65b24becea063f873379ab232bc56df96418beebcef
+ENReplay/Batches/Degree/B0271.lean,changed or added,26.972,33.448,1464500224,23800fb220e5e322d2c7404e7b075c28146af3f0920a6c17c546d619f699e886
+ENReplay/Batches/Degree/B0272.lean,changed or added,27.652,35.421,1481736192,6b40e2dfd9a815e25da0bfd90e3bfc77e186ebf5801f987c4b0eedada80ae6fb
+ENReplay/Batches/Degree/B0273.lean,changed or added,26.021,33.14,1491828736,8f483c71f5f6efdb358e64122ffebd578501d055ead49a816d52faba928bea3c
+ENReplay/Batches/Degree/B0274.lean,changed or added,28.104,34.769,1412497408,99e1e469c3822c29d5b16c15fc2efaa7e4a6fbd7f3b7e5030a2269418b9da0f1
+ENReplay/Batches/Degree/B0275.lean,changed or added,26.108,32.269,1442660352,fe57d8675f41c4cab21a32ebdc87d88dd68646a6eedac1036ad20da7ede02fed
+ENReplay/Batches/Degree/B0276.lean,changed or added,25.436,32.219,1444429824,bd0ae07551fdad9042f8aec6706e1151b09b61b5bca61ea6db6a22e1253d25a9
+ENReplay/Batches/Degree/B0277.lean,changed or added,25.36,32.269,1427554304,dc8e5e171526981570f29ac199ceee66dc56a65f81b9896c2bb07a186f7d8c8d
+ENReplay/Batches/Degree/B0278.lean,changed or added,25.783,32.678,1424326656,aa8513ef03c8805670a4b7fb7ce3f472d93f061dd6c06b9fa4e3092d57162166
+ENReplay/Batches/Degree/B0279.lean,changed or added,26.027,31.976,1533296640,f206e3dcd9387b1814729ffc05716abf7d12de2b68d1c3385e35821012dc997c
+ENReplay/Batches/Degree/B0280.lean,changed or added,21.888,26.896,1479245824,980f535d1adfef69a4d07adf578aa2b61049217b35099a530ddc95b9288f850d
+ENReplay/Batches/Degree/B0281.lean,changed or added,20.983,24.763,1444020224,b167e87944912c162675359470ba525c26ee67c2a7ce44698ff8a81fdf28167d
+ENReplay/Batches/Degree/B0282.lean,changed or added,20.311,23.802,1476411392,2e26c3d6bb8cf8e7b7dff171a7c3482e6fb56f54c8197bbe6b8b015bae418eb2
+ENReplay/Batches/Degree/B0283.lean,changed or added,18.305,20.305,1548828672,956dc08627abea70e6c8304013c4278f21ca511b0fc469a06259763544dfa466
+ENReplay/Batches/Degree/B0284.lean,changed or added,13.476,14.988,1432879104,f22f133ab3fcb4906a63cd7266913668d1cb8230f284a6b05cc0a119ee4f1924
+ENReplay/Batches/Support/B0000.lean,changed or added,5.035,6.445,1369473024,41337cb574be107b333a619e2399dd34a4904f855f66c5b1f4aa7743c03e5f15
+ENReplay/Batches/Support/B0001.lean,changed or added,5.095,6.509,1370341376,e05b13abebb9d1ac6d8821701e07ec07f374774b51432b86e33869eebd358757
+ENReplay/Batches/Support/B0002.lean,changed or added,4.944,6.392,1374666752,a63143c932934aa5c608d8cb6b83dace1133c2f9445ccc7fba8d36bfb0f115a4
+ENReplay/Batches/Support/B0003.lean,changed or added,5.057,6.473,1374896128,4399c5fa4331092fba0123b15eb8da2d377399741f76c37e7fbe3ed9c17dbd03
+ENReplay/Batches/Support/B0004.lean,changed or added,5.074,6.506,1373470720,5594caee2470e10c63e9f9315d35db763cb48190bd4836080acf14ee942b0216
+ENReplay/Batches/Support/B0005.lean,changed or added,5.128,6.437,1377255424,dbbc36e9d850ba4bfa00c9bb975dfbf786ab82130070636ad9c4017f56bedbab
+ENReplay/Batches/Support/B0006.lean,changed or added,4.967,6.259,1372471296,39d7731cf96306d46593af618d511fec7aeccb6d82dee0449fe8e78bd28e03be
+ENReplay/Batches/Support/B0007.lean,changed or added,5.067,6.411,1377681408,96906acd3c0b5ad2589855f67a0c67870ddaaee8835430bd908ee9a8f56487ed
+ENReplay/Batches/Support/B0008.lean,changed or added,5.051,6.394,1377779712,133209222640a77801c8f9c7ea4d0a97f722f43525b0ce14ab5f948610b392df
+ENReplay/Batches/Support/B0009.lean,changed or added,4.969,6.242,1378910208,4f1bc26c72e1314a3bc33c6deba9192217b33d7dcdd56a7841eadb9d1c5a1126
+ENReplay/Batches/Support/B0010.lean,changed or added,5.443,7.075,1379598336,040237d85f9fa73d1462eb7a8929d653511ba32202c2165f10fc0834d7545285
+ENReplay/Batches/Support/B0011.lean,changed or added,5.449,7.053,1379581952,258257a7a1ae6654ed94d9aa54fde0f6a4a960c38e588e9b5e8c04bd136a496a
+ENReplay/Batches/Support/B0012.lean,changed or added,5.423,7.058,1382121472,b19ddbbad57e232637e27bfce35b282d1c5f677d3b51eee6a3627d495c3f1cf5
+ENReplay/Batches/Support/B0013.lean,changed or added,5.38,7.001,1379876864,d689386c2dc2dc87eb342a2c4be5cd7132e7c1aa319337688737a7b96781b452
+ENReplay/Batches/Support/B0014.lean,changed or added,5.429,7.019,1385381888,3253d7e596504938fbc29c64a98f607021f66082ae7ebe608651d0c5d05db5ec
+ENReplay/Batches/Support/B0015.lean,original,5.069,6.294,1383170048,6285bbf5664c7aeb1c8cd34212bd7721681377570d056b58952885a0cf2e8fbc
+ENReplay/Batches/Support/B0016.lean,original,5.03,6.22,1380679680,290d60c62fa47d0526807dd456b833e2050d891377cc7edd9a8ce545d9c6170b
+ENReplay/Batches/Support/B0017.lean,original,5.055,6.237,1387102208,3a0d28f1e6d4c1ed2195c88b7c759eb523088f04666de28325919e2ae67193de
+ENReplay/Batches/Support/B0018.lean,original,5.003,6.193,1389248512,66fa2a2ac270711973b95d0ced0398dd9caa4b3c844c3f156f41207e8fa6a9a8
+ENReplay/Batches/Support/B0019.lean,original,5.1,6.261,1388625920,51cdc12900a17ce68a43c04d6d8873677f317b77bb5e013668f228dccf6c218d
+ENReplay/Batches/Support/B0020.lean,original,5.066,6.221,1393131520,009229783fdedc200f565e7d6798d577ee1f09cc7a156a2e47b23dc1b679ed9c
+ENReplay/Batches/Support/B0021.lean,original,4.547,5.294,1387937792,f513de5052e1f6d764bbefd9f1ee3c5bd1473619b757c59f47b793ecc4313dec
+ENReplay/Batches/Support/B0022.lean,original,4.856,5.568,1365884928,58c1be6dc477ba98c28226e8f6d0a7f66f43bbfeab3c112c9862645fef0b865c
+ENReplay/Batches/Support/B0023.lean,changed or added,5.007,6.118,1385857024,7404f737d17fd6511c4b883763d2765a9eb0ee33182643162e45ecec30ecd183
+ENReplay/Batches/Support/B0024.lean,original,4.963,6.145,1394130944,0ef0eace8de8840b71b05e32b6e31937a4fac9fb2e75b335cf79e16cb00e9beb
+ENReplay/Batches/Support/B0025.lean,original,5.196,6.619,1392082944,8a68c2f1edf7af1f0c630ca11a752325ae0cfd13ed9138c226a0bac4a49b3970
+ENReplay/Batches/Support/B0026.lean,original,5.174,6.63,1390903296,66010b7f3dddc9ed0bd8e886ebe8c81c38f906073e611310efb86ce445f82b02
+ENReplay/Batches/Support/B0027.lean,original,5.209,5.979,1337786368,59c963c8abcd66963d67ce4155c5a13146e4f2e303b236ed8c7d306afa53f449
+ENReplay/Batches/Support/B0028.lean,original,4.16,4.408,1392705536,a72e6e6a350d998f1aa3e832733ae4462d6f94929a4bf88948d1d64d9053e45d
+ENReplay/Batches/Support/B0029.lean,original,5.208,6.605,1391607808,6a5e043258f47650e6a3adc8bb033b20e0c4291b5e2b6d981566eb8ebd5364db
+ENReplay/Batches/Support/B0030.lean,original,5.063,6.002,1386725376,4cf8ea83aa2befd039bba888eab1d3a3d3917e19bcf59c6f01c31ad69ecb3382
+ENReplay/Batches/Support/B0031.lean,original,5.076,6.034,1384398848,a7b6252353993dcc638e82ac14dafa9e3c3dd64c7c33b4ab5209174801f386c8
+ENReplay/Batches/Support/B0032.lean,original,5.089,6.034,1398964224,08cebbcb18cf113ad176d7972a73d84466dad777e9c498a8c206b283d867d7ed
+ENReplay/Batches/Support/B0033.lean,original,5.084,6.029,1387036672,d6739662a701bc222aa43af7d0ed43ac600edc76f27f45969c616d0151be3689
+ENReplay/Batches/Support/B0034.lean,original,5.027,5.97,1388544000,83a5ed579098f7c72062b5035da6f872c1bb014588d98fee071003d65537c2a7
+ENReplay/Batches/Support/B0035.lean,original,5.137,6.185,1387708416,d7765c91d039e0eeca0cebf01629380144e54f5a53c3b127ecf5ed8fab38558a
+ENReplay/Batches/Support/B0036.lean,original,5.068,6.094,1374666752,be2c36648a23f08fdd23fd0801b044ab4224a360c72a079d8c2e7d57b280ca36
+ENReplay/Batches/Support/B0037.lean,original,5.087,6.07,1386823680,b6c8e82639cad07617ba369ca28cb1afd6cdf59162ddea495a30441cefdf8a01
+ENReplay/Batches/Support/B0038.lean,original,5.093,6.071,1390051328,335c74d658461633c0900fc97f59f8deb5e62536b9008bf043b217b1a5f76bd4
+ENReplay/Batches/Support/B0039.lean,original,5.14,6.076,1394212864,1b8cecb1b7f4a20ea3aab1608711752abc0f7e394f2eeb4c51669e6bbdaa86b2
+ENReplay/Batches/Support/B0040.lean,original,4.942,5.832,1395834880,7a1406c474469c2d8e7b2f1029f9bf5c7eaa68e494d7d7486d010b2c27571ebb
+ENReplay/Batches/Support/B0041.lean,original,5.016,5.918,1393442816,f3d8315cbec8291f78846feead4bca551acd582cbf39c4da250545fed36d1dd7
+ENReplay/Batches/Support/B0042.lean,original,5.023,5.9,1383825408,ec14846f0519e8871d93679c0fcdd386b61324bf6dc147b92278f2f45a0c1383
+ENReplay/Batches/Support/B0043.lean,original,4.951,5.825,1385201664,0a929108ca36fdeddd7e0428f9afad35de1e7f752bc41a48d5ee1dd15b3c1ad7
+ENReplay/Batches/Support/B0044.lean,original,4.921,5.776,1378533376,6575ff7bdee4c00bb26080e5c6486fbb6c197b89d76b409d7c365947848d81e7
+ENReplay/Batches/Support/B0045.lean,original,4.897,6.099,1389117440,52d2d6e76990072044738bf5501d234ad94ede5122503d7e100ba5ac96ec6054
+ENReplay/Batches/Support/B0046.lean,original,4.955,6.141,1384202240,f1ba4e963fe1c21b7e026ee6ba34437c663806793c3729ad8710e4c1ca4b1f23
+ENReplay/Batches/Support/B0047.lean,original,4.855,6.085,1380941824,06884afcb051790d33a46964ca01f65f345311c954ee65dbe1ff808fb300ffd2
+ENReplay/Batches/Support/B0048.lean,original,4.901,6.14,1386332160,6dca905bbc7a5f33dffae9e4fe3de018869fe0c6e884a81edfac5cd648090ecb
+ENReplay/Batches/Support/B0049.lean,original,4.875,6.073,1382842368,4df15c6f48b0f1dcb7fed84f8de2ba4fb0d3b3fd06796a5968884117f3dd4417
+ENReplay/Batches/Support/B0050.lean,original,4.991,5.918,1381416960,991ea2da4066e6adefcd5862cb5d95afd59c652bc11d5f5c65441e586ebd8081
+ENReplay/Batches/Support/B0051.lean,original,5.005,5.864,1382121472,4622cab604eec021e16e7c78d48c204ecdfc41a0a1ca5ccfdab98b70b87cba3c
+ENReplay/Batches/Support/B0052.lean,original,4.909,5.822,1375879168,113bdef8c7ef284085aef27f2e0cc7b06b06c89e9ba1c86661cbea02474914fc
+ENReplay/Batches/Support/B0053.lean,original,4.968,5.832,1374011392,5bc630c6a0a05612d327aea9aeee7e50312ac58aa89e13c22ab32b5f3709b2bf
+ENReplay/Batches/Support/B0054.lean,original,4.904,5.804,1381040128,5d04d3c77f95636b36f865864776d00bc84f1337907d9f9f65553aa062b6f6fc
+ENReplay/Batches/Support/B0055.lean,original,4.746,5.537,1385054208,1bf8e51476ab81af054b2a176e00fc9a20237dadc5db6bc2efda93987e2ca4af
+ENReplay/Batches/Support/B0056.lean,original,4.724,5.575,1375371264,df92da1995048d5805bd51ef2b17c34bf739679401ba6735deabdd7961f9fa67
+ENReplay/Batches/Support/B0057.lean,original,4.789,5.573,1376075776,6cb28aa12f9fb823d5afc167edd06a6a2a35c38545dfb754c27cc37cb5bab60a
+ENReplay/Batches/Support/B0058.lean,original,4.747,5.545,1378156544,821742f497dfe855c0ebd2d47772855398b127a9204c9a874664eb6525e8cf4d
+ENReplay/Batches/Support/B0059.lean,original,4.793,5.579,1383038976,7c130596b70d26105de3be165234e185ed3eca222c29267b5d8b9e7a65e6759d
+ENReplay/Batches/Support/B0060.lean,original,4.817,5.645,1378713600,e4451ecbefb0016409afbf095653c1adecfa74829b817d7ff625d7f9b245630e
+ENReplay/Batches/Support/B0061.lean,original,4.867,5.647,1383825408,ea27b55dac25936826b598931efdbdf9a5f2385afe843dd90f7d978eb139a041
+ENReplay/Batches/Support/B0062.lean,original,4.883,5.688,1383399424,817b7957393f37ec09a51200ac8590c39405535a01df99a03a44b2b9694f374c
+ENReplay/Batches/Support/B0063.lean,original,5.122,5.969,1382727680,e5771b2686f7c5c85c388c2cd016cc87445055b4ca205e8c393498085aadab1a
+ENReplay/Batches/Support/B0064.lean,original,4.774,5.603,1379385344,60cdb82fe85a56c0e2fc66ead9fca601cc5ee54270c2a6855abfa8e502cd8ed5
+ENReplay/Batches/Support/B0065.lean,original,4.825,5.552,1380302848,bd0ca420481befbd528ad5906eba78c4fa72f1d3db5ce5ec5b376139dc742dfe
+ENReplay/Batches/Support/B0066.lean,original,3.829,4.059,1375076352,47158c97b22004afa1a6ec92a02286128833cccc9916e29ffb3ab9bf9c02b540
+ENReplay/Batches/Support/B0067.lean,original,4.848,5.582,1375961088,971710c202af47d586ba26b56592f4081a19ff3966c51a41f8a73ff7dd954351
+ENReplay/Batches/Support/B0068.lean,original,4.786,5.507,1372258304,6d01519179c18496d0c7d5fece975665815ae56cc81bed280b288a58045155a6
+ENReplay/Batches/Support/B0069.lean,original,3.773,3.982,1369260032,8f4bdfc401196e8679f21ca6a42fd85e7e17160fbbfd5f2e36eabe713d47a33d
+ENReplay/Batches/Support/B0070.lean,original,3.599,3.83,1368145920,5a7bc00993662ea84199cb34cbc151ba8b7bdc1606d84caca0289d92bb0f49a6
+ENReplay/Batches/Support/B0071.lean,original,2.728,2.954,1315569664,8ab292a6cf81d87869b3d2e136a87307d028e3cf8456b4c7bd6822b7420dc4bb
+ENReplay/Coefficients/DegreeSource00000.lean,original,9.478,10.459,1629749248,7c736f4136aed77f54080dd6ddf89c5e1152e0f70143fd32e1ba51947910f42a
+ENReplay/Coefficients/DegreeSource00384.lean,original,11.89,13.019,1636024320,bf36786edf3f9d58a9eefbb927d6cb859faa585c6dfc225c1b5b2e31cb153fb9
+ENReplay/Coefficients/DegreeSource00768.lean,original,12.332,13.474,1638219776,d5f668bd51ae4ec99285acb80a83aa2b97a4264723f1d70b87683744ed3b9e3b
+ENReplay/Coefficients/DegreeSource01152.lean,original,12.683,13.89,1641185280,96b5e8b34020c24ba43b13e32f6c97ef1c83690cbf3b8a7828d3cc7a9a789a24
+ENReplay/Coefficients/DegreeSource01536.lean,original,12.746,13.838,1636122624,81a41af02c4ca0730a163c353292121551eb55df0836dead974360882457e4f3
+ENReplay/Coefficients/DegreeSource01920.lean,original,14.754,15.971,1702379520,9841718252c5e51c5beaa73db59173deeccc6f0761d97344245bed50c2be6bf1
+ENReplay/Coefficients/DegreeSource02304.lean,original,16.816,18.466,1696645120,d5d542b38c3b8d651757cd47a05723ee9425dfe4fd760a132c1936e9c0440664
+ENReplay/Coefficients/DegreeSource02688.lean,original,17.492,19.183,1665646592,644b9a7298c8accb5f059300fe65a7386584897efad32049239e4fc17a3bdb14
+ENReplay/Coefficients/DegreeSource03072.lean,original,17.933,19.825,1671577600,453c023bdec56b78ab1e3cb66ce6b21d2b19413be337d2b2ecdd9133efbf0956
+ENReplay/Coefficients/DegreeSource03456.lean,original,16.399,18.315,1641955328,94ffa4c082d788812c95b887b6776f848def1b7a71fc6b5d97d4b0fae794e0f7
+ENReplay/Coefficients/DegreeSource03840.lean,original,16.789,18.612,1606696960,1276643d429ae2a5ec27282944602a9ed4182837c505ed688ccedc75187ac01c
+ENReplay/Coefficients/DegreeSource04224.lean,original,17.462,19.259,1632731136,b8ecb855b4ebc070c11f87bda6de5ff13bd452a29426fa04c58d799048163e94
+ENReplay/Coefficients/DegreeSource04608.lean,original,17.766,19.417,1729101824,90993d28549722699edfcd1e0bbed5569ab367887a83882ffef4b85c562b1d87
+ENReplay/Coefficients/DegreeSource04992.lean,original,17.884,19.569,1732280320,17e7393c090147d81c64711b7da0cfc5e37dec948803ae67c781844aa032bf23
+ENReplay/Coefficients/DegreeSource05376.lean,original,18.546,19.969,1739718656,a877a4be8079cf8f2f70a55051d72aae1f1e478e2183365196db26b54d8a3dc7
+ENReplay/Coefficients/DegreeSource05760.lean,original,19.649,21.063,1745420288,d30384df0f1c15ef2a09efc2234876740da7ba30d80c64f4481ad9781a027573
+ENReplay/Coefficients/DegreeSource06144.lean,original,16.103,17.031,1733525504,7296d4f2b76129e3e5de7a6868a0420becbbf3fe7495236bd67d7e0d69002a74
+ENReplay/Coefficients/DegreeSource06528.lean,original,15.864,16.541,1732182016,bfe1c3519fdee402e5628104bd4c1c4e0cffdbad4cebd30357fec9a30c8857e4
+ENReplay/Coefficients/DegreeSource06912.lean,original,18.106,18.864,1753890816,b78d3e707fa780fd4ecc8eb3ed470d7235022c2e7480e5f1039f7b2327215020
+ENReplay/Coefficients/DegreeSource07296.lean,original,18.542,19.219,1767571456,cf75d9fd406705ebba2162c5bad6caa9f226c96c92ce0b099886991dd145793d
+ENReplay/Coefficients/DegreeSource07680.lean,original,17.664,18.513,1731280896,55e7410987eba5d7bea280616746c2a517daca83bdd505093caa3a952f0dbb7c
+ENReplay/Coefficients/DegreeSource08064.lean,original,16.584,17.273,1738637312,2add4887d45a01c87c85ddcb38e769e1cbcb9a0ed7732a761c9187f0f8e061cd
+ENReplay/Coefficients/DegreeSource08448.lean,original,17.602,18.451,1731084288,e370a96f5f998614a3dcd8fb02570bb4fb10fbd4509baaf14b741dd5722e2598
+ENReplay/Coefficients/DegreeSource08832.lean,original,18.007,18.816,1763147776,9f2bafa3aa81e82d4c6a84443dc8043357ff4b48f9a0e636c0262ffea5d5d9fc
+ENReplay/Coefficients/DegreeSource09216.lean,original,19.541,20.478,1734770688,3b00e333da286759130a72d1f3b8ad08ce500c78b1e659492a2ea7a30fe3bb72
+ENReplay/Coefficients/DegreeSource09600.lean,original,17.622,18.226,1766211584,480b50c43438fc59f668eae2d5fc136df31471cd8359d57b381b93d372319f5f
+ENReplay/Coefficients/DegreeSource09984.lean,original,17.058,17.861,1743994880,748c9af162e19debf678369740711c9d6e91478eadc7ab0c6ba32c7c7f14a3ba
+ENReplay/Coefficients/DegreeSource10368.lean,original,18.19,19.156,1772879872,2fc0e961749857cb06869b69cf78b90800aff672894e6a89a6f069a3037dcd92
+ENReplay/Coefficients/DegreeSource10752.lean,original,17.366,18.288,1734410240,e9d2861b98c18752648177a80e40e5b2af96bc8e05b3ab83c55bfb51b4040d16
+ENReplay/Coefficients/DegreeSource11136.lean,original,17.148,17.887,1730445312,f27d0d1d80f42747bc30fdf9d12e665fd6b1c7d7fd9b59e516edbcf04b22eaa7
+ENReplay/Coefficients/DegreeSource11520.lean,original,19.162,19.777,1768816640,fcece51181759673c82f01718ada9090c6cc978df387b3919de8fc1a2947625f
+ENReplay/Coefficients/DegreeSource11904.lean,original,20.642,21.159,1763180544,b9cb90f0ad96307e7d072cc0c24891e426b300d8ec0d75d4fe210259d7d2355e
+ENReplay/Coefficients/DegreeSource12288.lean,original,20.498,20.923,1773731840,14cee3193d4478e1e5154ab591ded69feca36f62347195b719843b34e379126d
+ENReplay/Coefficients/DegreeSource12672.lean,original,19.878,20.343,1765425152,c950af856f082fc96058bf7b42a87da6cde3198f4f1edeac284b924439f9b405
+ENReplay/Coefficients/DegreeSource13056.lean,original,19.512,19.914,1761673216,e13178a3c099db9bfb1da2bde50059ab84783d7b028ae69c0ce611e5a8f13bc7
+ENReplay/Coefficients/DegreeSource13440.lean,original,18.048,18.471,1728069632,2f8c8943c1e834e54b3bd3dd754be3329902a6a2e0969ba843760f1c78ab1883
+ENReplay/Coefficients/DegreeSource13824.lean,original,15.887,16.252,1735852032,7902f15c2e0a2b14328ed62c70e33ec3dad37dc9441f64db0509e060552d08c7
+ENReplay/Coefficients/DegreeSource14208.lean,original,15.671,16.093,1721139200,acba30676d7837be02b044c7c2cb035137f838683f13c51abc7ee5054c9fbf12
+ENReplay/Coefficients/DegreeSource14592.lean,original,18.233,18.623,1757888512,437fd743e39eae5f5e2068ea2090e3bd89bf99cb5058e657b04067409e8603f7
+ENReplay/Coefficients/DegreeSource14976.lean,original,19.059,19.432,1762623488,dc7b548861f720bbb9673726b244b626c74d6705ff1b48b371f399082aca37ce
+ENReplay/Coefficients/DegreeSource15360.lean,original,18.581,18.95,1766064128,99ff10f2fb33669043d9cf3e11f9dc3eae4815f9e736f252e18affb6f976cc3e
+ENReplay/Coefficients/DegreeSource15744.lean,original,20.536,21.155,1762476032,8140a3e90805d87243512a07dcb76d254f6df87f4758ff5151d674e0573e062c
+ENReplay/Coefficients/DegreeSource16128.lean,original,19.485,19.988,1760444416,39161beeaa2c1e528bcb16cdeb44247ce75b99761c9f00f0763c596003249791
+ENReplay/Coefficients/DegreeSource16512.lean,original,17.14,17.65,1728266240,be8f2aaae8cd5ec641e08351896f36203177afdc5cc9099597184f8364771b6d
+ENReplay/Coefficients/DegreeSource16896.lean,original,20.045,20.733,1752383488,55f27f0a23983c8876b40999afd1eb5da2a7b348b09182855ade95c75e3fa2b9
+ENReplay/Coefficients/DegreeSource17280.lean,original,18.892,19.237,1759150080,633576a4cb07ea7a69ecdade9490ef7475051bc853199f50d50226b12aa35513
+ENReplay/Coefficients/DegreeSource17664.lean,original,16.41,16.612,1745272832,4bae7a89e34d2475ff4838edac03f2c66d5d735d9c300e6c107d6eca2ca5903b
+ENReplay/Coefficients/DegreeSource18048.lean,original,8.139,8.195,1663025152,bdb806442eb0eba51d449da2513f9d3a908f13349c26d2aacfbddb6442014f0b
+ENReplay/DegreeTransfer/Extensions.lean,changed or added,7.593,7.74,1327431680,f410752492bcf992771c47328fea13158bde95d2f23d24f21fe060091736d202
+ENReplay/DegreeTransfer/More.lean,changed or added,5.068,7.937,1263157248,d75f870f688b2e7c843dbadd54a1b959347020a2f6759721ddb661baf9f99040
+ENReplay/DegreeTransfer/P000.lean,changed or added,11.984,12.317,1341669376,2ea0ae2eadbf06f8a09cb1a2f8638f59c7726e6fe5873bc281b3fd140fb127ed
+ENReplay/DegreeTransfer/P001.lean,changed or added,11.115,11.423,1340997632,d3b0bd0cceee36c5c5c0274d59b83773f12bc02b4a0af449ef7812d8835e9d3f
+ENReplay/DegreeTransfer/P002.lean,changed or added,11.664,12.064,1326186496,092313254633f555ea5a85624f5fec15112464f4e2f78f6d40c3c77f346a7b74
+ENReplay/DegreeTransfer/P003.lean,changed or added,12.897,13.465,1321598976,f71eaa2b7c12ea91549bc1cc4110d68d5058fbc694cdade01692f74b234503d3
+ENReplay/DegreeTransfer/P004.lean,changed or added,13.324,13.808,1346011136,5cca0763485bd65b6a4d4842e9066dfe4ce6be24e5cc038570fd535d31fabc3d
+ENReplay/DegreeTransfer/P005.lean,changed or added,13.58,13.944,1343438848,db42bdbf3d5f788808e3b355ed884db6e21d007870f1e6dbcbdc5828121d241a
+ENReplay/DegreeTransfer/P006.lean,changed or added,11.367,11.617,1334755328,288cf386c7e2ff291144c6c8c149e10a474a3f6b05931343dcf2c05f5b33378e
+ENReplay/DegreeTransfer/R000.lean,changed or added,14.859,17.884,1303134208,552cda0a6fdb23e02c6b4c8c5a08a0d0eca529d8ff1c3f0eee57e566b5a18232
+ENReplay/DegreeTransfer/R001.lean,changed or added,13.573,13.876,1291714560,6ad7657f493ef955904c81976a1020bbd994dc2c91046f9ceb6e23b5a18c1472
+ENReplay/DegreeTransfer/R002.lean,changed or added,13.568,13.871,1310916608,922c25c642a89180ec4ed67156b20337b5de7ed368d0c112712e002e2fd4d8ce
+ENReplay/DegreeTransfer/R003.lean,changed or added,13.67,13.921,1345273856,7f2d74f5781ae11fe29a11ff479adeb21de96003df2b1af073ab03805d0cc100
+ENReplay/DegreeTransfer/R004.lean,changed or added,13.556,13.841,1345519616,8f04b1c18044ac12ec2509dbd8ea98e1a9613da774d2fe032609fc26c51d397a
+ENReplay/DegreeTransfer/R005.lean,changed or added,3.012,3.144,1279197184,ec33124bc2c34aac56553648dc10ea4d97d99cb1a2a9f1cdb44ad8ab9ec20fc1
+ENReplay/DegreeTransfer/ReusableChecks.lean,changed or added,3.468,4.693,1287127040,9c299ae17dad41ad7ff83be023425929e5621b3b2c66ba56284d3a43229d96a5
+ENReplay/DegreeTransfer/VerifiedPattern.lean,changed or added,3.108,4.294,1263108096,1c65f34058fd8c65e5f152af26f159dc0cad8cf694ec06c00466ffeb43ef4ca7

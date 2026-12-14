@@ -1,0 +1,39 @@
+'EN.Certificate.DegreeReuse.valid_of_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.DegreeReuse.fromVerified_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.DegreeReuse.select_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.DegreeReuse.checkMasks_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.DegreeReuse.ordered_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.DegreeTransfer.P000.m0000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.DegreeTransfer.R000.r0000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.DegreeTransfer.Extensions.x4_31_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.DegreeTransfer.More.x4_510_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayDegreeRows.Rows00000.terms_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayCertifiedSupport.DegreeRows00000.canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EN.Certificate.ReplayResidualRows.DegreeSource00000.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayDegreeRows.Rows01088.terms_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayCertifiedSupport.DegreeRows01088.canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EN.Certificate.ReplayResidualRows.DegreeSource01088.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayDegreeRows.Rows03200.terms_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayCertifiedSupport.DegreeRows03200.canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EN.Certificate.ReplayResidualRows.DegreeSource03200.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayDegreeRows.Rows06080.terms_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayCertifiedSupport.DegreeRows06080.canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EN.Certificate.ReplayResidualRows.DegreeSource06080.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayDegreeRows.Rows11968.terms_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayCertifiedSupport.DegreeRows11968.canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EN.Certificate.ReplayResidualRows.DegreeSource11968.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayDegreeRows.Rows18224.terms_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EN.Certificate.ReplayCertifiedSupport.DegreeRows18224.canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EN.Certificate.ReplayResidualRows.DegreeSource18224.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
