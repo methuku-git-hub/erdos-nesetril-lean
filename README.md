@@ -42,7 +42,7 @@ lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution
 
 Use `lake --fail-fast build EN` to include the fractional colouring and strong clique bound. The two declarations in [EN.lean](EN.lean) use the very same `EN.mainInequality`. For a shorter local check of the implication from that inequality, run `lake --fail-fast build EN.Paper.Fractional`.
 
-The [previous release](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/64d4209741b4316f7e563b8a9449ccaa35e864ff) included the simplified proof and Theorem 1.3. This revision retains the theorem statements, the graph argument, the reduced certificate and the direct checks for rational numbers and pattern equality. The fractional target imports the same proof of the loss inequality.
+The [preceding revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/d08f1e4d6bb981ab63f109a484dfd64e5065a1bb) failed a local build in `ReplayGluingTemplateBridge`. This revision uses both identities relating the cached flag shapes to the decoded shapes. The corrected lemma compiled and passed local kernel replay. The theorem statements, the graph argument, the reduced certificate and the rational checks are unchanged.
 
 ## Following the proof
 
@@ -73,7 +73,7 @@ There is a representation difference. In 70 retained lists the Lean data keep re
 
 ## Changes for verification
 
-The solution imports 2,737 project modules, down from 3,354 in the preceding release. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source has 9,068 lines.
+The solution imports 2,738 project modules, including one additional reader for the gluing rows. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source has 9,068 lines.
 
 * The certificate uses compact degree evidence, equality proofs for ordered and collected term lists, packed orbit indices, checked action images and balanced page lookups.
 * Representative and coordinate witnesses are batched, including the expanded flag pages. Coefficient merges use checked instructions, shared length proofs and indexed access to short slices.
@@ -90,6 +90,8 @@ The solution imports 2,737 project modules, down from 3,354 in the preceding rel
 * The seven-vertex catalogue reads the verified mask table directly for the head bounds. During automorphism enumeration, equal vertex colours restrict the next image. The lemmas `prefix_step` and `prefix_perm` prove that the incremental checks imply injectivity and preservation of adjacency. The converse is proved by following each automorphism through the search.
 * The action on the root already preserves root adjacency. The lemma `recoverRootEdges` combines this with the checks on every edge incident with an extension vertex. Connectivity search stops at a fixed point, and the inverse test uses finiteness to derive the second inverse law.
 * Canonical keys use a common membership proof. The ordered coefficient tables reuse 1,195 pages with 597,714 entries. Each reference points to an identical literal in an imported module. Combining a module with its only importer eliminates 617 separate module loads. The longest chain of local dependencies has 79 modules.
+* For 3,426 rows the reader constructs both the list of output keys and its relabelling witnesses from verified indices. All 282,518 occurrences agree with the preceding data. The checker verifies the resulting gluing at every required position.
+* The route proofs use subtraction monotonicity and the addition identity for a natural difference. When the index starts at zero the upper-triangle condition already implies the required bound.
 
 These changes reduce repeated work. They do not establish a wall-clock runtime for the complete comparator. The Lean toolchain, Mathlib revision, challenge, solution statement and permitted axioms are unchanged.
 
