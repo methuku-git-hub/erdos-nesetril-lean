@@ -13,16 +13,23 @@ classification:
   msc2020: ['05C15', '05B05']
 sources:
   - title: A proof of the Erdős–Nešetřil conjecture for large Δ
-    authors: [Abhishek Methuku]
+    authors: [Ramon I. Garcia, Bernard Lidický, Abhishek Methuku]
     type: paper
     relationship: formalizes
-    location: Theorem 1.2 and Proposition 3.6
-    id: 'urn:sha256:b0ecd05d0009c682d4f2815e1db5f6029a42730a0e1e2ad1e48a3754feb25c21'
+    location: Theorem 1.2 and Proposition 3.5
+    id: 'urn:sha256:1d8f87c72ec483e8d58592255809caaf1132f04ce22f07c4cc7fecdfef9add68'
     author_endorsement: participated
-    note: Abhishek Methuku supplied the manuscript revision and directed the formalization.
+    note: >-
+      The digest identifies the manuscript with the corrected author list and verification links.
+      The Lean files on this branch follow the earlier proof of the same main theorem.
+      The source used for the Lean development had SHA-256
+      b0ecd05d0009c682d4f2815e1db5f6029a42730a0e1e2ad1e48a3754feb25c21.
 related_formalizations: []
 status:
-  scope: Unconditional proof of Theorem 1.2 for finite simple graphs of sufficiently large maximum degree.
+  scope: >-
+    This branch contains the earlier proof of Theorem 1.2 for finite simple graphs of
+    sufficiently large maximum degree. The README links to the simplified proof
+    of Theorems 1.2 and 1.3 at 2928ef5789f42bd9859f6dc562f6d54288f79431.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -40,7 +47,7 @@ automation:
       framework: ChatGPT Work Mode
       tool_setup: Pinned Lean and Mathlib with Python generators for exact rational certificate replay.
   notes: >-
-    Abhishek Methuku supplied the mathematical argument and directed the formalization.
+    Abhishek Methuku supplied the authors' manuscript and directed the formalization.
     Codex implemented and checked the Lean development. Lean checks the certificate's
     degree identities, gluing blocks, coefficient equations, signs, and coverage.
 fidelity:
@@ -50,9 +57,9 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers: []
-  notes: The local Lean build and transitive axiom audit passed for the main theorem and Proposition 3.6.
+  notes: The local Lean build and transitive axiom audit passed for the main theorem and Proposition 3.5.
 alignment:
   namespace: EN
   statements:
     - {source: Theorem 1.2, lean: EN.erdosNesetrilLarge, module: ENPalomar.Solution, status: proved}
-    - {source: Proposition 3.6, lean: EN.mainInequality, module: ENPalomar.Solution, status: proved}
+    - {source: Proposition 3.5, lean: EN.mainInequality, module: ENPalomar.Solution, status: proved}
