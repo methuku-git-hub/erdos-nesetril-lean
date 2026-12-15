@@ -14,6 +14,7 @@ universe u
 theorem mainInequality : MainInequality.{u} :=
   Residual.mainInequality
 
-theorem erdosNesetrilLarge : ErdosNesetrilLarge.{u} := main mainInequality
+/-- Theorem 1.2. Use the same inferred universe binder as the standalone challenge. -/
+theorem erdosNesetrilLarge : ErdosNesetrilLarge := main mainInequality
 
 end EN

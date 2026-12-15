@@ -1,0 +1,54 @@
+import Lean
+import Lake.Check.Compare
+import Lake.Check.Axioms
+
+open Lean Lake.Check
+
+/-- See primitiveTargets in Lean 4.35.0's Lake/CLI/Check.lean. -/
+def prims : Array Name := #[
+  `Nat.add, `Nat.sub, `Nat.mul, `Nat.pow, `Nat.gcd, `Nat.div, `Nat.mod,
+  `Nat.beq, `Nat.ble, `Nat.land, `Nat.lor, `Nat.xor, `Nat.shiftLeft, `Nat.shiftRight,
+  `String.ofList, `Char.ofNat, `List, `eagerReduce, `Nat, `String, `String.mk,
+  `Char, `optParam, `autoParam, `semiOutParam, `outParam]
+
+def target : Name := `EN.erdosNesetrilLarge
+def permitted : Array Name := #[`propext, `Quot.sound, `Classical.choice]
+
+def readExport (path : String) : IO LeanExport.ExportedEnv := do
+  let result ← LeanExport.parseStream <| .ofHandle (← IO.FS.Handle.mk path .read)
+  IO.println s!"Read {result.constMap.size} declarations from {path}."
+  (← IO.getStdout).flush
+  return result
+
+/-- Read the actual theorem from the private part of the compiled solution.
+    compareAt follows its type, so the quick check only needs the definitions
+    in EN.Basic. The full mode reads the unmodified proof export instead. -/
+unsafe def signatureOnly (base : LeanExport.ExportedEnv) : IO LeanExport.ExportedEnv := do
+  initSearchPath (← findSysroot)
+  let p ← findOLean `ENPalomar.Solution
+  let parts ← readModuleDataParts #[p, OLeanLevel.server.adjustFileName p,
+    OLeanLevel.private.adjustFileName p]
+  let some (data, _) := parts.back? | throw <| IO.userError "Missing private part"
+  for c in data.constants do
+    if c.name == target then
+      let .thmInfo _ := c | throw <| IO.userError "Expected a theorem"
+      return {base with constMap := base.constMap.insert target c, constOrder := base.constOrder.push target}
+  throw <| IO.userError "The theorem is absent from ENPalomar.Solution"
+
+unsafe def main (args : List String) : IO Unit := do
+  let [mode, challengeFile, otherFile] := args
+    | throw <| IO.userError "Expected mode, challenge export and second export"
+  let challenge ← readExport challengeFile
+  let other ← readExport otherFile
+  let solution ← match mode with
+    | "signature" => signatureOnly other
+    | "full" => pure other
+    | _ => throw <| IO.userError "Unsupported comparison mode"
+  for env in #[challenge, solution] do
+    let some c := env.constMap[target]? | throw <| IO.userError "Missing theorem"
+    IO.println s!"{target}  parameters {repr c.levelParams}  type {repr c.type}"
+  IO.ofExcept <| compareAt challenge solution (#[target] ++ permitted) #[] prims
+  IO.println "Lake.Check.compareAt passed for the theorem and the full statement dependency closure."
+  if mode == "full" then
+    IO.ofExcept <| checkAxioms solution #[target] #[] permitted
+    IO.println "Lake.Check.checkAxioms passed on the complete theorem export."

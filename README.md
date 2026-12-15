@@ -6,7 +6,7 @@ Ramon I. Garcia, Bernard Lidický and Abhishek Methuku. The formal target for
 Theorem 1.2 is `EN.ErdosNesetrilLarge` and the proof is `EN.erdosNesetrilLarge`.
 Both theorems use the weighted inequality in Proposition 3.5.
 
-This revision shares repeated gluing and orbit calculations across the certificate.
+This revision aligns the universe parameter of Theorem 1.2 with the standalone challenge.
 The mathematical statements and the graph argument are unchanged.
 The [proof guide](#following-the-proof) identifies the Lean declarations for each section.
 
@@ -38,8 +38,10 @@ The project uses Lean 4.35.0. The [Lake manifest](lake-manifest.json) pins Mathl
 With Git and [Elan](https://github.com/leanprover/elan) installed, run the following commands from the repository root.
 
 ```sh
+python3 paper-checks/check_statement.py
 lake exe cache get
 lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution EN
+python3 paper-checks/check_statement.py --mode signature
 ```
 
 ### The complete set of results
@@ -73,11 +75,27 @@ selects Theorem 1.2. On Linux with `bubblewrap` installed, run
 lake comparator --config comparator.json --paranoid
 ```
 
-The [version used in preflight 17](https://github.com/methuku-git-hub/erdos-nesetril-lean/commit/2928ef5789f42bd9859f6dc562f6d54288f79431)
-passed the local build and local kernel replay of 2,740 modules against their
-imports. Its Palomar preflight reached the 19,800-second deadline during
-the solution build. Neither that timeout nor the local checks give a Palomar
-kernel result for this revision.
+The [source tested in preflight 19](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/c74bcb865de66284109ef85454432729dcc03c5a) built and
+exported successfully. Lake then rejected the theorem declaration because
+the challenge inferred the universe parameter `u_1` and the solution explicitly
+used `u`. Lean treats the statements as equivalent. Lake compares the
+declaration records including these names. The solution now infers the
+parameter just as the unchanged challenge does. The proof term remains
+`main mainInequality`.
+
+A regression test reproduced the old rejection. The [local checks](paper-checks/README.md)
+verify the new signature against the challenge. They also support
+comparing the complete exports and auditing their axiom closure. These
+checks do not give an independent Palomar kernel verdict.
+
+### Certificate partitions
+
+In 35 long partitions of the certificate, each split now attaches its first
+slice to an already proved suffix. This avoids traversing a growing prefix
+at each rewrite. All 8,117 split lemmas occur in the same order, with the
+same bounds and slice lengths. Every partition has the same statement and
+the rational data is unchanged. The four block packages containing these
+proofs are pinned in the Lake manifest.
 
 ## Following the proof
 

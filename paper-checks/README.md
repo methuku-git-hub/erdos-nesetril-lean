@@ -2,6 +2,28 @@
 
 The project proves the loss inequality from rational data in Lean. These extra checks compare that presentation with the published files. They are separate from the import tree of `ENPalomar.Solution`.
 
+## Theorem 1.2 and the comparator
+
+Before a long build, run `python3 paper-checks/check_statement.py`. It catches
+different headers for the main theorem, including explicit versus inferred
+universe arguments. If the foundation package is present it also compares
+the text of the four graph definitions.
+
+After building the challenge and solution, run
+`python3 paper-checks/check_statement.py --mode signature`. This reads the
+actual theorem from the compiled solution, takes its type dependencies from
+the export of `EN.Basic` and calls Lean 4.35.0's `Lake.Check.compareAt`.
+This mode checks the declaration and its dependencies, leaving the proof
+body and the axiom audit to the full check.
+
+For the full statement and axiom check, run
+`python3 paper-checks/check_statement.py --mode full`. It exports the
+challenge and the complete solution, compares their statements and calls
+`Lake.Check.checkAxioms`. Allow space for several gigabytes of temporary
+exports. Both modes use the same theorem, primitives and permitted axioms
+as the comparator. They are local diagnostic checks. Independent kernel
+replay and the Palomar provenance audit are separate steps.
+
 ## Reproduce the checks
 
 Download the ZIP called `EN_exact_certificate_and_data.zip` from the [earlier revision](https://github.com/methuku-git-hub/erdos-nesetril-certificate/tree/e6f11be446292d313907664313ac63e169131d22) and the [simplified revision](https://github.com/methuku-git-hub/erdos-nesetril-certificate/tree/eb1734a8ab5c4a1798afe252eeff59ba65840e30). Give the two files distinct names. With Python 3.10 or later, NumPy and the project's Lean dependencies installed, run the following from the project root.
