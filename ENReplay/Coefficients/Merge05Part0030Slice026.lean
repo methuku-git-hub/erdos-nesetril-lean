@@ -2,7 +2,7 @@ module
 
 meta import ENReplay.ReplayLiteral
 public import EN.Certificate.ReplayResidualRows.Merge04Part0060
-public import ENReplay.Coefficients.Merge01Part0487Slice057
+public import ENReplay.Coefficients.Merge02Part0233
 public import EN.Certificate.ReplayMergePageWindow
 public import ENReplay.PrefixCheckMain
 public import EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage000

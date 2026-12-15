@@ -5,10 +5,10 @@ meta import ENReplay.ReplayLiteral
 public import ENReplay.Coefficients.Merge00Part0745
 public import EN.Certificate.ReplayMergePageWindow
 public import ENReplay.Coefficients.Merge00Part0750
-public import ENReplay.Coefficients.Merge01Part0390
-public import ENReplay.Coefficients.Merge01Part0397
+public import ENReplay.Coefficients.Merge01Part0431
+
 public import ENReplay.Coefficients.Merge03Part0100
-public import ENReplay.Coefficients.Merge02Part0203
+public import ENReplay.Coefficients.Merge02Part0218
 
 public import ENReplay.PrefixCheckMain
 

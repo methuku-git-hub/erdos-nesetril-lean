@@ -1,10 +1,10 @@
 module
-public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataTable
-public import EN.Certificate.ReplayResidualRows.Merge09Part0001DataTable
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice026
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice038
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice050
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061
+public import EN.Certificate.ReplayResidualRows.Merge09Part0001DataTable
+
+
+public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice087
+
 
 @[expose] public section
 

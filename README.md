@@ -6,9 +6,9 @@ Ramon I. Garcia, Bernard Lidický and Abhishek Methuku. The formal target for
 Theorem 1.2 is `EN.ErdosNesetrilLarge` and the proof is `EN.erdosNesetrilLarge`.
 Both theorems use the weighted inequality in Proposition 3.5.
 
-The [checked source](https://github.com/methuku-git-hub/erdos-nesetril-lean/commit/2928ef5789f42bd9859f6dc562f6d54288f79431)
-contains the simplified proof. The [project overview](https://github.com/methuku-git-hub/erdos-nesetril-lean)
-gives the exact Lean statements and instructions for checking this revision.
+This revision shares repeated gluing and orbit calculations across the certificate.
+The mathematical statements and the graph argument are unchanged.
+The [proof guide](#following-the-proof) identifies the Lean declarations for each section.
 
 ## Abstract
 
@@ -48,10 +48,11 @@ The `EN` target includes the fractional colouring and strong clique bound in The
 
 ## Verification
 
-The complete local build of [`2928ef57`](https://github.com/methuku-git-hub/erdos-nesetril-lean/commit/2928ef5789f42bd9859f6dc562f6d54288f79431)
-passed. All 2,740 project modules other than the separate challenge passed
-local Lean kernel replay against their imports. The four declarations below
-depend only on `propext`, `Classical.choice` and `Quot.sound`.
+The local incremental build of these sources passed for the challenge,
+the solution and the combined target. The intermediate theorem `EN.main`
+assumes the weighted inequality. The solution supplies its proof from the
+certificate and discharges that hypothesis. Lean reported only `propext`,
+`Classical.choice` and `Quot.sound` for the four declarations below.
 
 To reproduce the axiom check, save the following as `Check.lean` in the
 project directory after building and run `lake env lean Check.lean`.
@@ -65,16 +66,18 @@ import EN
 #print axioms EN.strongCliqueBound
 ```
 
-The [comparator configuration](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/2928ef5789f42bd9859f6dc562f6d54288f79431/comparator.json)
+The [comparator configuration](comparator.json)
 selects Theorem 1.2. On Linux with `bubblewrap` installed, run
 
 ```bash
 lake comparator --config comparator.json --paranoid
 ```
 
-The Palomar preflight for this revision reached the time limit while building
-the solution, before the independent kernel checks. The verification results
-above are local.
+The [version used in preflight 17](https://github.com/methuku-git-hub/erdos-nesetril-lean/commit/2928ef5789f42bd9859f6dc562f6d54288f79431)
+passed the local build and local kernel replay of 2,740 modules against their
+imports. Its Palomar preflight reached the 19,800-second deadline during
+the solution build. Neither that timeout nor the local checks give a Palomar
+kernel result for this revision.
 
 ## Following the proof
 
@@ -105,13 +108,13 @@ There is a representation difference. In 70 retained lists the Lean data keep re
 
 ## Changes for verification
 
-The solution imports 2,738 project modules, including one additional reader for the gluing rows. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source has 9,068 lines.
+The solution and its imports cover 2,492 project modules. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source has 9,342 lines.
 
 * The certificate uses compact degree evidence, equality proofs for ordered and collected term lists, packed orbit indices, checked action images and balanced page lookups.
 * Representative and coordinate witnesses are batched, including the expanded flag pages. Coefficient merges use checked instructions, shared length proofs and indexed access to short slices.
 * The new assembly removes the zero blocks. The ordering calculation skips the leaf fold for seven active vertices. The merge still checks equality of the actual keys before adding coefficients.
 * The literal reader constructs reduced fractions directly with checked proofs of coprimality and nonzero denominator. Unreduced inputs still use `mkRat`. The pattern equality procedure checks the mask and marks before comparing the remaining fields, with `samePattern_iff` proving the equivalence.
-* For 32 blocks the kernel checks an ordered projection of each page onto its lists of canonical keys. This covers 309,476 representatives. The theorem `VerifiedFlagAction.pageKeys_eq` proves agreement with the original lookup for every index, including missing values. Expansion can then read keys directly. Index grouping traverses runs, with proofs for both coefficients and support.
+* For 35 blocks the kernel checks an ordered projection of each page onto its lists of canonical keys. This covers 327,851 representatives. The theorem `VerifiedFlagAction.pageKeys_eq` proves agreement with the original lookup for every index, including missing values. Expansion can then read keys directly. Index grouping traverses runs, with proofs for both coefficients and support.
 * The compact data encode powers of two by exponent and keys by mask, marks and base-eight leaf counts. The [data audit](paper-checks/README.md) checks all 62,011 tables against the original rational tables. Related proofs share a module so Lean loads fewer dependencies repeatedly.
 * Each of 8,241 marked flags carries a verified copy of its extension size, mask and active positions. These values are reused across pairs. For a zero vector of seven leaves, the proof `PageWitness.testedLeaves_eq` avoids computing the same vector after permutation.
 * For 419 seven-vertex counts, the size bound forces zero leaves. For 142 counts on smaller graphs, `compactKeysOfMask_grouped` in `EN.Certificate.ReplayZeroLeaves` checks the two marks first. Only automorphisms that tie on those marks must act on the leaves. The lemma proves equality of the complete ordered lists of keys.
@@ -121,9 +124,12 @@ The solution imports 2,738 project modules, including one additional reader for 
 * Each large matrix batch checks up to 64 rows at once. The lemma `squareRowsFrom_subtile` recovers the original 1,119 row groups, including the short final groups. The same integer base, bounds, column encodings and outer products are used.
 * The seven-vertex catalogue reads the verified mask table directly for the head bounds. During automorphism enumeration, equal vertex colours restrict the next image. The lemmas `prefix_step` and `prefix_perm` prove that the incremental checks imply injectivity and preservation of adjacency. The converse is proved by following each automorphism through the search.
 * The action on the root already preserves root adjacency. The lemma `recoverRootEdges` combines this with the checks on every edge incident with an extension vertex. Connectivity search stops at a fixed point, and the inverse test uses finiteness to derive the second inverse law.
-* Canonical keys use a common membership proof. The ordered coefficient tables reuse 1,195 pages with 597,714 entries. Each reference points to an identical literal in an imported module. Combining a module with its only importer eliminates 617 separate module loads. The longest chain of local dependencies has 79 modules.
-* For 3,426 rows the reader constructs both the list of output keys and its relabelling witnesses from verified indices. All 282,518 occurrences agree with the preceding data. The checker verifies the resulting gluing at every required position.
+* Canonical keys use a common membership proof. The ordered coefficient tables reuse 1,195 pages with 597,714 entries. Each reference points to an identical literal. Grouping related coefficient and residual checks puts 476 earlier modules into 206 files. The longest chain ending at the solution has 79 modules.
+* For 3,496 rows the reader constructs both the list of output keys and its relabelling witnesses from verified indices. All 286,500 occurrences come from the original gluing data. The checker verifies the resulting gluing at every required position.
 * The route proofs use subtraction monotonicity and the addition identity for a natural difference. When the index starts at zero the upper-triangle condition already implies the required bound.
+* For 96 blocks, 66,924 gluing cells use 6,617 templates. Lean checks the common unmarked computation once per template. The proof for each cell checks the flag shapes, both marks and the relabelling. The 47 files that already shared this work keep their existing checks.
+* The mask reader replaces 82,226 occurrences of explicit permutations with references to checked moves. The moves carry proofs of validity and of the action on the source mask.
+* Within 68 degree batches, 12,736 repeated patterns refer to the first construction and its size bound. For moves with zero leaves, `edgeTest_eq` proves that comparing the two oriented edge numbers gives the same result as constructing the relabelled pattern and testing the original fields.
 
 These changes reduce repeated work. They do not establish a wall-clock runtime for the complete comparator. The Lean toolchain, Mathlib revision, challenge, solution statement and permitted axioms are unchanged.
 
@@ -143,6 +149,6 @@ record the source and scope of the formalization.
 ## License and further reading
 
 The repository is licensed under [Apache 2.0](LICENSE). See the
-[proof entry point](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/2928ef5789f42bd9859f6dc562f6d54288f79431/ENPalomar/Solution.lean),
-[the fractional and clique bounds](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/2928ef5789f42bd9859f6dc562f6d54288f79431/EN.lean)
+[proof entry point](ENPalomar/Solution.lean),
+[the fractional and clique bounds](EN.lean)
 and the [certificate archive](https://github.com/methuku-git-hub/erdos-nesetril-certificate/raw/eb1734a8ab5c4a1798afe252eeff59ba65840e30/EN_exact_certificate_and_data.zip).
