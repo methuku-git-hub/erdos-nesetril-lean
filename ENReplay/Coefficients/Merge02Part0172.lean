@@ -59,9 +59,9 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-47763855632477 -52 116
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice000.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice001.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength2 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice002.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge01Part0345Slice000.prefixPageLength
+private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice001.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge01Part0345Slice001.prefixPageLength
+private theorem rightWindowLength2 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice002.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge01Part0345Slice002.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0345.rows.drop 844).take 287) =
@@ -127,8 +127,8 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-708345173753242130083 
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem leftWindowLength0 : EN.Certificate.ReplayResidualRows.Merge01Part0344Slice000.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Merge01Part0344Slice001.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength0 : EN.Certificate.ReplayResidualRows.Merge01Part0344Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge01Part0344Slice000.prefixPageLength
+private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Merge01Part0344Slice001.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge01Part0344Slice001.prefixPageLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0344.rows.drop 705).take 258) =
@@ -140,7 +140,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge01Part0344Slice004.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength3 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice003.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength3 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice003.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge01Part0345Slice003.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0345.rows.drop 1451).take 290) =
@@ -173,7 +173,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-69311987329321 -51 453
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem leftWindowLength2 : EN.Certificate.ReplayResidualRows.Merge01Part0344Slice002.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength2 : EN.Certificate.ReplayResidualRows.Merge01Part0344Slice002.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge01Part0344Slice002.prefixPageLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0344.rows.drop 963).take 283) =
@@ -217,7 +217,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "24331840455711 -52 4049
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem leftWindowLength3 : EN.Certificate.ReplayResidualRows.Merge01Part0344Slice003.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength3 : EN.Certificate.ReplayResidualRows.Merge01Part0344Slice003.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge01Part0344Slice003.prefixPageLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0344.rows.drop 1246).take 320) =
@@ -228,7 +228,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge01Part0344Slice004.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength4 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice004.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength4 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice004.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge01Part0345Slice004.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0345.rows.drop 2027).take 278) =
@@ -272,7 +272,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge01Part0344Slice004.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength5 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice005.rows.length = 458 := by decide +kernel
+private theorem rightWindowLength5 : EN.Certificate.ReplayResidualRows.Merge01Part0345Slice005.rows.length = 458 := EN.Certificate.ReplayResidualRows.Merge01Part0345Slice005.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0345.rows.drop 2305).take 374) =
@@ -305,7 +305,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-8271202204343948668949
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem leftWindowLength4 : EN.Certificate.ReplayResidualRows.Merge01Part0344Slice004.rows.length = 482 := by decide +kernel
+private theorem leftWindowLength4 : EN.Certificate.ReplayResidualRows.Merge01Part0344Slice004.rows.length = 482 := EN.Certificate.ReplayResidualRows.Merge01Part0344Slice004.prefixPageLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0344.rows.drop 1893).take 428) =

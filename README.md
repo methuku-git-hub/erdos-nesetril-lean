@@ -42,7 +42,7 @@ lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution
 
 Use `lake --fail-fast build EN` to include the fractional colouring and strong clique bound. The two declarations in [EN.lean](EN.lean) use the very same `EN.mainInequality`. For a shorter local check of the implication from that inequality, run `lake --fail-fast build EN.Paper.Fractional`.
 
-The [previous release](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/956b0b9f59e01fe98381c771703301a906fc6860) included the simplified proof and Theorem 1.3. This revision retains the theorem statements, the graph argument, the reduced certificate and the direct checks for rational numbers and pattern equality. The fractional target imports the same proof of the loss inequality.
+The [previous release](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/64d4209741b4316f7e563b8a9449ccaa35e864ff) included the simplified proof and Theorem 1.3. This revision retains the theorem statements, the graph argument, the reduced certificate and the direct checks for rational numbers and pattern equality. The fractional target imports the same proof of the loss inequality.
 
 ## Following the proof
 
@@ -73,18 +73,23 @@ There is a representation difference. In 70 retained lists the Lean data keep re
 
 ## Changes for verification
 
-The solution imports 3,354 project modules, down from 5,189 in the preceding release. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source has 9,068 lines.
+The solution imports 2,737 project modules, down from 3,354 in the preceding release. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source has 9,068 lines.
 
 * The certificate uses compact degree evidence, equality proofs for ordered and collected term lists, packed orbit indices, checked action images and balanced page lookups.
 * Representative and coordinate witnesses are batched, including the expanded flag pages. Coefficient merges use checked instructions, shared length proofs and indexed access to short slices.
 * The new assembly removes the zero blocks. The ordering calculation skips the leaf fold for seven active vertices. The merge still checks equality of the actual keys before adding coefficients.
 * The literal reader constructs reduced fractions directly with checked proofs of coprimality and nonzero denominator. Unreduced inputs still use `mkRat`. The pattern equality procedure checks the mask and marks before comparing the remaining fields, with `samePattern_iff` proving the equivalence.
 * For 32 blocks the kernel checks an ordered projection of each page onto its lists of canonical keys. This covers 309,476 representatives. The theorem `VerifiedFlagAction.pageKeys_eq` proves agreement with the original lookup for every index, including missing values. Expansion can then read keys directly. Index grouping traverses runs, with proofs for both coefficients and support.
-* The compact data encode powers of two by exponent and keys by mask, marks and base-eight leaf counts. The [data audit](paper-checks/README.md) checks all 62,011 tables against the preceding release. Related proofs share a module so Lean loads fewer dependencies repeatedly.
+* The compact data encode powers of two by exponent and keys by mask, marks and base-eight leaf counts. The [data audit](paper-checks/README.md) checks all 62,011 tables against the original rational tables. Related proofs share a module so Lean loads fewer dependencies repeatedly.
 * Each of 8,241 marked flags carries a verified copy of its extension size, mask and active positions. These values are reused across pairs. For a zero vector of seven leaves, the proof `PageWitness.testedLeaves_eq` avoids computing the same vector after permutation.
 * For 419 seven-vertex counts, the size bound forces zero leaves. For 142 counts on smaller graphs, `compactKeysOfMask_grouped` in `EN.Certificate.ReplayZeroLeaves` checks the two marks first. Only automorphisms that tie on those marks must act on the leaves. The lemma proves equality of the complete ordered lists of keys.
 * The pentagon proof reuses 26 counts and 20 symmetry checks. It no longer builds 36 duplicate tables. The proof checks the masks of all ordered colourings first. For six vertices the 210 scores reduce to 17 distinct values. For seven vertices the 330 scores reduce to 26. Removing repetitions preserves membership.
 * For the complete six-vertex graph, every permutation preserves adjacency. The lemma `compactStabilizer_complete` removes 720 repeated mask tests. The original array of permutations and the equality with the stabilizer are still checked.
+
+* Each large matrix batch checks up to 64 rows at once. The lemma `squareRowsFrom_subtile` recovers the original 1,119 row groups, including the short final groups. The same integer base, bounds, column encodings and outer products are used.
+* The seven-vertex catalogue reads the verified mask table directly for the head bounds. During automorphism enumeration, equal vertex colours restrict the next image. The lemmas `prefix_step` and `prefix_perm` prove that the incremental checks imply injectivity and preservation of adjacency. The converse is proved by following each automorphism through the search.
+* The action on the root already preserves root adjacency. The lemma `recoverRootEdges` combines this with the checks on every edge incident with an extension vertex. Connectivity search stops at a fixed point, and the inverse test uses finiteness to derive the second inverse law.
+* Canonical keys use a common membership proof. The ordered coefficient tables reuse 1,195 pages with 597,714 entries. Each reference points to an identical literal in an imported module. Combining a module with its only importer eliminates 617 separate module loads. The longest chain of local dependencies has 79 modules.
 
 These changes reduce repeated work. They do not establish a wall-clock runtime for the complete comparator. The Lean toolchain, Mathlib revision, challenge, solution statement and permitted axioms are unchanged.
 

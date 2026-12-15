@@ -27,35 +27,35 @@ noncomputable def rows : ReplayTerms := packedPatterns% "8943576204529 -50 41679
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v2
-private theorem leftWindowLength0 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice000.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice001.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength2 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice002.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength3 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice003.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength4 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice004.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength5 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice005.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength6 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice006.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength7 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice007.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength8 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice008.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength9 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice009.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength10 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice010.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength11 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice011.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength12 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice012.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength13 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice013.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength14 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice014.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength15 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice015.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength16 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice016.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength17 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice017.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength18 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice018.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength19 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice019.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength20 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice020.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength21 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice021.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength22 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice022.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength23 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice023.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength24 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice024.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength25 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice025.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength26 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice026.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength27 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice027.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength28 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice028.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength0 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice000.windowLength
+private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice001.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice001.windowLength
+private theorem leftWindowLength2 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice002.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice002.windowLength
+private theorem leftWindowLength3 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice003.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice003.windowLength
+private theorem leftWindowLength4 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice004.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice004.windowLength
+private theorem leftWindowLength5 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice005.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice005.windowLength
+private theorem leftWindowLength6 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice006.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice006.windowLength
+private theorem leftWindowLength7 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice007.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice007.windowLength
+private theorem leftWindowLength8 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice008.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice008.windowLength
+private theorem leftWindowLength9 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice009.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice009.windowLength
+private theorem leftWindowLength10 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice010.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice010.windowLength
+private theorem leftWindowLength11 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice011.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice011.windowLength
+private theorem leftWindowLength12 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice012.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice012.windowLength
+private theorem leftWindowLength13 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice013.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice013.windowLength
+private theorem leftWindowLength14 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice014.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice014.windowLength
+private theorem leftWindowLength15 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice015.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice015.windowLength
+private theorem leftWindowLength16 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice016.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice016.windowLength
+private theorem leftWindowLength17 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice017.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice017.windowLength
+private theorem leftWindowLength18 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice018.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice018.windowLength
+private theorem leftWindowLength19 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice019.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice019.windowLength
+private theorem leftWindowLength20 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice020.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice020.windowLength
+private theorem leftWindowLength21 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice021.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice021.windowLength
+private theorem leftWindowLength22 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice022.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice022.windowLength
+private theorem leftWindowLength23 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice023.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice023.windowLength
+private theorem leftWindowLength24 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice024.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice024.windowLength
+private theorem leftWindowLength25 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice025.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice025.windowLength
+private theorem leftWindowLength26 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice026.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice026.windowLength
+private theorem leftWindowLength27 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice027.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice027.windowLength
+private theorem leftWindowLength28 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice028.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice028.windowLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource345.rows.drop 14034).take 331) =
@@ -100,26 +100,26 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice038.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice000.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice001.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength2 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice002.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength3 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice003.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength4 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice004.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength5 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice005.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength6 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice006.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength7 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice007.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength8 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice008.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength9 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice009.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength10 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice010.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength11 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice011.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength12 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice012.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength13 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice013.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength14 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice014.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength15 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice015.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength16 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice016.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength17 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice017.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength18 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice018.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength19 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice019.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice000.windowLength
+private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice001.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice001.windowLength
+private theorem rightWindowLength2 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice002.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice002.windowLength
+private theorem rightWindowLength3 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice003.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice003.windowLength
+private theorem rightWindowLength4 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice004.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice004.windowLength
+private theorem rightWindowLength5 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice005.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice005.windowLength
+private theorem rightWindowLength6 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice006.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice006.windowLength
+private theorem rightWindowLength7 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice007.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice007.windowLength
+private theorem rightWindowLength8 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice008.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice008.windowLength
+private theorem rightWindowLength9 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice009.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice009.windowLength
+private theorem rightWindowLength10 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice010.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice010.windowLength
+private theorem rightWindowLength11 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice011.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice011.windowLength
+private theorem rightWindowLength12 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice012.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice012.windowLength
+private theorem rightWindowLength13 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice013.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice013.windowLength
+private theorem rightWindowLength14 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice014.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice014.windowLength
+private theorem rightWindowLength15 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice015.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice015.windowLength
+private theorem rightWindowLength16 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice016.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice016.windowLength
+private theorem rightWindowLength17 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice017.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice017.windowLength
+private theorem rightWindowLength18 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice018.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice018.windowLength
+private theorem rightWindowLength19 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice019.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice019.windowLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource346Upper.rows.drop 9839).take 181) =
@@ -271,7 +271,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-17254424540985 -50 167
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v2
-private theorem leftWindowLength29 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice029.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength29 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice029.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice029.windowLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource345.rows.drop 14705).take 248) =
@@ -316,7 +316,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice038.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength20 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice020.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength20 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice020.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice020.windowLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource346Upper.rows.drop 10192).take 340) =
@@ -369,7 +369,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "51214910927843 -51 8125
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v2
-private theorem leftWindowLength30 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice030.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength30 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice030.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice030.windowLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource345.rows.drop 14953).take 410) =
@@ -414,7 +414,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice038.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength21 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice021.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength21 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice021.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice021.windowLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource346Upper.rows.drop 10532).take 232) =
@@ -565,7 +565,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "6761020737133 -51 70563
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v2
-private theorem leftWindowLength31 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice031.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength31 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice031.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice031.windowLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource345.rows.drop 15725).take 321) =
@@ -663,7 +663,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "10065432791 -51 2703911
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v2
-private theorem leftWindowLength32 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice032.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength32 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice032.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice032.windowLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource345.rows.drop 16046).take 373) =
@@ -708,7 +708,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice038.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength22 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice022.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength22 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice022.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice022.windowLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource346Upper.rows.drop 11203).take 257) =
@@ -859,7 +859,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "2070181059253 -50 27034
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v2
-private theorem leftWindowLength33 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice033.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength33 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice033.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice033.windowLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource345.rows.drop 16803).take 343) =
@@ -904,7 +904,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice038.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength23 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice023.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength23 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice023.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice023.windowLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource346Upper.rows.drop 11769).take 169) =
@@ -957,7 +957,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "3314862214367 -50 27034
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v2
-private theorem leftWindowLength34 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice034.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength34 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice034.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice034.windowLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource345.rows.drop 17146).take 469) =
@@ -1153,7 +1153,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-6515942492385 -50 2702
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v2
-private theorem leftWindowLength35 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice035.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength35 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice035.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice035.windowLength
 
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource345.rows.drop 17835).take 295) =
@@ -1198,7 +1198,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice038.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength24 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice024.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength24 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice024.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice024.windowLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource346Upper.rows.drop 12273).take 217) =
@@ -1254,42 +1254,42 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-299396323309 -50 27025
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v2
-private theorem leftWindowLength0 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice000.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice001.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength2 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice002.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength3 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice003.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength4 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice004.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength5 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice005.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength6 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice006.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength7 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice007.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength8 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice008.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength9 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice009.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength10 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice010.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength11 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice011.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength12 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice012.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength13 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice013.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength14 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice014.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength15 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice015.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength16 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice016.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength17 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice017.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength18 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice018.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength19 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice019.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength20 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice020.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength21 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice021.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength22 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice022.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength23 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice023.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength24 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice024.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength25 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice025.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength26 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice026.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength27 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice027.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength28 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice028.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength29 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice029.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength30 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice030.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength31 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice031.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength32 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice032.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength33 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice033.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength34 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice034.rows.length = 512 := by decide +kernel
-private theorem leftWindowLength35 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice035.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength0 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice000.windowLength
+private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice001.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice001.windowLength
+private theorem leftWindowLength2 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice002.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice002.windowLength
+private theorem leftWindowLength3 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice003.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice003.windowLength
+private theorem leftWindowLength4 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice004.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice004.windowLength
+private theorem leftWindowLength5 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice005.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice005.windowLength
+private theorem leftWindowLength6 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice006.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice006.windowLength
+private theorem leftWindowLength7 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice007.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice007.windowLength
+private theorem leftWindowLength8 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice008.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice008.windowLength
+private theorem leftWindowLength9 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice009.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice009.windowLength
+private theorem leftWindowLength10 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice010.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice010.windowLength
+private theorem leftWindowLength11 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice011.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice011.windowLength
+private theorem leftWindowLength12 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice012.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice012.windowLength
+private theorem leftWindowLength13 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice013.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice013.windowLength
+private theorem leftWindowLength14 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice014.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice014.windowLength
+private theorem leftWindowLength15 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice015.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice015.windowLength
+private theorem leftWindowLength16 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice016.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice016.windowLength
+private theorem leftWindowLength17 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice017.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice017.windowLength
+private theorem leftWindowLength18 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice018.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice018.windowLength
+private theorem leftWindowLength19 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice019.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice019.windowLength
+private theorem leftWindowLength20 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice020.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice020.windowLength
+private theorem leftWindowLength21 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice021.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice021.windowLength
+private theorem leftWindowLength22 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice022.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice022.windowLength
+private theorem leftWindowLength23 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice023.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice023.windowLength
+private theorem leftWindowLength24 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice024.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice024.windowLength
+private theorem leftWindowLength25 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice025.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice025.windowLength
+private theorem leftWindowLength26 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice026.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice026.windowLength
+private theorem leftWindowLength27 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice027.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice027.windowLength
+private theorem leftWindowLength28 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice028.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice028.windowLength
+private theorem leftWindowLength29 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice029.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice029.windowLength
+private theorem leftWindowLength30 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice030.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice030.windowLength
+private theorem leftWindowLength31 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice031.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice031.windowLength
+private theorem leftWindowLength32 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice032.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice032.windowLength
+private theorem leftWindowLength33 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice033.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice033.windowLength
+private theorem leftWindowLength34 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice034.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice034.windowLength
+private theorem leftWindowLength35 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice035.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice035.windowLength
 private theorem leftWindowLength36 : EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice036.rows.length = 512 := by decide +kernel
 
 private theorem leftWindow :
@@ -1335,31 +1335,31 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Block345UpperMerge08Part0000Slice038.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice000.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice001.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength2 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice002.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength3 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice003.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength4 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice004.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength5 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice005.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength6 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice006.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength7 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice007.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength8 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice008.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength9 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice009.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength10 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice010.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength11 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice011.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength12 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice012.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength13 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice013.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength14 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice014.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength15 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice015.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength16 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice016.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength17 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice017.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength18 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice018.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength19 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice019.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength20 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice020.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength21 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice021.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength22 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice022.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength23 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice023.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength24 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice024.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice000.windowLength
+private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice001.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice001.windowLength
+private theorem rightWindowLength2 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice002.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice002.windowLength
+private theorem rightWindowLength3 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice003.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice003.windowLength
+private theorem rightWindowLength4 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice004.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice004.windowLength
+private theorem rightWindowLength5 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice005.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice005.windowLength
+private theorem rightWindowLength6 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice006.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice006.windowLength
+private theorem rightWindowLength7 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice007.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice007.windowLength
+private theorem rightWindowLength8 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice008.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice008.windowLength
+private theorem rightWindowLength9 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice009.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice009.windowLength
+private theorem rightWindowLength10 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice010.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice010.windowLength
+private theorem rightWindowLength11 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice011.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice011.windowLength
+private theorem rightWindowLength12 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice012.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice012.windowLength
+private theorem rightWindowLength13 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice013.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice013.windowLength
+private theorem rightWindowLength14 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice014.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice014.windowLength
+private theorem rightWindowLength15 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice015.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice015.windowLength
+private theorem rightWindowLength16 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice016.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice016.windowLength
+private theorem rightWindowLength17 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice017.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice017.windowLength
+private theorem rightWindowLength18 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice018.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice018.windowLength
+private theorem rightWindowLength19 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice019.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice019.windowLength
+private theorem rightWindowLength20 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice020.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice020.windowLength
+private theorem rightWindowLength21 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice021.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice021.windowLength
+private theorem rightWindowLength22 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice022.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice022.windowLength
+private theorem rightWindowLength23 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice023.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice023.windowLength
+private theorem rightWindowLength24 : EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice024.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block346UpperMerge08Part0000Slice024.windowLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.BlockSource346Upper.rows.drop 12490).take 252) =

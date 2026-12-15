@@ -23,9 +23,11 @@ The correspondence of the ZIP files, including the exhaustive entry comparison i
 
 ## Rational data and pattern equality
 
-Run `python3 paper-checks/check_literals.py` after checking out the dependencies. It reads the literal strings in the Lean sources. The scan found 13,970,856 fractions with positive denominators in lowest terms across 1,162 files. Of these, 7,399,361 have negative numerators and 259 are zero. All 8,930,594 keys with seven active vertices have zero leaf counts.
+Run `python3 paper-checks/check_literals.py` after checking out the dependencies. It reads the literal strings in the Lean sources. The scan found 13,970,856 fractions with positive denominators in lowest terms across 1,062 files after expanding repeated pages. Of these, 7,399,361 have negative numerators and 259 are zero. All 8,930,594 keys with seven active vertices have zero leaf counts.
 
-The scan reconstructs each original `patternRows%` and `indexRows%` literal from the compressed Lean input. It compares the sorted SHA-256 digests of all complete tables, including multiplicities, against [the preceding release](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/956b0b9f59e01fe98381c771703301a906fc6860). This comparison tolerates regrouping files and preserves the sequence within each table. The digest is a reproducibility check. Logical soundness comes from the Lean proofs, which check the terms these literals elaborate to.
+A repeated page names the earlier literal using a direct Lean definition. The scan resolves the reference, records its length and occurrences, and reuses its ordered digest. In total, 1,195 such pages account for 597,714 rational entries. Each of these occurrences counts separately in the audit.
+
+The scan reconstructs each original `patternRows%` and `indexRows%` literal from the compressed Lean input. It compares the sorted SHA-256 digests of all complete tables, including multiplicities, against [the reference release](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/956b0b9f59e01fe98381c771703301a906fc6860). This comparison tolerates regrouping files and preserves the sequence within each table. The digest is a reproducibility check. Logical soundness comes from the Lean proofs, which check the terms these literals elaborate to.
 
 For a negative denominator field `-e` the denominator is `2^e`. A pattern code below `2^31` records a seven-active-vertex key with header `(mask * 32 + first) * 32 + second` and seven zero leaves. Other codes have the form `(active * 2^31 + header) * 8^7 + leaves`. The leaf code uses exactly `active` base-eight places, including leading zeros. The proposition checked by the kernel still uses the full pattern structures and rational numbers.
 

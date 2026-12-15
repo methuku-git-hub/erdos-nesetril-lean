@@ -287,7 +287,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge02Part0180Slice010.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength2 : EN.Certificate.ReplayResidualRows.Merge02Part0181Slice002.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength2 : EN.Certificate.ReplayResidualRows.Merge02Part0181Slice002.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge02Part0181Slice002.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge02Part0181.rows.drop 952).take 373) =
@@ -337,7 +337,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge02Part0180Slice010.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength3 : EN.Certificate.ReplayResidualRows.Merge02Part0181Slice003.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength3 : EN.Certificate.ReplayResidualRows.Merge02Part0181Slice003.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge02Part0181Slice003.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge02Part0181.rows.drop 1325).take 375) =
@@ -388,7 +388,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge02Part0180Slice010.rows
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength4 : EN.Certificate.ReplayResidualRows.Merge02Part0181Slice004.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength4 : EN.Certificate.ReplayResidualRows.Merge02Part0181Slice004.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge02Part0181Slice004.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge02Part0181.rows.drop 1700).take 406) =
@@ -489,7 +489,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge02Part0180Slice009.prefixPageLength EN.Certificate.ReplayResidualRows.Merge02Part0180Slice010.prefixPageLength (by decide)
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength5 : EN.Certificate.ReplayResidualRows.Merge02Part0181Slice005.rows.length = 512 := by decide +kernel
+private theorem rightWindowLength5 : EN.Certificate.ReplayResidualRows.Merge02Part0181Slice005.rows.length = 512 := EN.Certificate.ReplayResidualRows.Merge02Part0181Slice005.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge02Part0181.rows.drop 2497).take 284) =
@@ -540,7 +540,7 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge02Part0180Slice010.prefixPageLength (by decide)
   exact PrefixCheckMain.finish h
 
-private theorem rightWindowLength6 : EN.Certificate.ReplayResidualRows.Merge02Part0181Slice006.rows.length = 433 := by decide +kernel
+private theorem rightWindowLength6 : EN.Certificate.ReplayResidualRows.Merge02Part0181Slice006.rows.length = 433 := EN.Certificate.ReplayResidualRows.Merge02Part0181Slice006.prefixPageLength
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge02Part0181.rows.drop 2781).take 367) =

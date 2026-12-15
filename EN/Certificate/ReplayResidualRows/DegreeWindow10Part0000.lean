@@ -1,78 +1,2028 @@
 module
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice014
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice026
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice038
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice050
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061
-
-
-
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice072
-
-
-
+public import EN.Certificate.ReplayStagedMerge
+public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061
+public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice050
+public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice038
+public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice026
+public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice014
+public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000
+public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000FoldSplitSteps000To005
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice083
-
-
-
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice087
 public import EN.Certificate.ReplayResidualCoverage
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000FoldSplitSteps000To005
 public import EN.Certificate.ReplayDataTransfer
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000DataFoldProof
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000DataParentLink
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000Signs
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice014Signs
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice026Signs
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice038Signs
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice050Signs
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061Signs
-
-
-
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice072Signs
-
-
-
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice083Signs
-
-
-
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice087Signs
 
 @[expose] public section
 
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice072Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice072Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice072
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 8 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice072
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice073Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice073
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice073
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice074Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice074
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice074
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice075Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice075Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice075
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice075
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice076Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice076
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice076
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice077Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice077
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice077
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice078Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice078
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 14 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice078
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice079Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice079
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 8 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice079
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice080Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice080
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice080
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice081Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice081
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice081
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice082Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice082
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice082
+end
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice062Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice062
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 50 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice062
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice063Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice063Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice063
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice063
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice064Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice064
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice064
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice065Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice065
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice065
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice066Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice066
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice066
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice067Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice067
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice067
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice068Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice068
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice068
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice069Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice069
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice069
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice070Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice070
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 3 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice070
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice071Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice071
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice071
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice050Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice050Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice050
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice050
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice051Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice051Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice051
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 17 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice051
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice052Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice052
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 11 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice052
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice053Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice053
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 15 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice053
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice054Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice054
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 12 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice054
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice055Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice055
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice055
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice056Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice056
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice056
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice057Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice057
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice057
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice058Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice058Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice058
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice058
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice059Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice059
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 34 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice059
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice060Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice060
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice060
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice038Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice038Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice038
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice038
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice039Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice039Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice039
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice039
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice040Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice040
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice040
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice041Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice041
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice041
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice042Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice042
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice042
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice043Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice043
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice043
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice044Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice044
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice044
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice045Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice045
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice045
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice046Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice046Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice046
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice046
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice047Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice047
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice047
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice048Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice048Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice048
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice048
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice049Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice049
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice049
+end
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice026Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice026Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice026
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice026
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice027Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice027Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice027
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice027
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice028Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice028
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice028
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice029Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice029
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice029
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice030Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice030
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice030
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice031Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice031
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice031
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice032Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice032
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice032
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice033Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice033
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice033
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice034Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice034Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice034
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice034
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice035Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice035
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice035
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice036Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice036Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice036
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice036
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice037Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice037
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice037
+end
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice014Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice014Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice014
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice014
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice015Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice015Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice015
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice015
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice016Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice016
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice016
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice017Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice017
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice017
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice018Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice018
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice018
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice019Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice019
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice019
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice020Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice020
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice020
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice021Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice021
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice021
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice022Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice022
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice022
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice023Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice023
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 13 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice023
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice024Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice024Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice024
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice024
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice025Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice025
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice025
+end
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice001Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice001Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice001
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice001
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice002Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice002
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice002
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice003Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice003
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice003
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice004Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice004
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice004
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice005Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice005
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice005
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice006Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice006
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice006
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice007Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice007
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice007
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice008Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice008
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice008
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice009Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice009Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice009
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice009
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice010Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice010
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice010
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice011Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice011
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice011
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice012Signs -/
+section
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice012Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice012
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice012
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice013Signs -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice013
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
+  decide +kernel
+
+theorem count : rows.length = 512 := by decide +kernel
+
+theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
+
+
+theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
+  decide +kernel
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice013
+end
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000DataFoldProof -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 80000000
+
+open EN.Certificate.DataOnlyMerge (ReplayTerms)
+
+private theorem attachFirstCheckedSlice (left right page result : ReplayTerms)
+    (a b : Nat) (rest : List (Nat × Nat))
+    (head : EN.Certificate.DataOnlyMerge.mergeCollected EN.Certificate.DataOnlyMerge.replayPatternDescending (a + b) (left.take a) (right.take b) = page)
+    (tail : page ++ EN.Certificate.DataOnlyMerge.mergeCollectedSlices EN.Certificate.DataOnlyMerge.replayPatternDescending rest
+      (left.drop a) (right.drop b) = result) :
+    EN.Certificate.DataOnlyMerge.mergeCollectedSlices EN.Certificate.DataOnlyMerge.replayPatternDescending ((a, b) :: rest) left right = result := by
+  simpa only [EN.Certificate.DataOnlyMerge.mergeCollectedSlices, head] using tail
+
+theorem dataRowsMatch : EN.Certificate.DataOnlyMerge.mergeCollectedSlices EN.Certificate.DataOnlyMerge.replayPatternDescending schedule EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataTable.rows EN.Certificate.ReplayResidualRows.Merge09Part0001DataTable.rows = rows := by
+  have hs : schedule = (0, 512) :: schedule.drop 1 := rfl
+  exact (congrArg (fun tiles => EN.Certificate.DataOnlyMerge.mergeCollectedSlices EN.Certificate.DataOnlyMerge.replayPatternDescending tiles EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataTable.rows EN.Certificate.ReplayResidualRows.Merge09Part0001DataTable.rows) hs).trans
+    (attachFirstCheckedSlice EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataTable.rows EN.Certificate.ReplayResidualRows.Merge09Part0001DataTable.rows EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000.rows rows 0 512
+      (schedule.drop 1) EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000.checked FoldSplit.foldAt001)
+
+end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000 -/
+section
 section
 namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000
 
@@ -489,4 +2439,5 @@ theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
 
 
 end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000
+end
 end

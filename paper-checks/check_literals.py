@@ -35,6 +35,9 @@ def inspect(root):
             sources.update((package / folder).rglob('*.lean'))
     rows = negative = zero = keys = seven = indices = 0
     tables = []
+    by_name = {}
+    aliases = []
+    reference = re.compile(rb"^noncomputable def rows : [\w.]*ReplayTerms := ([\w.]+)\.rows -- repeated ordered page$", re.M)
     if not __debug__:
         raise SystemExit('Enable assertions.')
     for path in sorted(sources):
@@ -42,10 +45,13 @@ def inspect(root):
             continue
         data = path.read_bytes()
         assert b'patternRows% "' not in data and b'indexRows% "' not in data, path
+        aliases.extend(reference.findall(data))
+        assert len(reference.findall(data)) == data.count(b'-- repeated ordered page')
         count = 0
         for m in re.finditer(rb'packed(Patterns|Indices)% "([^"]*)"', data):
             pattern = m[1] == b'Patterns'
             count += 1
+            before = rows, negative, zero, seven
             original = []
             for line in m[2].split(b';'):
                 num, den, tail = line.split(b' ')
@@ -66,7 +72,32 @@ def inspect(root):
                 original.append(b' '.join((num, str(d).encode(), tail)))
             notation = b'patternRows% "' if pattern else b'indexRows% "'
             tables.append(sha256(notation + b';'.join(original) + b'"').digest())
+            if pattern:
+                line_start = data.rfind(b'\n', 0, m.start()) + 1
+                prefix = data[line_start:m.start()]
+                if re.fullmatch(rb'noncomputable def rows : [\w.]*ReplayTerms := ', prefix):
+                    pos = data.rfind(b'\nnamespace ', 0, line_start)
+                    assert pos >= 0
+                    name = data[pos+11:data.index(b'\n', pos+11)]
+                    assert name not in by_name, name
+                    by_name[name] = (tables[-1], rows-before[0], negative-before[1],
+                                     zero-before[2], seven-before[3])
         assert count == data.count(b'packedPatterns% "') + data.count(b'packedIndices% "'), path
+    # Every shared page is a direct reference to a literal. Include its
+    # ordered digest once for each occurrence, keeping the old multiplicities.
+    assert len(aliases) == 1195, len(aliases)
+    shared = 0
+    for name in aliases:
+        digest, length, neg, zeros, sev = by_name[name]
+        tables.append(digest)
+        rows += length
+        keys += length
+        negative += neg
+        zero += zeros
+        seven += sev
+        shared += length
+    assert shared == 597714
+    print(f'{len(aliases):,} repeated ordered pages covering {shared:,} terms.')
     checksum = sha256(b''.join(sorted(tables))).hexdigest()
     print(f'{len(tables):,} complete tables, {rows:,} reduced rational literals with positive denominators.')
     print(f'{keys:,} keys, {indices:,} indices, {negative:,} negative, {zero:,} zero.')
