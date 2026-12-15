@@ -1,10 +1,14 @@
-# A proof of the Erdős–Nešetřil conjecture for large $\Delta$
+# Strong edge-colouring for large maximum degree in Lean
 
-**Paper authors**  Ramon I. Garcia and Abhishek Methuku.
+This repository contains a Lean 4 and Mathlib formalization of Theorems 1.2
+and 1.3 of *A proof of the Erdős–Nešetřil conjecture for large $\Delta$*, by
+Ramon I. Garcia, Bernard Lidický and Abhishek Methuku. The formal target for
+Theorem 1.2 is `EN.ErdosNesetrilLarge` and the proof is `EN.erdosNesetrilLarge`.
+Both theorems use the weighted inequality in Proposition 3.5.
 
-This repository formalizes Theorem 1.2 of the simplified manuscript in Lean 4 and Mathlib, including the weighted inequality in Proposition 3.5 and its exact rational certificate. The main declaration is `EN.erdosNesetrilLarge`.
-
-The 22 project modules through `EN.main` compiled and passed local Lean kernel replay against their imports. That intermediate theorem takes the weighted inequality as a hypothesis. The solution supplies its proof from the certificate. A fresh end-to-end check of this revision is pending. Theorem 1.3 and the clique bound are included in the separate `EN` target. They add no imports to `ENPalomar.Solution`.
+The [checked source](https://github.com/methuku-git-hub/erdos-nesetril-lean/commit/2928ef5789f42bd9859f6dc562f6d54288f79431)
+contains the simplified proof. The [project overview](https://github.com/methuku-git-hub/erdos-nesetril-lean)
+gives the exact Lean statements and instructions for checking this revision.
 
 ## Abstract
 
@@ -35,18 +39,46 @@ With Git and [Elan](https://github.com/leanprover/elan) installed, run the follo
 
 ```sh
 lake exe cache get
-lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution
+lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution EN
 ```
 
 ### The complete set of results
 
-Use `lake --fail-fast build EN` to include the fractional colouring and strong clique bound. The two declarations in [EN.lean](EN.lean) use the very same `EN.mainInequality`. For a shorter local check of the implication from that inequality, run `lake --fail-fast build EN.Paper.Fractional`.
+The `EN` target includes the fractional colouring and strong clique bound in Theorem 1.3. The two declarations in [EN.lean](EN.lean) use the very same `EN.mainInequality`. For a shorter local check of the implication from that inequality, run `lake --fail-fast build EN.Paper.Fractional`.
 
-The [preceding revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/d08f1e4d6bb981ab63f109a484dfd64e5065a1bb) failed a local build in `ReplayGluingTemplateBridge`. This revision uses both identities relating the cached flag shapes to the decoded shapes. The corrected lemma compiled and passed local kernel replay. The theorem statements, the graph argument, the reduced certificate and the rational checks are unchanged.
+## Verification
+
+The complete local build of [`2928ef57`](https://github.com/methuku-git-hub/erdos-nesetril-lean/commit/2928ef5789f42bd9859f6dc562f6d54288f79431)
+passed. All 2,740 project modules other than the separate challenge passed
+local Lean kernel replay against their imports. The four declarations below
+depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
+To reproduce the axiom check, save the following as `Check.lean` in the
+project directory after building and run `lake env lean Check.lean`.
+
+```lean
+import EN
+
+#print axioms EN.mainInequality
+#print axioms EN.erdosNesetrilLarge
+#print axioms EN.fractionalStrongColouring
+#print axioms EN.strongCliqueBound
+```
+
+The [comparator configuration](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/2928ef5789f42bd9859f6dc562f6d54288f79431/comparator.json)
+selects Theorem 1.2. On Linux with `bubblewrap` installed, run
+
+```bash
+lake comparator --config comparator.json --paranoid
+```
+
+The Palomar preflight for this revision reached the time limit while building
+the solution, before the independent kernel checks. The verification results
+above are local.
 
 ## Following the proof
 
-The argument in the manuscript maps to the following declarations. The names refer to modules in this project and its pinned packages.
+The following declarations correspond to the indicated parts of the paper. The names refer to modules in this project and its pinned packages.
 
 | Part of the paper | Lean proof |
 | --- | --- |
@@ -63,11 +95,11 @@ In [EN.Paper.Fractional](EN/Paper/Fractional.lean), the infinite-time gain bound
 
 ### Details of the correspondence
 
-The sampler formalization uses independent flags in finite time slots and bounds the error from simultaneous flags. This implements the clock argument with explicit finite errors. Some documentation comments in reused modules retain earlier numbering. The main inequality with slack is Proposition 3.5 in the simplified paper, formerly Proposition 3.6.
+The sampler formalization uses independent flags in finite time slots and bounds the error from simultaneous flags. This implements the clock argument with explicit finite errors. Some documentation comments in reused modules retain earlier numbering. The main inequality with slack is Proposition 3.5 in the current manuscript.
 
 ## Exact certificate
 
-The [certificate for the simplified manuscript](https://github.com/methuku-git-hub/erdos-nesetril-certificate/tree/eb1734a8ab5c4a1798afe252eeff59ba65840e30) has 207 lists. The Lean proof sums 207 nonnegative block contributions. It keeps the original numbering and places empty lists at 144 unused positions so it can reuse the balanced coefficient sums. These empty inputs carry no flag data or positivity assumptions.
+The [certificate for Claim 3.4](https://github.com/methuku-git-hub/erdos-nesetril-certificate) has 207 lists. The Lean proof sums 207 nonnegative block contributions. It keeps the original numbering and places empty lists at 144 unused positions so it can reuse the balanced coefficient sums. These empty inputs carry no flag data or positivity assumptions.
 
 There is a representation difference. In 70 retained lists the Lean data keep redundant flag positions. The paper prunes these positions, then adds the coordinates of flags that become identical. Lean checks the rational identity in expanded coordinates. The 1,240,465 upper triangular entries there represent the 1,231,161 entries in the paper. The same vectors give the same quadratic form after merging. [Reproducible comparisons](paper-checks/README.md) explain the correspondence and which checks use Python. The solution needs no assertion about an external ZIP file.
 
@@ -97,8 +129,20 @@ These changes reduce repeated work. They do not establish a wall-clock runtime f
 
 The earlier checks for [degree evidence](compact-checks/CHECKS.md), [lookups](lookup-checks/CHECKS.md), [coordinates](coordinate-checks/CHECKS.md) and [proof reuse](length-checks/CHECKS.md) document the development of these methods. Their timings and the [historical axiom audit](evidence/axioms.txt) apply to the versions indicated there.
 
-The Linux preflight runs the comparator with the standalone statement in `ENPalomar/Challenge.lean` and configuration in `comparator.json`.
-
 ## Sources and attribution
 
-The mathematical source is the simplified manuscript by Ramon I. Garcia and Abhishek Methuku, Theorems 1.2 and 1.3 and Proposition 3.5. The SHA-256 digest of the supplied TeX is `1d46cf93308a66cfb67c9f41e4199e5c2966fdb9e592a88736b9690903ef7e45`. Abhishek Methuku supplied the manuscript and directed the formalization. OpenAI Codex assisted with the Lean implementation and its checks. [Project metadata](formalization.yaml) records the scope and provenance.
+The mathematical source is *A proof of the Erdős–Nešetřil conjecture for
+large $\Delta$*, by Ramon I. Garcia, Bernard Lidický and Abhishek Methuku.
+The formalization covers Theorems 1.2 and 1.3 and Proposition 3.5.
+
+Abhishek Methuku is the formalization author and responsible maintainer.
+OpenAI Codex assisted with the Lean implementation, certificate replay and
+verification under his direction. The [project metadata](formalization.yaml)
+record the source and scope of the formalization.
+
+## License and further reading
+
+The repository is licensed under [Apache 2.0](LICENSE). See the
+[proof entry point](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/2928ef5789f42bd9859f6dc562f6d54288f79431/ENPalomar/Solution.lean),
+[the fractional and clique bounds](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/2928ef5789f42bd9859f6dc562f6d54288f79431/EN.lean)
+and the [certificate archive](https://github.com/methuku-git-hub/erdos-nesetril-certificate/raw/eb1734a8ab5c4a1798afe252eeff59ba65840e30/EN_exact_certificate_and_data.zip).
