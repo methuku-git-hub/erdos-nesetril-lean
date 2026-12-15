@@ -23,7 +23,13 @@ The correspondence of the ZIP files, including the exhaustive entry comparison i
 
 ## Rational data and pattern equality
 
-Run `python3 paper-checks/check_literals.py` after checking out the dependencies. It reads the literal strings in the Lean sources. The scan found 13,970,856 fractions with positive denominators in lowest terms across 1,928 files. Of these, 7,399,361 have negative numerators and 259 are zero. All 8,930,594 keys with seven active vertices have zero leaf counts.
+Run `python3 paper-checks/check_literals.py` after checking out the dependencies. It reads the literal strings in the Lean sources. The scan found 13,970,856 fractions with positive denominators in lowest terms across 1,162 files. Of these, 7,399,361 have negative numerators and 259 are zero. All 8,930,594 keys with seven active vertices have zero leaf counts.
+
+The scan reconstructs each original `patternRows%` and `indexRows%` literal from the compressed Lean input. It compares the sorted SHA-256 digests of all complete tables, including multiplicities, against [the preceding release](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/956b0b9f59e01fe98381c771703301a906fc6860). This comparison tolerates regrouping files and preserves the sequence within each table. The digest is a reproducibility check. Logical soundness comes from the Lean proofs, which check the terms these literals elaborate to.
+
+For a negative denominator field `-e` the denominator is `2^e`. A pattern code below `2^31` records a seven-active-vertex key with header `(mask * 32 + first) * 32 + second` and seven zero leaves. Other codes have the form `(active * 2^31 + header) * 8^7 + leaves`. The leaf code uses exactly `active` base-eight places, including leading zeros. The proposition checked by the kernel still uses the full pattern structures and rational numbers.
+
+The separate `keyRows%` syntax reads lists of verified canonical keys. For each of the 32 affected blocks the theorem `allPages` checks the complete ordered table against the old representation. See `ENReplay.PackedOrbits` for the proof that this suffices at every index.
 
 The proof in [Rationals.lean.in](Rationals.lean.in) shows that the direct constructor agrees with `mkRat` for arbitrary coprime numerators and positive denominators. It also checks the revised decision procedure for equality and exercises the fallback for an unreduced fraction.
 
@@ -33,3 +39,7 @@ d=$(mktemp -d)
 cp paper-checks/Rationals.lean.in "$d/Rationals.lean"
 lake env lean "$d/Rationals.lean"
 ```
+
+## Flag checks
+
+For each of the 8,241 marks, `CheckedGluingMark.shape_eq` checks the cached triple against the flag itself. The lemma `checkedMarkGluingCellOK_sound` uses this equality to recover the original hypotheses. See `EN.Certificate.ReplayGluingTemplateMarks`. The additional test in `EN.Certificate.ReplayRepresentativeBuilders` requires a vector of seven zeros at level five. The lemma `PageWitness.testedLeaves_eq` proves that in this case the relabelled leaf vector is the same vector. Every other input uses the general leaf calculation.

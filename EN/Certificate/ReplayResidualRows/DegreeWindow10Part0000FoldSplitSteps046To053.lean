@@ -1,6 +1,6 @@
 module
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000FoldSplitSteps054To061
-public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000DataProject046To053
+public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000DataProject030To037
 
 @[expose] public section
 

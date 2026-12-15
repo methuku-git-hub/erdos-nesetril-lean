@@ -42,7 +42,7 @@ lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution
 
 Use `lake --fail-fast build EN` to include the fractional colouring and strong clique bound. The two declarations in [EN.lean](EN.lean) use the very same `EN.mainInequality`. For a shorter local check of the implication from that inequality, run `lake --fail-fast build EN.Paper.Fractional`.
 
-The [immutable main-proof revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/3cea8fb6806521e79be1efd509d521fd7737f6ae) is the one submitted for [preflight 13](https://github.com/methuku-git-hub/erdos-nesetril-lean/actions/runs/49405286810). This revision additionally incorporates the [faster rational and equality checks](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/2140e190fb3933a4f7dafdd39e1a5fe48d58a50f). All 5,189 Lean files reached by the solution agree byte for byte with that optimized revision. The separate fractional target imports the same proof of the loss inequality.
+The [previous release](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/956b0b9f59e01fe98381c771703301a906fc6860) included the simplified proof and Theorem 1.3. This revision retains the theorem statements, the graph argument, the reduced certificate and the direct checks for rational numbers and pattern equality. The fractional target imports the same proof of the loss inequality.
 
 ## Following the proof
 
@@ -73,12 +73,15 @@ There is a representation difference. In 70 retained lists the Lean data keep re
 
 ## Changes for verification
 
-The solution imports 5,189 project modules, down from 5,493 in [the previous candidate](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/de9989c3a83c71b01d46a7648e902ebd60e21586). The other three project modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source has 9,068 lines.
+The solution imports 3,354 project modules, down from 5,189 in the preceding release. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source has 9,068 lines.
 
 * The certificate uses compact degree evidence, equality proofs for ordered and collected term lists, packed orbit indices, checked action images and balanced page lookups.
 * Representative and coordinate witnesses are batched, including the expanded flag pages. Coefficient merges use checked instructions, shared length proofs and indexed access to short slices.
-* The new assembly removes the zero blocks. Grouping 420 related files into 146 retains their proof bodies. The ordering calculation skips the leaf fold for seven active vertices. The merge still checks equality of the actual keys before adding coefficients.
+* The new assembly removes the zero blocks. The ordering calculation skips the leaf fold for seven active vertices. The merge still checks equality of the actual keys before adding coefficients.
 * The literal reader constructs reduced fractions directly with checked proofs of coprimality and nonzero denominator. Unreduced inputs still use `mkRat`. The pattern equality procedure checks the mask and marks before comparing the remaining fields, with `samePattern_iff` proving the equivalence.
+* For 32 blocks the kernel checks an ordered projection of each page onto its lists of canonical keys. This covers 309,476 representatives. The theorem `VerifiedFlagAction.pageKeys_eq` proves agreement with the original lookup for every index, including missing values. Expansion can then read keys directly. Index grouping traverses runs, with proofs for both coefficients and support.
+* The compact data encode powers of two by exponent and keys by mask, marks and base-eight leaf counts. The [data audit](paper-checks/README.md) checks all 62,011 tables against the preceding release. Related proofs share a module so Lean loads fewer dependencies repeatedly.
+* Each of 8,241 marked flags carries a verified copy of its extension size, mask and active positions. These values are reused across pairs. For a zero vector of seven leaves, the proof `PageWitness.testedLeaves_eq` avoids computing the same vector after permutation.
 
 These changes reduce repeated work. They do not establish a wall-clock runtime for the complete comparator. The Lean toolchain, Mathlib revision, challenge, solution statement and permitted axioms are unchanged.
 

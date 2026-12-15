@@ -2,53 +2,53 @@ module
 public import EN.Certificate.ReplayResidualCoverage
 public import EN.Certificate.ReplayResidualRows.LossSource
 public import ENReplay.Coefficients.DegreeSource00000
-public import ENReplay.Coefficients.DegreeSource00384
-public import ENReplay.Coefficients.DegreeSource00768
-public import ENReplay.Coefficients.DegreeSource01152
+
+
+
 public import ENReplay.Coefficients.DegreeSource01536
-public import ENReplay.Coefficients.DegreeSource01920
-public import ENReplay.Coefficients.DegreeSource02304
-public import ENReplay.Coefficients.DegreeSource02688
+
+
+
 public import ENReplay.Coefficients.DegreeSource03072
-public import ENReplay.Coefficients.DegreeSource03456
-public import ENReplay.Coefficients.DegreeSource03840
-public import ENReplay.Coefficients.DegreeSource04224
+
+
+
 public import ENReplay.Coefficients.DegreeSource04608
-public import ENReplay.Coefficients.DegreeSource04992
-public import ENReplay.Coefficients.DegreeSource05376
-public import ENReplay.Coefficients.DegreeSource05760
+
+
+
 public import ENReplay.Coefficients.DegreeSource06144
-public import ENReplay.Coefficients.DegreeSource06528
-public import ENReplay.Coefficients.DegreeSource06912
-public import ENReplay.Coefficients.DegreeSource07296
+
+
+
 public import ENReplay.Coefficients.DegreeSource07680
-public import ENReplay.Coefficients.DegreeSource08064
-public import ENReplay.Coefficients.DegreeSource08448
-public import ENReplay.Coefficients.DegreeSource08832
+
+
+
 public import ENReplay.Coefficients.DegreeSource09216
-public import ENReplay.Coefficients.DegreeSource09600
-public import ENReplay.Coefficients.DegreeSource09984
-public import ENReplay.Coefficients.DegreeSource10368
+
+
+
 public import ENReplay.Coefficients.DegreeSource10752
-public import ENReplay.Coefficients.DegreeSource11136
-public import ENReplay.Coefficients.DegreeSource11520
-public import ENReplay.Coefficients.DegreeSource11904
+
+
+
 public import ENReplay.Coefficients.DegreeSource12288
-public import ENReplay.Coefficients.DegreeSource12672
-public import ENReplay.Coefficients.DegreeSource13056
-public import ENReplay.Coefficients.DegreeSource13440
+
+
+
 public import ENReplay.Coefficients.DegreeSource13824
-public import ENReplay.Coefficients.DegreeSource14208
-public import ENReplay.Coefficients.DegreeSource14592
-public import ENReplay.Coefficients.DegreeSource14976
+
+
+
 public import ENReplay.Coefficients.DegreeSource15360
-public import ENReplay.Coefficients.DegreeSource15744
-public import ENReplay.Coefficients.DegreeSource16128
-public import ENReplay.Coefficients.DegreeSource16512
+
+
+
 public import ENReplay.Coefficients.DegreeSource16896
-public import ENReplay.Coefficients.DegreeSource17280
-public import ENReplay.Coefficients.DegreeSource17664
-public import ENReplay.Coefficients.DegreeSource18048
+
+
+
 public import EN.Certificate.ReplayResidualRows.NoContribution
 public import EN.Certificate.ReplayResidualRows.BlockSource001
 public import ENReplay.Coefficients.BlockSource003Rows000Count008

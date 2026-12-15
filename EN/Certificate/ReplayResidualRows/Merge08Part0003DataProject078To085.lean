@@ -1,7 +1,7 @@
 module
 public import EN.Certificate.ReplayResidualRows.Merge07Part0006DataTable
 public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataTable
-public import ENReplay.Coefficients.Merge08Part0003Slice066
+public import ENReplay.Coefficients.Merge08Part0003Slice015
 public import ENReplay.Coefficients.Merge08Part0003Slice083
 
 @[expose] public section
