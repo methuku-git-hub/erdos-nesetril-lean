@@ -43,11 +43,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0574
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0576
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0576Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0576Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0576Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0576Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0576Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0576Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0576
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0577
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0577Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0577Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0577Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0577Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0577Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0577Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0577
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0578
@@ -63,7 +63,7 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0580
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0581
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0581Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0581Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0581Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0581Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0581Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0581Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0581
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0582
@@ -75,7 +75,7 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0585
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0586
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0586Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0586Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0586Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0586Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0586Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0586Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0586
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0588
@@ -87,11 +87,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0589
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0590
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0590Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0590Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0590Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0590Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0590Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0590Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0590
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0591
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0591Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0591Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0591Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0591Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0591Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0591Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0591Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0591Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0591Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0591Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0591
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0592
@@ -107,7 +107,7 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0594
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0595
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0595Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0595Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0595Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0595Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0595Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0595Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0595
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0596
@@ -119,11 +119,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0597
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0598
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0598Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0598Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0598Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0598Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0598Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0598Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0598
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0599
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0599Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0599Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0599Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0599Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0599Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0599Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0599Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0599Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0599
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0601
@@ -131,11 +131,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0601
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0602
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0602Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0602Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0602Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0602Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0602Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0602Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0602
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0603
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0603Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0603Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0603Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0603Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0603Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0603Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0603Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0603Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0603
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0604
@@ -147,11 +147,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0605
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0606
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0606Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0606Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0606Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0606Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0606Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0606Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0606
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0607
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0607Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0607Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0607Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0607Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0607Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0607Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0607Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0607Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0607
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0608
@@ -163,15 +163,15 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0609
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0610
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0610Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0610Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0610Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0610Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0610Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0610Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0610Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0610Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0610
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0611
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0611Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0611Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0611Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0611Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0611Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0611Slice005.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0611Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0611Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0611Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0611Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0611Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0611Slice005.rows)))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0611
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0612
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0612Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0612Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0612Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0612Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0612Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0612Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0612
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0613
@@ -179,11 +179,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0613
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0614
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0614Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0614Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0614Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0614Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0614Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0614Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0614
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0615
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0615Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0615Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0615Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0615Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0615Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0615Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0615Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0615Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0615Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0615Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0615
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0616
@@ -195,11 +195,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0617
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0618
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0618Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0618Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0618Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0618Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0618Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0618Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0618Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0618Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0618
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0619
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0619Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0619Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0619Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0619Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0619Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0619Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0619Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0619Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0619Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0619Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0619
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0620
@@ -211,11 +211,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0621
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0622
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0622Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0622Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0622Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0622Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0622Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0622Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0622
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0623
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0623Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0623Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0623Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0623Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0623Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0623Slice005.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0623Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0623Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0623Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0623Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0623Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0623Slice005.rows)))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0623
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0624
@@ -227,11 +227,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0625
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0626
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0626Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0626Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0626Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0626Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0626Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0626Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0626Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0626Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0626
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0627
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0627Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0627Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0627Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0627Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0627Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0627Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0627Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0627Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0627Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0627Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0627
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0628
@@ -243,11 +243,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0629
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0630
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0630Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0630Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0630Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0630Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0630Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0630Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0630Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0630Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0630
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0631
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0631Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0631Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0631Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0631Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0631Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0631Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0631Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0631Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0631
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0632
@@ -259,11 +259,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0633
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0634
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0634Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0634Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0634Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0634Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0634Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0634Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0634Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0634Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0634
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0635
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0635Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0635Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0635Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0635Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0635Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0635Slice005.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0635Slice006.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0635Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0635Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0635Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0635Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0635Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0635Slice005.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0635Slice006.rows))))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0635
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0636
@@ -283,7 +283,7 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0641
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0642
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0642Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0642Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0642Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0642Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0642Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0642Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0642
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0643
@@ -299,11 +299,11 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0645
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0646
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0646Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0646Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0646Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0646Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0646Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0646Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0646
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0647
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0647Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0647Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0647Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0647Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0647Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0647Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0647
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0649
@@ -315,7 +315,7 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0650
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0651
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0651Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0651Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0651Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0651Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0651Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0651Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0651
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0652
@@ -335,7 +335,7 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0655
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0656
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0656Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0656Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0656Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0656Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0656Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0656Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0656
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0658
@@ -347,7 +347,7 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0659
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0660
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0660Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0660Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0660Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0660Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0660Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0660Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0660Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0660Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0660
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0661
@@ -355,7 +355,7 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0661
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0664
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0664Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0664Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0664Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0664Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0664Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0664Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0664
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0665
@@ -364,34 +364,37 @@ end EN.Certificate.ReplayResidualRows.Merge00Part0665
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0667
 noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0667Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0667Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0667Slice002.rows
+noncomputable def joined : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0667Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0667Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0667Slice002.rows))
+theorem joined_eq : rows = joined := by
+  simp only [rows, joined, List.append_assoc]
 end EN.Certificate.ReplayResidualRows.Merge00Part0667
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0668
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0668Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0668Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0668Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0668Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0668Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0668Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0668Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0668Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0668
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0669
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0669Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0669Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0669Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0669Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0669Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0669Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0669Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0669Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0669
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0670
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0670Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0670Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0670Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0670Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0670Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0670Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0670
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0671
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0671Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0671Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0671Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0671Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0671Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0671Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0671
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0672
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0672Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0672Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0672Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0672Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0672Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0672Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0672
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0673
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0673Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0673Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0673Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0673Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0673Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0673Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0673Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0673Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0673
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0674
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0674Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0674Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0674Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0674Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0674Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0674Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0674Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0674Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0674
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0675
@@ -399,19 +402,19 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0675
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0680
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0680Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0680Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0680Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0680Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0680Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0680Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0680Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0680Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0680Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0680Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0680
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0681
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0681Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0681Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0681Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0681Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0681Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0681Slice005.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0681Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0681Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0681Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0681Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0681Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0681Slice005.rows)))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0681
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0682
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0682Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0682Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0682Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0682Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0682Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0682Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0682
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0683
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0683Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0683Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0683Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0683Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0683Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0683Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0683Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0683Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0683Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0683Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0683
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0684
@@ -419,19 +422,19 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0684
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0685
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0685Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0685Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0685Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0685Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0685Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0685Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0685Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0685Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0685Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0685Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0685
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0686
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0686Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0686Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0686Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0686Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0686Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0686Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0686Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0686Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0686
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0687
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0687Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0687Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0687Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0687Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0687Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0687Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0687Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0687Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0687
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0688
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0688Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0688Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0688Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0688Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0688Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0688Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0688Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0688Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0688Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0688Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0688
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0689
@@ -439,19 +442,19 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0689
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0690
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0690Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0690Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0690Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0690Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0690Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0690Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0690Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0690Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0690Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0690Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0690
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0691
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0691Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0691Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0691Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0691Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0691Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0691Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0691Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0691Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0691Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0691Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0691
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0692
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0692Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0692Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0692Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0692Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0692Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0692Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0692Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0692Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0692
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0693
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0693Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0693Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0693Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0693Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0693Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0693Slice005.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0693Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0693Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0693Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0693Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0693Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0693Slice005.rows)))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0693
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0694
@@ -459,19 +462,19 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0694
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0695
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0695Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0695Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0695Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0695Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0695Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0695Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0695Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0695Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0695Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0695Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0695
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0696
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0696Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0696Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0696Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0696Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0696Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0696Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0696Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0696Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0696Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0696Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0696
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0697
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0697Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0697Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0697Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0697Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0697Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0697Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0697Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0697Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0697
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0698
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0698Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0698Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0698Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0698Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0698Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0698Slice005.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0698Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0698Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0698Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0698Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0698Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0698Slice005.rows)))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0698
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0699
@@ -479,19 +482,22 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0699
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0702
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0702Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0702Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0702Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0702Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0702Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0702Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0702Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0702Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0702Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0702Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0702
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0703
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0703Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0703Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0703Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0703Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0703Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0703Slice005.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0703Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0703Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0703Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0703Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0703Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0703Slice005.rows)))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0703
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0707
 noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0707Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0707Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0707Slice002.rows
+noncomputable def joined : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0707Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0707Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0707Slice002.rows))
+theorem joined_eq : rows = joined := by
+  simp only [rows, joined, List.append_assoc]
 end EN.Certificate.ReplayResidualRows.Merge00Part0707
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0708
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0708Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0708Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0708Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0708Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0708Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0708Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0708Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0708Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0708Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0708Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0708
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0709
@@ -499,59 +505,59 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0709
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0710
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0710Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0710Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0710Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0710Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0710Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0710Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0710Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0710Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0710Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0710Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0710
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0711
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0711Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0711Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0711Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0711Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0711Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0711Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0711Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0711Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0711
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0712
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0712Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0712Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0712Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0712Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0712Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0712Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0712Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0712Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0712
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0713
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0713Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0713Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0713Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0713Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0713Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0713Slice005.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0713Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0713Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0713Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0713Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0713Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0713Slice005.rows)))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0713
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0714
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0714Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0714Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0714Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0714Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0714Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0714Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0714
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0715
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0715Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0715Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0715Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0715Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0715Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0715Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0715Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0715Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0715
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0716
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0716Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0716Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0716Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0716Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0716Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0716Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0716Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0716Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0716
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0717
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0717Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0717Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0717Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0717Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0717Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0717Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0717Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0717Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0717Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0717Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0717
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0718
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0718Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0718Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0718Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0718Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0718Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0718Slice005.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0718Slice006.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0718Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0718Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0718Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0718Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0718Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0718Slice005.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0718Slice006.rows))))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0718
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0719
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0719Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0719Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0719Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0719Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0719Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0719Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0719
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0720
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0720Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0720Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0720Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0720Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0720Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0720Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0720Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0720Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0720Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0720Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0720
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0721
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0721Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0721Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0721Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0721Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0721Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0721Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0721Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0721Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0721
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0722
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0722Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0722Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0722Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0722Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0722Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0722Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0722Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0722Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0722Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0722Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0722
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0723
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0723Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0723Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0723Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0723Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0723Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0723Slice005.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0723Slice006.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0723Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0723Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0723Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0723Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0723Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0723Slice005.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0723Slice006.rows))))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0723
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0724
@@ -564,18 +570,24 @@ end EN.Certificate.ReplayResidualRows.Merge00Part0725
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0727
 noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0727Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0727Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0727Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0727Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0727Slice004.rows
+noncomputable def joined : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0727Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0727Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0727Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0727Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0727Slice004.rows))))
+theorem joined_eq : rows = joined := by
+  simp only [rows, joined, List.append_assoc]
 end EN.Certificate.ReplayResidualRows.Merge00Part0727
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0728
 noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0728Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0728Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0728Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0728Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0728Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0728Slice005.rows
+noncomputable def joined : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0728Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0728Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0728Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0728Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0728Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0728Slice005.rows)))))
+theorem joined_eq : rows = joined := by
+  simp only [rows, joined, List.append_assoc]
 end EN.Certificate.ReplayResidualRows.Merge00Part0728
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0732
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0732Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0732Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0732Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0732Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0732Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0732Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0732
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0733
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0733Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0733Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0733Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0733Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0733Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0733Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0733Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0733Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0733Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0733Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0733
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0734
@@ -583,59 +595,59 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0734
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0735
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0735Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0735Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0735Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0735Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0735Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0735Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0735
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0736
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0736Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0736Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0736Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0736Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0736Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0736Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0736
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0737
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0737Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0737Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0737Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0737Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0737Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0737Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0737Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0737Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0737
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0738
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0738Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0738Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0738Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0738Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0738Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0738Slice005.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0738Slice006.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0738Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0738Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0738Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0738Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0738Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0738Slice005.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0738Slice006.rows))))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0738
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0739
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0739Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0739Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0739Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0739Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0739Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0739Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0739
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0740
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0740Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0740Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0740Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0740Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0740Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0740Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0740Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0740Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0740Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0740Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0740
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0741
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0741Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0741Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0741Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0741Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0741Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0741Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0741Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0741Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0741
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0742
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0742Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0742Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0742Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0742Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0742Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0742Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0742Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0742Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0742Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0742Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0742
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0743
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0743Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0743Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0743Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0743Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0743Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0743Slice005.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0743Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0743Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0743Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0743Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0743Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0743Slice005.rows)))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0743
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0744
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0744Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0744Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0744Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0744Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0744Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0744Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0744
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0745
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0745Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0745Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0745Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0745Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0745Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0745Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0745Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0745Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0745Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0745Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0745
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0746
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0746Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0746Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0746Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0746Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0746Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0746Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0746Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0746Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0746
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0747
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0747Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0747Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0747Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0747Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0747Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0747Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0747
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0748
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0748Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0748Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0748Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0748Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0748Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0748Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0748Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0748Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0748
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0749
@@ -667,7 +679,7 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0764Slice002
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0765
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0765Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0765Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0765Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0765Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0765Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0765Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0765Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0765Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0765Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0765Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0765
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0777
@@ -771,23 +783,23 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0923
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0924
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0924Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0924Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0924Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0924Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0924Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0924Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0924
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0925
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0925Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0925Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0925Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0925Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0925Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0925Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0925Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0925Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0925
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0926
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0926Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0926Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0926Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0926Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0926Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0926Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0926
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0927
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0927Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0927Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0927Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0927Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0927Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0927Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0927Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0927Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0927
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0928
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0928Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0928Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0928Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0928Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0928Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0928Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0928Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0928Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0928
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0929
@@ -903,27 +915,27 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0937Slice020
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0946
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0946Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0946Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0946Slice002.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0946Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0946Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0946Slice002.rows))
 end EN.Certificate.ReplayResidualRows.Merge00Part0946
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0947
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0947Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0947Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0947Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0947Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0947Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0947Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0947Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0947Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0947
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0948
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0948Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0948Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0948Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0948Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0948Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0948Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0948Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0948Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0948
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0949
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0949Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0949Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0949Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0949Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0949Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0949Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0949Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0949Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0949
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0950
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0950Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0950Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0950Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0950Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0950Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0950Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0950Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0950Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0950
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0951
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0951Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0951Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0951Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0951Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0951Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0951Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0951Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0951Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0951
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0952Slice000
@@ -1019,35 +1031,38 @@ noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRow
 end EN.Certificate.ReplayResidualRows.Merge00Part0952Slice022
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0956
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0956Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0956Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0956Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0956Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0956Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0956Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0956Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0956Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0956
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0957
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0957Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0957Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0957Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0957Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0957Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0957Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0957Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0957Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0957
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0958
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0958Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0958Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0958Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0958Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0958Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0958Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0958Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0958Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0958
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0959
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0959Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0959Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0959Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0959Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0959Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0959Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0959Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0959Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0959
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0960
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0960Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0960Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0960Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0960Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0960Slice004.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0960Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0960Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0960Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0960Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0960Slice004.rows))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0960
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0961
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0961Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0961Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0961Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0961Slice003.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0961Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0961Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0961Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0961Slice003.rows)))
 end EN.Certificate.ReplayResidualRows.Merge00Part0961
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0962
 noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0962Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0962Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0962Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0962Slice003.rows
+noncomputable def joined : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0962Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0962Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0962Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0962Slice003.rows)))
+theorem joined_eq : rows = joined := by
+  simp only [rows, joined, List.append_assoc]
 end EN.Certificate.ReplayResidualRows.Merge00Part0962
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0966
-noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0966Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice005.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice006.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice007.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice008.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice009.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice010.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice011.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice012.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice013.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice014.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice015.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice016.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice017.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice018.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice019.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0966Slice020.rows
+noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0966Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice005.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice006.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice007.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice008.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice009.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice010.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice011.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice012.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice013.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice014.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice015.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice016.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice017.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice018.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice019.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0966Slice020.rows))))))))))))))))))))
 end EN.Certificate.ReplayResidualRows.Merge00Part0966
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0970Slice000
@@ -1080,6 +1095,9 @@ end EN.Certificate.ReplayResidualRows.Merge00Part0970Slice006
 
 namespace EN.Certificate.ReplayResidualRows.Merge00Part0977
 noncomputable def rows : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0977Slice000.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice001.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice002.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice003.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice004.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice005.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice006.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice007.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice008.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice009.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice010.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice011.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice012.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice013.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice014.rows ++ EN.Certificate.ReplayResidualRows.Merge00Part0977Slice015.rows
+noncomputable def joined : Program.ReplayTerms := EN.Certificate.ReplayResidualRows.Merge00Part0977Slice000.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice001.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice002.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice003.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice004.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice005.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice006.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice007.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice008.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice009.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice010.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice011.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice012.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice013.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice014.rows ++ (EN.Certificate.ReplayResidualRows.Merge00Part0977Slice015.rows)))))))))))))))
+theorem joined_eq : rows = joined := by
+  simp only [rows, joined, List.append_assoc]
 end EN.Certificate.ReplayResidualRows.Merge00Part0977
 
 namespace EN.Certificate.ReplayResidualRows.Merge01Part0037

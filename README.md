@@ -6,7 +6,7 @@ Ramon I. Garcia, Bernard Lidický and Abhishek Methuku. The formal target for
 Theorem 1.2 is `EN.ErdosNesetrilLarge` and the proof is `EN.erdosNesetrilLarge`.
 Both theorems use the weighted inequality in Proposition 3.5.
 
-This revision separates the arithmetic of the certificate from the graph proofs.
+The certificate uses separate arithmetic and graph proofs. This revision reduces repeated list traversal and checks relabelled edges directly.
 The mathematical statements and the graph argument are unchanged.
 The [proof guide](#following-the-proof) identifies the Lean declarations for each section.
 
@@ -90,10 +90,12 @@ verify the new signature against the challenge. They also support
 comparing the complete exports and auditing their axiom closure. These
 checks do not give an independent Palomar kernel verdict.
 
-Preflight 20 for [the preceding revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/29785bf5f2008f8bf49ad281fd95be8777daf11b) reached
+Preflight 20 for [this earlier revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/29785bf5f2008f8bf49ad281fd95be8777daf11b) reached
 the 19,800-second limit during the solution build. The report contains no
-kernel verdict. The local checks here cover the revised proof. Its runtime
-and acceptance on Palomar remain open.
+kernel verdict. Preflight 21 used [the revision immediately before this one](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/59bd3969acb921555235a5cd993edf9da34dca8f).
+The checks for the present revision cover the local Lean build, comparison of
+the compiled declarations, axiom dependencies and local kernel replay of
+every affected module. A hosted preflight must be assessed at its own commit.
 
 ### Checking the coefficient tables
 
@@ -159,7 +161,7 @@ There is a representation difference. In 70 retained lists the Lean data keep re
 
 ## Changes for verification
 
-The solution and its imports cover 2,179 project modules. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source across all packages has 9,961 lines.
+The solution and its imports cover 2,180 project modules. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source across all packages has 9,961 lines.
 
 * The certificate uses compact degree evidence, ordered equality checks for degree terms, packed orbit indices, checked action images and balanced page lookups.
 * Representative and coordinate witnesses are batched, including the expanded flag pages. Coefficient merges use checked instructions, shared length proofs and indexed access to short slices.
@@ -180,7 +182,10 @@ The solution and its imports cover 2,179 project modules. The other three module
 * The route proofs use subtraction monotonicity and the addition identity for a natural difference. When the index starts at zero the upper-triangle condition already implies the required bound.
 * For 96 blocks, 66,924 gluing cells use 6,617 templates. Lean checks the common unmarked computation once per template. The proof for each cell checks the flag shapes, both marks and the relabelling. The 47 files that already shared this work keep their existing checks.
 * The mask reader replaces 82,226 occurrences of explicit permutations with references to checked moves. The moves carry proofs of validity and of the action on the source mask.
-* Within 68 degree batches, 12,736 repeated patterns refer to the first construction and its size bound. For moves with zero leaves, `edgeTest_eq` proves that comparing the two oriented edge numbers gives the same result as constructing the relabelled pattern and testing the original fields.
+* Within 68 degree batches, 12,736 repeated patterns refer to the first construction and its size bound. The tests use the two oriented edge numbers together with the vertex count, destination mask and leaf vector. The lemma `DirectMarks.check_eq` proves equality with the original test for every checked move. The same test applies to the flag templates.
+* For 1,982 lists of coefficient pages, we associate concatenation to the right. This avoids copying each growing prefix. At 102 boundaries other proofs still use the earlier grouping. The lemmas `joined_eq` identify those lists by associativity, preserving the order of the entries.
+* For 4,258 matrix rows the kernel compares each complete row with the concatenation of its original pieces. Each comparison uses `StreamRow.read_slice`. This replaces 19,434 separate lemmas while retaining every coefficient and its position.
+* Blocks 109 and 111 obtain the image of a column from the already verified table of action images. The lemmas `packedColumn_eq` prove agreement with applying the original sequence of permutations.
 
 These changes reduce repeated work. They do not establish a wall-clock runtime for the complete comparator. The Lean toolchain, Mathlib revision, challenge, solution statement and permitted axioms are unchanged.
 
