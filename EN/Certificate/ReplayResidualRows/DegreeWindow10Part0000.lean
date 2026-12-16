@@ -1,20 +1,12 @@
 module
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice087
 public import EN.Certificate.ReplayStagedMerge
-
-
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice038
-
-
-
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000FoldSplitSteps000To005
-
-
 public import EN.Certificate.ReplayResidualCoverage
 public import EN.Certificate.ReplayDataTransfer
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000DataParentLink
 public import EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice087Signs
-
 
 @[expose] public section
 
@@ -34,7 +26,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 8 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -58,7 +49,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -80,7 +70,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -106,7 +95,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -128,7 +116,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -152,7 +139,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -174,7 +160,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 14 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -198,7 +183,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 8 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -220,7 +204,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -244,7 +227,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -266,7 +248,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -294,7 +275,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -316,7 +296,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 50 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -342,7 +321,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -364,7 +342,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -388,7 +365,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -410,7 +386,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -434,7 +409,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -456,7 +430,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -480,7 +453,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -502,7 +474,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 3 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -526,7 +497,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -553,7 +523,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -578,7 +547,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 17 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -600,7 +568,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 11 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -624,7 +591,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 15 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -646,7 +612,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 12 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -670,7 +635,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -693,7 +657,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -715,7 +678,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -742,7 +704,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -764,7 +725,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 34 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -788,7 +748,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -815,7 +774,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -840,7 +798,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -862,7 +819,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -886,7 +842,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -908,7 +863,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -932,7 +886,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -955,7 +908,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -977,7 +929,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1004,7 +955,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1026,7 +976,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1053,7 +1002,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1075,7 +1023,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1103,7 +1050,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1128,7 +1074,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1150,7 +1095,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1174,7 +1118,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1196,7 +1139,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1220,7 +1162,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1243,7 +1184,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1265,7 +1205,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1292,7 +1231,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1314,7 +1252,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1341,7 +1278,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1363,7 +1299,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1391,7 +1326,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1416,7 +1350,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1438,7 +1371,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1462,7 +1394,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1484,7 +1415,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1508,7 +1438,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1530,7 +1459,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1554,7 +1482,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1576,7 +1503,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1600,7 +1526,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 13 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1626,7 +1551,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1648,7 +1572,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1676,7 +1599,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1701,7 +1623,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1723,7 +1644,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1747,7 +1667,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1769,7 +1688,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1793,7 +1711,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1815,7 +1732,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1839,7 +1755,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1861,7 +1776,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1888,7 +1802,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1911,7 +1824,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1933,7 +1845,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -1960,7 +1871,6 @@ theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
 
@@ -1982,7 +1892,6 @@ theorem signs : replayResidualOK ReplayPentagon.isPentagon rows = true := by
 theorem count : rows.length = 512 := by decide +kernel
 
 theorem zeroCount : (rows.countP fun row => row.2 == 0) = 0 := by decide +kernel
-
 
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   decide +kernel
@@ -2028,7 +1937,6 @@ namespace EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def source : ReplayTerms := EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000.source ++ EN.Certificate.ReplayResidualRows.Merge09Part0001.source
 
@@ -2339,7 +2247,6 @@ theorem zeroCount : (rows.countP fun row => row.2 == 0) = 259 := by
     EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice092.zeroCount,
     EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice093.zeroCount, Nat.reduceAdd]
 
-
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   simp only [rows, List.map_append, List.append_assoc]
   exact replayKeysDescending_append _ _ EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000.sorted
@@ -2436,7 +2343,6 @@ theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
     (replayKeysDescending_append _ _ EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice091.sorted
     (replayKeysDescending_append _ _ EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice092.sorted
     (EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice093.sorted) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
-
 
 end EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000
 end

@@ -6,7 +6,7 @@ Ramon I. Garcia, Bernard Lidický and Abhishek Methuku. The formal target for
 Theorem 1.2 is `EN.ErdosNesetrilLarge` and the proof is `EN.erdosNesetrilLarge`.
 Both theorems use the weighted inequality in Proposition 3.5.
 
-This revision aligns the universe parameter of Theorem 1.2 with the standalone challenge.
+This revision separates the arithmetic of the certificate from the graph proofs.
 The mathematical statements and the graph argument are unchanged.
 The [proof guide](#following-the-proof) identifies the Lean declarations for each section.
 
@@ -42,6 +42,8 @@ python3 paper-checks/check_statement.py
 lake exe cache get
 lake --fail-fast build ENPalomar.Challenge ENPalomar.Solution EN
 python3 paper-checks/check_statement.py --mode signature
+python3 paper-checks/check_degree.py
+python3 paper-checks/check_literals.py
 ```
 
 ### The complete set of results
@@ -88,6 +90,37 @@ verify the new signature against the challenge. They also support
 comparing the complete exports and auditing their axiom closure. These
 checks do not give an independent Palomar kernel verdict.
 
+Preflight 20 for [the preceding revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/29785bf5f2008f8bf49ad281fd95be8777daf11b) reached
+the 19,800-second limit during the solution build. The report contains no
+kernel verdict. The local checks here cover the revised proof. Its runtime
+and acceptance on Palomar remain open.
+
+### Checking the coefficient tables
+
+The `ENReplay.Numeric` modules contain the input and output tables and the
+arithmetic equalities. The graph proofs can use these equalities after the
+arithmetic is checked. In 4,548 merges, one instruction sequence replaces a
+series of checks on short slices. A further 5,300 merges use the same format.
+The largest merges retain the previous bounded checks.
+
+Each instruction takes a term from one input or requests a sum of the two
+leading coefficients. A sum requires equality of the actual pattern keys.
+If the key test fails, the remaining lists are concatenated. An exhausted
+program also preserves both remaining lists. The lemmas `Program.value` and
+`Program.support` in `ENReplay.ProgramSound` prove the coefficient identity
+and preservation of the key set for every program. Lean separately checks
+the resulting list against each specified output. These proofs impose
+no trust requirement on the generator of the instructions.
+
+In `ENReplay.RunCollect`, a merge uses recursion on a natural number that
+bounds the number of steps. The proof that sorting gives a permutation
+holds for an arbitrary comparison and bound. In 8,654 degree rows, the
+negative terms are listed in witness order so the checker can compare them
+directly. Equal negative terms may occur several times. A further 1,310
+rows refer to the terms of earlier rows while retaining their own weights.
+The [degree audit](paper-checks/check_degree.py) checks the weights and all
+signed key multiplicities in the 18,232 rows against the previous revision.
+
 ### Certificate partitions
 
 In 35 long partitions of the certificate, each split now attaches its first
@@ -126,9 +159,9 @@ There is a representation difference. In 70 retained lists the Lean data keep re
 
 ## Changes for verification
 
-The solution and its imports cover 2,492 project modules. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source has 9,342 lines.
+The solution and its imports cover 2,179 project modules. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source across all packages has 9,961 lines.
 
-* The certificate uses compact degree evidence, equality proofs for ordered and collected term lists, packed orbit indices, checked action images and balanced page lookups.
+* The certificate uses compact degree evidence, ordered equality checks for degree terms, packed orbit indices, checked action images and balanced page lookups.
 * Representative and coordinate witnesses are batched, including the expanded flag pages. Coefficient merges use checked instructions, shared length proofs and indexed access to short slices.
 * The new assembly removes the zero blocks. The ordering calculation skips the leaf fold for seven active vertices. The merge still checks equality of the actual keys before adding coefficients.
 * The literal reader constructs reduced fractions directly with checked proofs of coprimality and nonzero denominator. Unreduced inputs still use `mkRat`. The pattern equality procedure checks the mask and marks before comparing the remaining fields, with `samePattern_iff` proving the equivalence.
@@ -142,7 +175,7 @@ The solution and its imports cover 2,492 project modules. The other three module
 * Each large matrix batch checks up to 64 rows at once. The lemma `squareRowsFrom_subtile` recovers the original 1,119 row groups, including the short final groups. The same integer base, bounds, column encodings and outer products are used.
 * The seven-vertex catalogue reads the verified mask table directly for the head bounds. During automorphism enumeration, equal vertex colours restrict the next image. The lemmas `prefix_step` and `prefix_perm` prove that the incremental checks imply injectivity and preservation of adjacency. The converse is proved by following each automorphism through the search.
 * The action on the root already preserves root adjacency. The lemma `recoverRootEdges` combines this with the checks on every edge incident with an extension vertex. Connectivity search stops at a fixed point, and the inverse test uses finiteness to derive the second inverse law.
-* Canonical keys use a common membership proof. The ordered coefficient tables reuse 1,195 pages with 597,714 entries. Each reference points to an identical literal. Grouping related coefficient and residual checks puts 476 earlier modules into 206 files. The longest chain ending at the solution has 79 modules.
+* Canonical keys use a common membership proof. The ordered coefficient tables reuse 1,195 pages with 597,714 entries. Each reference points to an identical literal. Grouping related proofs after separating out the arithmetic puts 558 modules into 233 files.
 * For 3,496 rows the reader constructs both the list of output keys and its relabelling witnesses from verified indices. All 286,500 occurrences come from the original gluing data. The checker verifies the resulting gluing at every required position.
 * The route proofs use subtraction monotonicity and the addition identity for a natural difference. When the index starts at zero the upper-triangle condition already implies the required bound.
 * For 96 blocks, 66,924 gluing cells use 6,617 templates. Lean checks the common unmarked computation once per template. The proof for each cell checks the flag shapes, both marks and the relabelling. The 47 files that already shared this work keep their existing checks.

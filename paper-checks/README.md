@@ -67,3 +67,17 @@ lake env lean "$d/Rationals.lean"
 ## Flag checks
 
 For each of the 8,241 marks, `CheckedGluingMark.shape_eq` checks the cached triple against the flag itself. The lemma `checkedMarkGluingCellOK_sound` uses this equality to recover the original hypotheses. See `EN.Certificate.ReplayGluingTemplateMarks`. The additional test in `EN.Certificate.ReplayRepresentativeBuilders` requires a vector of seven zeros at level five. The lemma `PageWitness.testedLeaves_eq` proves that in this case the relabelled leaf vector is the same vector. Every other input uses the general leaf calculation.
+
+
+## Degree rows in the Lean sources
+
+After fetching dependencies, run `python3 paper-checks/check_degree.py`.
+The check also works in the bundled source directory. It reads the 18,232
+degree rows in numerical order and resolves references within each batch.
+For each row it records the exact numerator and denominator, then the
+integer coefficient of each key in increasing key order. A key occurring
+several times contributes the sum of its coefficients, even if this sum
+is zero. The digest was computed on the 71 degree files pinned by
+[the previous project revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/29785bf5f2008f8bf49ad281fd95be8777daf11b).
+The audit is a check on the representation. Lean proves the individual
+degree identities and the final coefficient calculation.

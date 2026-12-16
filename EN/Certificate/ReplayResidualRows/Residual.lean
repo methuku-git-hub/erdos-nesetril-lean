@@ -11,7 +11,6 @@ namespace EN.Certificate.ReplayResidualRows.Residual
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
 
-
 universe u
 
 abbrev rows := EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000.rows

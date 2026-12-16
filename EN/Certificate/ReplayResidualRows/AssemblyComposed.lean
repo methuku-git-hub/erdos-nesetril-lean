@@ -15,7 +15,6 @@ public import EN.Certificate.ReplayCertifiedSupport.Block338
 public import EN.Certificate.ReplayCertifiedSupport.Block346
 public import EN.Main
 public import EN.Certificate.ReplayResidualRows.AssemblyComposedSource
-public import EN.Certificate.ReplayResidualRows.AssemblyComposedDegree
 public import EN.Certificate.ReplayCertifiedSupport.Objective
 
 @[expose] public section
@@ -1965,7 +1964,6 @@ theorem page013_support : ReplayCanonicalSupport (page013.flatMap (fun (q, rows)
 
 noncomputable def page014 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block115.terms)]
-
 
 theorem page014_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1533 8 = page014.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   have hEntries : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.windowEntries EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1533 8 = [
@@ -4009,7 +4007,6 @@ noncomputable def page042 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block342.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block343.terms)]
 
-
 theorem page042_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1941 8 = page042.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   have hEntries : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.windowEntries EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1941 8 = [
       EN.Certificate.ReplayResidualRows.BlockSource336.source,
@@ -4050,7 +4047,6 @@ noncomputable def page043 : List (ℚ × ReplayTerms) := [
   (1, EN.Certificate.ReplayVerifiedBlock.Block348.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block349.terms),
   (1, EN.Certificate.ReplayVerifiedBlock.Block350.terms)]
-
 
 theorem page043_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1949 7 = page043.flatMap (fun (q, rows) => scaleReplayTerms q rows) := by
   have hEntries : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.windowEntries EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1949 7 = [

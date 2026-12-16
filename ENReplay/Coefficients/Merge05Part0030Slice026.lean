@@ -1,5 +1,4 @@
 module
-
 meta import ENReplay.ReplayLiteral
 public import EN.Certificate.ReplayResidualRows.Merge04Part0060
 public import ENReplay.Coefficients.Merge02Part0233
@@ -17,7 +16,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice026
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage026.rows
 
@@ -118,7 +116,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 9936).take 445) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice019.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice020.rows).drop 208).take 445 := by
@@ -168,8 +165,6 @@ theorem checked : mergeCollected replayPatternDescending 957
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice026
 end
 
@@ -178,7 +173,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice027
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage027.rows
 
@@ -279,7 +273,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 10381).take 297) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice020.rows).drop 141).take 297 := by
@@ -330,8 +323,6 @@ theorem checked : mergeCollected replayPatternDescending 809
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice027
 end
 
@@ -340,7 +331,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice028
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage028.rows
 
@@ -441,7 +431,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 10678).take 102) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice020.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice021.rows).drop 438).take 102 := by
@@ -491,8 +480,6 @@ theorem checked : mergeCollected replayPatternDescending 614
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice028
 end
 
@@ -501,7 +488,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice029
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage029.rows
 
@@ -602,7 +588,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 10780).take 185) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice021.rows).drop 28).take 185 := by
@@ -653,8 +638,6 @@ theorem checked : mergeCollected replayPatternDescending 697
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice029
 end
 
@@ -663,7 +646,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice030
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage030.rows
 
@@ -764,7 +746,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 10965).take 82) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice021.rows).drop 213).take 82 := by
@@ -815,8 +796,6 @@ theorem checked : mergeCollected replayPatternDescending 594
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice030
 end
 
@@ -825,7 +804,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice031
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage031.rows
 
@@ -926,7 +904,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 11047).take 363) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice021.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice022.rows).drop 295).take 363 := by
@@ -976,8 +953,6 @@ theorem checked : mergeCollected replayPatternDescending 875
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice031
 end
 
@@ -986,7 +961,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice032
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage032.rows
 
@@ -1087,7 +1061,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 11410).take 306) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice022.rows).drop 146).take 306 := by
@@ -1138,8 +1111,6 @@ theorem checked : mergeCollected replayPatternDescending 818
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice032
 end
 
@@ -1148,7 +1119,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice033
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage033.rows
 
@@ -1249,7 +1219,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 11716).take 275) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice022.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice023.rows).drop 452).take 275 := by
@@ -1299,8 +1268,6 @@ theorem checked : mergeCollected replayPatternDescending 787
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice033
 end
 
@@ -1309,7 +1276,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice034
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage034.rows
 
@@ -1410,7 +1376,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 11991).take 224) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice023.rows).drop 215).take 224 := by
@@ -1461,8 +1426,6 @@ theorem checked : mergeCollected replayPatternDescending 736
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice034
 end
 
@@ -1471,7 +1434,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice035
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage035.rows
 
@@ -1572,7 +1534,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 12215).take 223) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice023.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice024.rows).drop 439).take 223 := by
@@ -1622,8 +1583,6 @@ theorem checked : mergeCollected replayPatternDescending 735
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice035
 end
 
@@ -1632,7 +1591,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice036
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage036.rows
 
@@ -1733,7 +1691,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 12438).take 214) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice024.rows).drop 150).take 214 := by
@@ -1784,8 +1741,6 @@ theorem checked : mergeCollected replayPatternDescending 726
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice036
 end
 end
@@ -1797,7 +1752,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice037
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage037.rows
 
@@ -1898,7 +1852,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 12652).take 164) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice024.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice025.rows).drop 364).take 164 := by
@@ -1948,8 +1901,6 @@ theorem checked : mergeCollected replayPatternDescending 676
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice037
 end
 
@@ -1958,7 +1909,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice038
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage038.rows
 
@@ -2059,7 +2009,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 12816).take 102) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice025.rows).drop 16).take 102 := by
@@ -2110,8 +2059,6 @@ theorem checked : mergeCollected replayPatternDescending 614
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice038
 end
 
@@ -2120,7 +2067,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice039
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage039.rows
 
@@ -2226,8 +2172,6 @@ theorem checked : mergeCollected replayPatternDescending 512
   rw [leftWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice039
 end
 
@@ -2236,7 +2180,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice040
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage040.rows
 
@@ -2337,7 +2280,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 12918).take 266) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice025.rows).drop 118).take 266 := by
@@ -2388,8 +2330,6 @@ theorem checked : mergeCollected replayPatternDescending 778
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice040
 end
 
@@ -2398,7 +2338,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice041
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage041.rows
 
@@ -2499,7 +2438,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 13184).take 257) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice025.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice026.rows).drop 384).take 257 := by
@@ -2549,8 +2487,6 @@ theorem checked : mergeCollected replayPatternDescending 769
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice041
 end
 
@@ -2559,7 +2495,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice042
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage042.rows
 
@@ -2660,7 +2595,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 13441).take 108) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice026.rows).drop 129).take 108 := by
@@ -2711,8 +2645,6 @@ theorem checked : mergeCollected replayPatternDescending 620
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice042
 end
 
@@ -2721,7 +2653,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice043
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage043.rows
 
@@ -2822,7 +2753,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 13549).take 96) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice026.rows).drop 237).take 96 := by
@@ -2873,8 +2803,6 @@ theorem checked : mergeCollected replayPatternDescending 608
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice043
 end
 
@@ -2883,7 +2811,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice044
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage044.rows
 
@@ -2984,7 +2911,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 13645).take 57) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice026.rows).drop 333).take 57 := by
@@ -3035,8 +2961,6 @@ theorem checked : mergeCollected replayPatternDescending 569
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice044
 end
 
@@ -3045,7 +2969,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice045
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage045.rows
 
@@ -3146,7 +3069,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 13702).take 67) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice026.rows).drop 390).take 67 := by
@@ -3197,8 +3119,6 @@ theorem checked : mergeCollected replayPatternDescending 579
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice045
 end
 
@@ -3207,7 +3127,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice046
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage046.rows
 
@@ -3308,7 +3227,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 13769).take 205) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice026.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice027.rows).drop 457).take 205 := by
@@ -3358,8 +3276,6 @@ theorem checked : mergeCollected replayPatternDescending 717
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice046
 end
 
@@ -3368,7 +3284,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice047
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage047.rows
 
@@ -3469,7 +3384,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 13974).take 171) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice027.rows).drop 150).take 171 := by
@@ -3520,8 +3434,6 @@ theorem checked : mergeCollected replayPatternDescending 683
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice047
 end
 end
@@ -3533,7 +3445,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice048
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage048.rows
 
@@ -3634,7 +3545,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 14145).take 236) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice027.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice028.rows).drop 321).take 236 := by
@@ -3684,8 +3594,6 @@ theorem checked : mergeCollected replayPatternDescending 748
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice048
 end
 
@@ -3694,7 +3602,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice049
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage049.rows
 
@@ -3795,7 +3702,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 14381).take 167) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice028.rows).drop 45).take 167 := by
@@ -3846,8 +3752,6 @@ theorem checked : mergeCollected replayPatternDescending 679
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice049
 end
 
@@ -3856,7 +3760,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice050
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage050.rows
 
@@ -3957,7 +3860,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 14548).take 37) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice028.rows).drop 212).take 37 := by
@@ -4008,8 +3910,6 @@ theorem checked : mergeCollected replayPatternDescending 549
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice050
 end
 
@@ -4018,7 +3918,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice051
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage051.rows
 
@@ -4119,7 +4018,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 14585).take 264) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice028.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice029.rows).drop 249).take 264 := by
@@ -4169,8 +4067,6 @@ theorem checked : mergeCollected replayPatternDescending 776
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice051
 end
 
@@ -4179,7 +4075,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice052
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage052.rows
 
@@ -4280,7 +4175,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 14849).take 234) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice029.rows).drop 1).take 234 := by
@@ -4331,8 +4225,6 @@ theorem checked : mergeCollected replayPatternDescending 746
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice052
 end
 
@@ -4341,7 +4233,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice053
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage053.rows
 
@@ -4442,7 +4333,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 15083).take 86) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice029.rows).drop 235).take 86 := by
@@ -4493,8 +4383,6 @@ theorem checked : mergeCollected replayPatternDescending 598
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice053
 end
 
@@ -4503,7 +4391,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice054
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage054.rows
 
@@ -4604,7 +4491,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 15169).take 187) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice029.rows).drop 321).take 187 := by
@@ -4655,8 +4541,6 @@ theorem checked : mergeCollected replayPatternDescending 699
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice054
 end
 
@@ -4665,7 +4549,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice055
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage055.rows
 
@@ -4766,7 +4649,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 15356).take 85) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice029.rows ++ EN.Certificate.ReplayResidualRows.Merge01Part0488Slice030.rows).drop 508).take 85 := by
@@ -4816,8 +4698,6 @@ theorem checked : mergeCollected replayPatternDescending 597
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice055
 end
 
@@ -4826,7 +4706,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice056
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage056.rows
 
@@ -4927,7 +4806,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 15441).take 69) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice030.rows).drop 81).take 69 := by
@@ -4978,8 +4856,6 @@ theorem checked : mergeCollected replayPatternDescending 581
   rw [leftWindow, rightWindow]
   decide +kernel
 
-
-
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice056
 end
 
@@ -4988,7 +4864,6 @@ namespace EN.Certificate.ReplayResidualRows.Merge05Part0030Slice057
 
 set_option maxRecDepth 150000
 set_option maxHeartbeats 80000000
-
 
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge05Part0030DataPage057.rows
 
@@ -5089,7 +4964,6 @@ private theorem leftWindow :
     EN.Certificate.ReplayResidualRows.Merge04Part0060Slice090.rows
   exact PrefixCheckMain.finish h
 
-
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 15510).take 53) =
       ((EN.Certificate.ReplayResidualRows.Merge01Part0488Slice030.rows).drop 150).take 53 := by
@@ -5139,8 +5013,6 @@ theorem checked : mergeCollected replayPatternDescending 565
     ((EN.Certificate.ReplayResidualRows.Merge04Part0060.rows.drop 29090).take 512) ((EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.drop 15510).take 53) = rows := by
   rw [leftWindow, rightWindow]
   decide +kernel
-
-
 
 end EN.Certificate.ReplayResidualRows.Merge05Part0030Slice057
 end

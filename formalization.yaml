@@ -63,11 +63,11 @@ review:
   status: agent-reviewed
   reviewers: []
   notes: >-
-    Lean checked the complete solution and EN target locally. The four listed
-    declarations use only the permitted axioms. Preflight 19 built the solution
-    and then rejected a mismatch in the name of the theorem universe parameter.
-    The solution now infers the same parameter as the unchanged challenge.
-    The local Lake statement comparison passed.
+    The revised certificate separates coefficient calculations from graph
+    proofs. The local build of the challenge, solution and EN target passed.
+    Lean reported only the three permitted axioms. The local comparison
+    checked the compiled declaration and its dependencies. Preflight 20
+    timed out while building the previous solution.
 alignment:
   namespace: EN
   statements:

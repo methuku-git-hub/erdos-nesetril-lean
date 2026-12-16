@@ -1,10 +1,9 @@
 module
-public import EN.Certificate.ReplayResidualRows.Merge07Part0006DataTable
-public import EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable
+public import ENReplay.Coefficients.Merge09Part0001Slice071
+public import EN.Certificate.ReplayResidualRows.Merge07Part0007DataPage024
 public import ENReplay.Coefficients.Merge08Part0003Slice015
 public import EN.Certificate.ReplayResidualRows.Merge08Part0003FoldSplitSteps022To029
 public import EN.Certificate.ReplayResidualRows.Merge09Part0001DataTable
-public import ENReplay.Coefficients.Merge09Part0001Slice071
 public import EN.Certificate.ReplayResidualRows.Merge09Part0001FoldSplitSteps022To029
 
 @[expose] public section
