@@ -6,7 +6,7 @@ Ramon I. Garcia, Bernard Lidický and Abhishek Methuku. The formal target for
 Theorem 1.2 is `EN.ErdosNesetrilLarge` and the proof is `EN.erdosNesetrilLarge`.
 Both theorems use the weighted inequality in Proposition 3.5.
 
-The certificate uses separate arithmetic and graph proofs. This revision reduces repeated list traversal and checks relabelled edges directly.
+The certificate uses separate arithmetic and graph proofs. This revision checks entire gluing rows in one pass and reuses the action of each permutation on pairs.
 The mathematical statements and the graph argument are unchanged.
 The [proof guide](#following-the-proof) identifies the Lean declarations for each section.
 
@@ -92,10 +92,11 @@ checks do not give an independent Palomar kernel verdict.
 
 Preflight 20 for [this earlier revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/29785bf5f2008f8bf49ad281fd95be8777daf11b) reached
 the 19,800-second limit during the solution build. The report contains no
-kernel verdict. Preflight 21 used [the revision immediately before this one](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/59bd3969acb921555235a5cd993edf9da34dca8f).
+kernel verdict. Preflight 21 reached the same limit on [this revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/59bd3969acb921555235a5cd993edf9da34dca8f).
+Preflight 22 used [the preceding revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/c69d79dba01ea2e37ee5b7c4a1749c86e87d544a).
 The checks for the present revision cover the local Lean build, comparison of
 the compiled declarations, axiom dependencies and local kernel replay of
-every affected module. A hosted preflight must be assessed at its own commit.
+all 2,186 proof modules. A hosted preflight must be assessed at its own commit.
 
 ### Checking the coefficient tables
 
@@ -161,7 +162,7 @@ There is a representation difference. In 70 retained lists the Lean data keep re
 
 ## Changes for verification
 
-The solution and its imports cover 2,180 project modules. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source across all packages has 9,961 lines.
+The solution and its imports cover 2,184 project modules. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source across all packages has 9,961 lines.
 
 * The certificate uses compact degree evidence, ordered equality checks for degree terms, packed orbit indices, checked action images and balanced page lookups.
 * Representative and coordinate witnesses are batched, including the expanded flag pages. Coefficient merges use checked instructions, shared length proofs and indexed access to short slices.
@@ -186,6 +187,10 @@ The solution and its imports cover 2,180 project modules. The other three module
 * For 1,982 lists of coefficient pages, we associate concatenation to the right. This avoids copying each growing prefix. At 102 boundaries other proofs still use the earlier grouping. The lemmas `joined_eq` identify those lists by associativity, preserving the order of the entries.
 * For 4,258 matrix rows the kernel compares each complete row with the concatenation of its original pieces. Each comparison uses `StreamRow.read_slice`. This replaces 19,434 separate lemmas while retaining every coefficient and its position.
 * Blocks 109 and 111 obtain the image of a column from the already verified table of action images. The lemmas `packedColumn_eq` prove agreement with applying the original sequence of permutations.
+* In 3,455 gluing rows, `FastGluing.row` checks the required columns together. It also proves equality with the original ordered list of keys. Block 15 uses the same argument for 35 further rows after proving the connectivity condition for its root.
+* For 6,309 representatives, `FastRepresentative.make` shares the unmarked gluing among pairs of flags with the same shapes. Each representative still checks both marked edges and the leaf counts.
+* Across the degree and flag proofs, 44,759 graph relabellings use 3,024 verified actions on pairs. The check on each source and destination mask remains in the proof.
+* In 24 blocks the proof verifies the images of all columns for each distinct sequence of generators. It verifies the sequence assigned to each row separately. The resulting lookup agrees with the original orbit calculation.
 
 These changes reduce repeated work. They do not establish a wall-clock runtime for the complete comparator. The Lean toolchain, Mathlib revision, challenge, solution statement and permitted axioms are unchanged.
 

@@ -63,11 +63,13 @@ review:
   status: agent-reviewed
   reviewers: []
   notes: >-
-    The certificate uses right-associated lists of coefficient pages,
-    whole-row equality proofs and verified tests of marked edges. The local build of the challenge, solution and EN target passed.
-    Lean reported only the three permitted axioms. The local comparison
-    checked the compiled declaration and its dependencies. Each changed module and each module depending on it passed
-    local kernel replay. Hosted preflight 21 tested the predecessor of this revision.
+    The certificate checks gluing rows in one pass and reuses verified
+    actions on pairs and columns. The challenge, solution and EN target
+    built locally. The compiled statement and proof dependencies passed
+    local comparison and axiom checks with only the three permitted axioms.
+    All 2,186 proof modules passed a fresh local kernel replay, including
+    the 861 rebuilt modules affected by the changes.
+    Hosted preflight 22 used the preceding revision.
 alignment:
   namespace: EN
   statements:
