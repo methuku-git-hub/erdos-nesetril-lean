@@ -6,7 +6,7 @@ Ramon I. Garcia, Bernard Lidický and Abhishek Methuku. The formal target for
 Theorem 1.2 is `EN.ErdosNesetrilLarge` and the proof is `EN.erdosNesetrilLarge`.
 Both theorems use the weighted inequality in Proposition 3.5.
 
-The certificate uses separate arithmetic and graph proofs. This revision checks entire gluing rows in one pass and reuses the action of each permutation on pairs.
+The certificate uses separate arithmetic and graph proofs. This revision speeds up the verification of the catalogue of graphs on seven vertices.
 The mathematical statements and the graph argument are unchanged.
 The [proof guide](#following-the-proof) identifies the Lean declarations for each section.
 
@@ -95,15 +95,31 @@ the 19,800-second limit during the solution build. The report contains no
 kernel verdict. Preflight 21 reached the same limit on [this revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/59bd3969acb921555235a5cd993edf9da34dca8f).
 Preflight 22 built and exported [its solution](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/c69d79dba01ea2e37ee5b7c4a1749c86e87d544a).
 The shared deadline expired in the comparator without a verdict.
-[Preflight 24](https://github.com/methuku-git-hub/erdos-nesetril-lean/actions/runs/49997656274)
-tests the [preceding revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/07e85ab4c82249928f3d7d70d72355e1c091304d).
-The paired merge below is a subsequent change. We rebuilt and replayed
-its complete dependency chain of 271 modules and repeated the kernel
-check on 79 additional modules from the previous timing comparison.
-For the other 1,837 proof modules, the sources and all their imports
-match the previous local replay records. We also checked the compiled
-theorem, its statement dependencies and its permitted axioms locally.
+Preflight 24 built and exported [this revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/07e85ab4c82249928f3d7d70d72355e1c091304d).
+The shared deadline expired in the comparator. Preflight 25 used the
+[paired merge](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/e7071a5fe890db50aedc7b1558b73923d45b61c7).
+
+This revision keeps the paired merge and changes 87 modules in the
+foundation package. Lake rebuilt all 1,308 affected modules locally.
+The compiled declarations and their statement dependencies agreed.
+The proof passed the local axiom check. Lean's standalone kernel
+also accepted two exports covering 114 and 94 coefficient equalities.
+The samples share dependencies and cover only part of the proof.
 A hosted preflight must be assessed at its own commit.
+
+### Checking the graphs on seven vertices
+
+The catalogue contains 1,044 representatives. To verify the 9,984
+extensions of six-vertex graphs, `Masks7Inputs` checks the fifteen old
+pairs and the six pairs incident with the new vertex. A lookup table
+for the position of each pair is proved correct for every possible
+input. Symmetry and looplessness handle the remaining ordered pairs.
+
+The lemma `Minimum7.minimumAt` uses a proposed position in the catalogue.
+Lean checks that the indicated entry is the required representative.
+This replaces 860 scans of the list. For the fingerprint check we
+prove the expansion of a sum over seven vertices for an arbitrary
+summand and use it in each of the 87 pieces of the catalogue.
 
 ### Checking the coefficient tables
 

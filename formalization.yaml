@@ -65,14 +65,13 @@ review:
   notes: >-
     The certificate uses verified tables of representative coordinates
     and adds the lengths of checked pages in the final coefficient merges.
-    Lean proves that the paired implementation returns the same ordered
-    entries and remaining tail for every comparison function. The challenge,
-    solution and EN target built locally. The compiled statement and proof
-    dependencies passed local comparison and axiom checks with only the
-    three permitted axioms. Local kernel replay covered all 271 affected
-    modules and 79 additional timing controls. The other 1,837 proof modules
-    have unchanged sources and imports and earlier replay records.
-    Preflight 24 used the preceding revision.
+    The paired merge preserves the ordered entries and remaining tail.
+    The catalogue checks compare the old and new pairs separately and
+    verify the proposed index of each representative. All 1,308 affected
+    modules built locally. Checks of the compiled statements and the
+    axiom closure of the proof passed. Two standalone exports passed
+    local kernel replay. These samples cover only part of the proof.
+    Preflight 25 used the preceding revision.
 alignment:
   namespace: EN
   statements:
