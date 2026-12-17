@@ -95,11 +95,14 @@ the 19,800-second limit during the solution build. The report contains no
 kernel verdict. Preflight 21 reached the same limit on [this revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/59bd3969acb921555235a5cd993edf9da34dca8f).
 Preflight 22 built and exported [its solution](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/c69d79dba01ea2e37ee5b7c4a1749c86e87d544a).
 The shared deadline expired in the comparator without a verdict.
-The present revision builds on [the subsequent optimisation](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/e5f474700875f21677e50fa10414e95c6e82e4ab).
-Local checks cover the theorem statement, dependencies and permitted axioms.
-We rebuilt and replayed all 285 changed or dependent modules. The other
-1,902 proof modules have unchanged sources and unchanged imports throughout
-their dependency trees. Their replay records come from the preceding revision.
+[Preflight 24](https://github.com/methuku-git-hub/erdos-nesetril-lean/actions/runs/49997656274)
+tests the [preceding revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/07e85ab4c82249928f3d7d70d72355e1c091304d).
+The paired merge below is a subsequent change. We rebuilt and replayed
+its complete dependency chain of 271 modules and repeated the kernel
+check on 79 additional modules from the previous timing comparison.
+For the other 1,837 proof modules, the sources and all their imports
+match the previous local replay records. We also checked the compiled
+theorem, its statement dependencies and its permitted axioms locally.
 A hosted preflight must be assessed at its own commit.
 
 ### Checking the coefficient tables
@@ -119,9 +122,16 @@ and preservation of the key set for every program. Lean separately checks
 the resulting list against each specified output. These proofs impose
 no trust requirement on the generator of the instructions.
 
-In `ENReplay.RunCollect`, a merge uses recursion on a natural number that
-bounds the number of steps. The proof that sorting gives a permutation
-holds for an arbitrary comparison and bound. In 8,654 degree rows, the
+In `ENReplay.RunCollect`, the first pass orders pairs of consecutive
+entries. Each subsequent merge recurses on the two lists. After taking
+the right head we can reuse the left head, and we need no counter.
+The lemma `merge_eq_mergeLists` proves equality with the previous merge
+whenever its counter covers the two input lengths. The lemma `pairs_eq`
+proves that the paired implementation produces the same ordered list and
+leaves exactly the same unused tail. These identities hold for every
+comparison function, including when two keys tie.
+
+In 8,654 degree rows, the
 negative terms are listed in witness order so the checker can compare them
 directly. Equal negative terms may occur several times. A further 1,310
 rows refer to the terms of earlier rows while retaining their own weights.

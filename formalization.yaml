@@ -65,12 +65,14 @@ review:
   notes: >-
     The certificate uses verified tables of representative coordinates
     and adds the lengths of checked pages in the final coefficient merges.
-    The challenge, solution and EN target built locally. The compiled
-    statement and proof dependencies passed local comparison and axiom
-    checks with only the three permitted axioms. We replayed all 285
-    changed or dependent modules locally. The other 1,902 proof modules
-    have unchanged source and dependency trees and earlier replay records.
-    Preflight 22 tested an earlier revision.
+    Lean proves that the paired implementation returns the same ordered
+    entries and remaining tail for every comparison function. The challenge,
+    solution and EN target built locally. The compiled statement and proof
+    dependencies passed local comparison and axiom checks with only the
+    three permitted axioms. Local kernel replay covered all 271 affected
+    modules and 79 additional timing controls. The other 1,837 proof modules
+    have unchanged sources and imports and earlier replay records.
+    Preflight 24 used the preceding revision.
 alignment:
   namespace: EN
   statements:
