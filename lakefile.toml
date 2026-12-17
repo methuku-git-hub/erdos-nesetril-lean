@@ -9,37 +9,37 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 [[require]]
 name = "enReleaseBlocks000_325"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-000-325.git"
-rev = "63fcfeaf6ec66896a52d1d422e5a50efa10d4943"
+rev = "f795d692b488adc92d5dee832b0ea964ac8877c4"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseBlocks326_337"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-326-337.git"
-rev = "de571cc05d43b5aaf5b41b73ce47bf9b70756743"
+rev = "f410988d149ef13831b1d899663a2fe96c63b991"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseBlocks338_345"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-338-345.git"
-rev = "75f038358f57b0b833976d23595e385f88ff1807"
+rev = "6ecf8ed2b35cc8fba8441947736683cf45e01283"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseBlocks346_350"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-blocks-346-350.git"
-rev = "6ca5632d0c39ad1b55812a8827763dc6821181e0"
+rev = "2675b8c31c42449078619ff910dd664c64ebb60a"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseDegreeEvidence"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-degree-evidence.git"
-rev = "05384a37904f52915759caa035d435ba352c1e36"
+rev = "e5a41778edd8a7e49b35e385a4ec90a2836f9553"
 options = { enShared = "true" }
 
 [[require]]
 name = "enReleaseFoundation"
 git = "https://github.com/methuku-git-hub/erdos-nesetril-lean-foundation.git"
-rev = "f961266b69de453665656a5886e22a1534c34b2e"
+rev = "6fd4870128ead26eeeb3c296bd7d0d9172622f9a"
 options = { enShared = "true" }
 
 [[lean_lib]]

@@ -93,10 +93,14 @@ checks do not give an independent Palomar kernel verdict.
 Preflight 20 for [this earlier revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/29785bf5f2008f8bf49ad281fd95be8777daf11b) reached
 the 19,800-second limit during the solution build. The report contains no
 kernel verdict. Preflight 21 reached the same limit on [this revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/59bd3969acb921555235a5cd993edf9da34dca8f).
-Preflight 22 used [the preceding revision](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/c69d79dba01ea2e37ee5b7c4a1749c86e87d544a).
-The checks for the present revision cover the local Lean build, comparison of
-the compiled declarations, axiom dependencies and local kernel replay of
-all 2,186 proof modules. A hosted preflight must be assessed at its own commit.
+Preflight 22 built and exported [its solution](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/c69d79dba01ea2e37ee5b7c4a1749c86e87d544a).
+The shared deadline expired in the comparator without a verdict.
+The present revision builds on [the subsequent optimisation](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/e5f474700875f21677e50fa10414e95c6e82e4ab).
+Local checks cover the theorem statement, dependencies and permitted axioms.
+We rebuilt and replayed all 285 changed or dependent modules. The other
+1,902 proof modules have unchanged sources and unchanged imports throughout
+their dependency trees. Their replay records come from the preceding revision.
+A hosted preflight must be assessed at its own commit.
 
 ### Checking the coefficient tables
 
@@ -162,7 +166,7 @@ There is a representation difference. In 70 retained lists the Lean data keep re
 
 ## Changes for verification
 
-The solution and its imports cover 2,184 project modules. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source across all packages has 9,961 lines.
+The solution and its imports cover 2,185 project modules. The other three modules are `EN.Paper.Fractional`, the combined target `EN` and the separate comparator challenge. The longest source across all packages has 9,961 lines.
 
 * The certificate uses compact degree evidence, ordered equality checks for degree terms, packed orbit indices, checked action images and balanced page lookups.
 * Representative and coordinate witnesses are batched, including the expanded flag pages. Coefficient merges use checked instructions, shared length proofs and indexed access to short slices.
@@ -191,6 +195,10 @@ The solution and its imports cover 2,184 project modules. The other three module
 * For 6,309 representatives, `FastRepresentative.make` shares the unmarked gluing among pairs of flags with the same shapes. Each representative still checks both marked edges and the leaf counts.
 * Across the degree and flag proofs, 44,759 graph relabellings use 3,024 verified actions on pairs. The check on each source and destination mask remains in the proof.
 * In 24 blocks the proof verifies the images of all columns for each distinct sequence of generators. It verifies the sequence assigned to each row separately. The resulting lookup agrees with the original orbit calculation.
+* Across 33 blocks, tables containing 325,083 coordinate pairs replace page searches in 609,869 checks. The kernel verifies that each table reconstructs the original pages. The lemma `VerifiedFlagAction.Points.lookup` covers every index, including the last short page and out-of-range lookups.
+* The 4,100 route arrays used in these files serve as inputs to proofs. Marking the definitions `noncomputable` avoids generating executable code for the arrays. Their values remain available for kernel reduction.
+* In block 350 the 450 flags have 37 different combinations of graph and active set. We prove admissibility once for each combination. For every flag we verify the combination, the mark and the edge it selects.
+* At 23 boundaries the proof adds the verified lengths of 447 pages containing 223,674 terms. It reuses 261 existing page lengths and checks the other 186 lengths individually. The kernel checks the exact total required at each boundary.
 
 These changes reduce repeated work. They do not establish a wall-clock runtime for the complete comparator. The Lean toolchain, Mathlib revision, challenge, solution statement and permitted axioms are unchanged.
 

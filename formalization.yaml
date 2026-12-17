@@ -63,13 +63,14 @@ review:
   status: agent-reviewed
   reviewers: []
   notes: >-
-    The certificate checks gluing rows in one pass and reuses verified
-    actions on pairs and columns. The challenge, solution and EN target
-    built locally. The compiled statement and proof dependencies passed
-    local comparison and axiom checks with only the three permitted axioms.
-    All 2,186 proof modules passed a fresh local kernel replay, including
-    the 861 rebuilt modules affected by the changes.
-    Hosted preflight 22 used the preceding revision.
+    The certificate uses verified tables of representative coordinates
+    and adds the lengths of checked pages in the final coefficient merges.
+    The challenge, solution and EN target built locally. The compiled
+    statement and proof dependencies passed local comparison and axiom
+    checks with only the three permitted axioms. We replayed all 285
+    changed or dependent modules locally. The other 1,902 proof modules
+    have unchanged source and dependency trees and earlier replay records.
+    Preflight 22 tested an earlier revision.
 alignment:
   namespace: EN
   statements:

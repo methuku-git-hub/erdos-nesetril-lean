@@ -3902,7 +3902,9 @@ noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Merge0
 
 theorem rowsMatch : mergeCollectedSlices replayPatternDescending schedule EN.Certificate.ReplayResidualRows.Merge00Part0706.rows EN.Certificate.ReplayResidualRows.Merge00Part0707.rows = rows := by
   have leftEnd : EN.Certificate.ReplayResidualRows.Merge00Part0706.rows.drop 0 = [] := List.drop_eq_nil_of_le (by decide +kernel)
-  have rightEnd : EN.Certificate.ReplayResidualRows.Merge00Part0707.rows.drop 1323 = [] := List.drop_eq_nil_of_le (by decide +kernel)
+  have rightEnd : EN.Certificate.ReplayResidualRows.Merge00Part0707.rows.drop 1323 = [] := List.drop_eq_nil_of_le (Nat.le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge00Part0707Slice000.windowLength
+      EN.Certificate.ReplayResidualRows.Merge00Part0707Slice001.windowLength)
+      EN.Certificate.ReplayResidualRows.Merge00Part0707Slice002.windowLength))
   simp only [schedule, mergeCollectedSlices, List.drop_drop, List.drop_zero, List.take_zero, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Merge01Part0353Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0353Slice001.checked,
@@ -4696,7 +4698,9 @@ noncomputable def schedule : List (ℕ × ℕ) := [(0, 512), (0, 512), (0, 299)]
 
 theorem rowsMatch : mergeCollectedSlices replayPatternDescending schedule EN.Certificate.ReplayResidualRows.Merge01Part0352.rows EN.Certificate.ReplayResidualRows.Merge01Part0353.rows = rows := by
   have leftEnd : EN.Certificate.ReplayResidualRows.Merge01Part0352.rows.drop 0 = [] := List.drop_eq_nil_of_le (by decide +kernel)
-  have rightEnd : EN.Certificate.ReplayResidualRows.Merge01Part0353.rows.drop 1323 = [] := List.drop_eq_nil_of_le (by decide +kernel)
+  have rightEnd : EN.Certificate.ReplayResidualRows.Merge01Part0353.rows.drop 1323 = [] := List.drop_eq_nil_of_le (Nat.le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add (show EN.Certificate.ReplayResidualRows.Merge01Part0353Slice000.rows.length = 512 from by decide +kernel)
+      (show EN.Certificate.ReplayResidualRows.Merge01Part0353Slice001.rows.length = 512 from by decide +kernel))
+      (show EN.Certificate.ReplayResidualRows.Merge01Part0353Slice002.rows.length = 299 from by decide +kernel)))
   simp only [schedule, mergeCollectedSlices, List.drop_drop, List.drop_zero, List.take_zero, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Merge02Part0176Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge02Part0176Slice001.checked,
@@ -8531,7 +8535,9 @@ noncomputable def schedule : List (ℕ × ℕ) := [(0, 512), (0, 512), (0, 358)]
 
 theorem rowsMatch : mergeCollectedSlices replayPatternDescending schedule EN.Certificate.ReplayResidualRows.Merge00Part0666.rows EN.Certificate.ReplayResidualRows.Merge00Part0667.rows = rows := by
   have leftEnd : EN.Certificate.ReplayResidualRows.Merge00Part0666.rows.drop 0 = [] := List.drop_eq_nil_of_le (by decide +kernel)
-  have rightEnd : EN.Certificate.ReplayResidualRows.Merge00Part0667.rows.drop 1382 = [] := List.drop_eq_nil_of_le (by decide +kernel)
+  have rightEnd : EN.Certificate.ReplayResidualRows.Merge00Part0667.rows.drop 1382 = [] := List.drop_eq_nil_of_le (Nat.le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add EN.Certificate.ReplayResidualRows.Merge00Part0667Slice000.windowLength
+      EN.Certificate.ReplayResidualRows.Merge00Part0667Slice001.windowLength)
+      EN.Certificate.ReplayResidualRows.Merge00Part0667Slice002.windowLength))
   simp only [schedule, mergeCollectedSlices, List.drop_drop, List.drop_zero, List.take_zero, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Merge01Part0333Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0333Slice001.checked,
