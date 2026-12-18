@@ -6,7 +6,7 @@ Ramon I. Garcia, Bernard Lidický and Abhishek Methuku. The formal target for
 Theorem 1.2 is `EN.ErdosNesetrilLarge` and the proof is `EN.erdosNesetrilLarge`.
 Both theorems use the weighted inequality in Proposition 3.5.
 
-The certificate uses separate arithmetic and graph proofs. This revision speeds up the verification of the catalogue of graphs on seven vertices.
+The certificate uses separate arithmetic and graph proofs. The proof uses checked catalogue indices and direct constructors for reduced dyadic rational rows.
 The mathematical statements and the graph argument are unchanged.
 The [proof guide](#following-the-proof) identifies the Lean declarations for each section.
 
@@ -99,12 +99,16 @@ Preflight 24 built and exported [this revision](https://github.com/methuku-git-h
 The shared deadline expired in the comparator. Preflight 25 used the
 [paired merge](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/e7071a5fe890db50aedc7b1558b73923d45b61c7).
 
-This revision keeps the paired merge and changes 87 modules in the
-foundation package. Lake rebuilt all 1,308 affected modules locally.
-The compiled declarations and their statement dependencies agreed.
-The proof passed the local axiom check. Lean's standalone kernel
-also accepted two exports covering 114 and 94 coefficient equalities.
-The samples share dependencies and cover only part of the proof.
+Preflight 25 also built and exported the solution before the deadline
+expired in the comparator. Neither report contains a proof rejection
+or a completed kernel verdict.
+
+This revision incorporates the graph catalogue checks and changes the
+construction and collection of coefficient rows. Local checks covered
+the complete solution export. Lake compared the statement and checked
+the permitted axioms. Lean 4.35.0's default kernel and con-ron from
+v4.37.0-rc2 in verified mode accepted the same export on macOS.
+These are local checks. No hosted verdict is claimed for this revision.
 A hosted preflight must be assessed at its own commit.
 
 ### Checking the graphs on seven vertices
@@ -120,6 +124,24 @@ Lean checks that the indicated entry is the required representative.
 This replaces 860 scans of the list. For the fingerprint check we
 prove the expansion of a sum over seven vertices for an arbitrary
 summand and use it in each of the 87 pieces of the catalogue.
+
+### Reduced rational rows and accumulation
+
+For a dyadic rational whose numerator has absolute value 2m + 1, the
+proof `Dyadic.oddReduced` establishes coprimality with every denominator
+of the form 2^e. The two signed row constructors are proved to give the
+ordinary `mkRat` value. The literal reader falls back to the general
+decoder for all other entries.
+
+The coefficient routine uses shifts to compare natural keys. It folds
+the ordered prefix and the remaining suffix separately. The lemma
+`DirectFold.fold_eq` proves that this gives the fold of their
+concatenation. Coefficient and key preservation hold for an arbitrary
+comparison. The computation checks the 9,929 affected row equalities.
+
+To reproduce the statement and axiom checks after building, run
+`python3 paper-checks/check_statement.py --mode full`. This checks the
+complete exported terms. Standalone kernel replay is an additional step.
 
 ### Checking the coefficient tables
 

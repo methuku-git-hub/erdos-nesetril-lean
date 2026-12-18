@@ -1,4 +1,5 @@
 module
+public import ENReplay.Program
 public import EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000DataPage072
 meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral

@@ -65,13 +65,11 @@ review:
   notes: >-
     The certificate uses verified tables of representative coordinates
     and adds the lengths of checked pages in the final coefficient merges.
-    The paired merge preserves the ordered entries and remaining tail.
-    The catalogue checks compare the old and new pairs separately and
-    verify the proposed index of each representative. All 1,308 affected
-    modules built locally. Checks of the compiled statements and the
-    axiom closure of the proof passed. Two standalone exports passed
-    local kernel replay. These samples cover only part of the proof.
-    Preflight 25 used the preceding revision.
+    The graph catalogue indices, dyadic constructors and coefficient folds
+    use ordinary Lean proofs. The local build and the comparison of the
+    complete exported theorem and its axiom closure passed. Lean's default
+    kernel and con-ron in verified mode accepted the full solution export
+    locally. No hosted verification is claimed for this revision.
 alignment:
   namespace: EN
   statements:

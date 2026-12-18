@@ -1,4 +1,5 @@
 module
+public import ENReplay.Program
 meta import ENReplay.KernelRfl
 meta import ENReplay.ReplayLiteral
 public import EN.Certificate.ReplayDataCore
