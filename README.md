@@ -1,7 +1,7 @@
 # Strong edge-colouring for large maximum degree in Lean
 
 This repository contains a Lean 4 and Mathlib formalization of Theorems 1.2
-and 1.3 of *A proof of the Erdős–Nešetřil conjecture for large $\Delta$*, by
+and 1.3 of *A proof of the Erdős–Nešetřil conjecture for large Δ*, by
 Ramon I. Garcia, Bernard Lidický and Abhishek Methuku. The formal target for
 Theorem 1.2 is `EN.ErdosNesetrilLarge` and the proof is `EN.erdosNesetrilLarge`.
 Both theorems use the weighted inequality in Proposition 3.5.
@@ -165,7 +165,7 @@ above are local.
 ## Sources and attribution
 
 The mathematical source is *A proof of the Erdős–Nešetřil conjecture for
-large $\Delta$*, by Ramon I. Garcia, Bernard Lidický and Abhishek Methuku.
+large Δ*, by Ramon I. Garcia, Bernard Lidický and Abhishek Methuku.
 The formalization covers Theorems 1.2 and 1.3 and Proposition 3.5.
 
 Abhishek Methuku is the formalization author and responsible maintainer.
