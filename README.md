@@ -6,6 +6,8 @@ Ramon I. Garcia, Bernard Lidický and Abhishek Methuku. The formal target for
 Theorem 1.2 is `EN.ErdosNesetrilLarge` and the proof is `EN.erdosNesetrilLarge`.
 Both theorems use the weighted inequality in Proposition 3.5.
 
+[Paper page and abstract](https://methuku-git-hub.github.io/papers/erdos-nesetril-conjecture/) · [Paper (PDF)](https://methuku-git-hub.github.io/papers/erdos-nesetril-conjecture/erdos-nesetril-conjecture.pdf)
+
 The [source for the simplified proof](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/09f50b54a87e38fd7a9b4bde4d5625132de722a7)
 includes both theorems. The Lean files on `main` contain the earlier proof
 of Theorem 1.2. The [build instructions](#building) check out the exact
